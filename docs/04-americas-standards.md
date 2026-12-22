@@ -14,7 +14,7 @@
 | **47 CFR FCC Part 15 Subpart C / E / F** | 有意辐射体（Intentional Radiators）：Wi-Fi 2.4/5/6 GHz (15C/15E)、蓝牙、Zigbee、NFC、UWB (15F) 等免许可无线设备 | **Certification (FCC ID)**（必须由 FCC 认可的 TCB 机构发证） | 发射功率、带宽、带边杂散、辐射杂散（含 15.205 受限频段）、DFS 动态频率选择（5 GHz）、SAR 射频暴露 |
 | **47 CFR FCC Part 18** | 工业、科学和医疗（ISM）设备：微波炉、电磁炉、无线充电（WPT）、超声波设备、射频照明 | **SDoC** 或 **Certification** | 依据 **MP-5** 测量方法；工作在 ISM 频段内不限辐射功率，频段外限值极其严格（μV/m @ 300 m 折算） |
 | **ANSI C63.4-2014** | Part 15B 无意辐射体测量方法 | 引用方法标准 | 规定 3 m / 10 m 场地、LISN 布置、桌面高度 0.8 m、电缆束扎与最高辐射扫描步骤 |
-| **ANSI C63.10-2020** | 免许可无线设备（Part 15C/E）测量方法 | 引用方法标准 | 无线发射机与杂散详细测试程序 |
+| **ANSI C63.10-2020 / C63.26** | 免许可（Part 15C/E）与许可类蜂窝无线设备测量方法 | 引用方法标准 | 无线发射机功率、带宽、带边与杂散详细测试程序 |
 | **FCC KDB (Knowledge Database)** | FCC 官方技术解释与最新指导文件 | 强制遵循 | 如 KDB 680106（无线充电 WPT）、KDB 789033（UNII Wi-Fi）、KDB 996369（模块化认证） |
 
 > **FCC Part 15B vs CISPR 32 关键差异速记**：
