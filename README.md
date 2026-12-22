@@ -5,7 +5,8 @@
 ## 快速使用（支持手机与电脑纯离线查看）
 
 1. 在 GitHub 页面点击 **Code → Download ZIP** 下载并解压（或直接 `git clone`）。
-2. 双击打开根目录下的 **[`index.html`](index.html)** 即可在任意手机或电脑浏览器中离线使用（零外部网络依赖、支持深浅主题切换与无闪烁加载、含 **85 项全球标准**检索、**12 节核心知识课**进度打卡、各国标准对照、交互式 CE/低频 RE/高频 1–6G RE 限值曲线、5 项 EMC 工程计算器、**18 题**随堂自测与 **术语缩略语/工程公式速查** Tab）。
+2. 双击打开根目录下的 **[`index.html`](index.html)** 即可在任意手机或电脑浏览器中离线使用（零外部网络依赖、支持深浅主题切换与无闪烁加载、含 **113 项全球标准**四维正交检索、**原版标准官方直达 + 本地 PDF 目录挂载阅读器**、**12 节核心知识课**进度打卡、各国标准对照、交互式 CE/低频 RE/高频 1–6G RE 限值曲线、5 项 EMC 工程计算器、**18 题**随堂自测与 **术语缩略语/工程公式速查** Tab）。
+3. **原版标准查看**：每条标准均内置官方原文/官方预览直链（自动区分 `免费官方全文` 与 `官方预览/题录` 徽章）；点击「**📂 关联本地PDF**」可挂载电脑上的标准 PDF 文件夹（纯本地运行、不上传服务器），按标准号自动匹配并在站内直接阅读原版 PDF（也支持在本地/内网同目录放置 `./pdfs/<标准ID>.pdf` 探测打开）。
 
 ---
 
@@ -13,15 +14,15 @@
 
 | 文件 | 内容说明 |
 | --- | --- |
-| [index.html](index.html) | **100% 离线单文件交互式学习库**（手机/电脑自适应，6 大模块含交互式术语公式速查，支持深浅主题切换、键盘无障碍与纯本地持久化） |
-| [docs/01-international-iec-cispr.md](docs/01-international-iec-cispr.md) | 国际标准体系：CISPR 发射/抗扰度、IEC 61000 全系列、ISO 车载、光伏/UPS/PLC/海事/IC 芯片级标准 |
-| [docs/02-europe-and-uk.md](docs/02-europe-and-uk.md) | 欧盟与英国标准：EMCD 2014/30/EU、RED 2014/53/EU、ETSI EN 301 489 / 300 386、UN ECE R10 (06/07)、UKCA |
-| [docs/03-china-standards.md](docs/03-china-standards.md) | 中国国家与行业标准：GB/T 9254、GB 17625、GB 4343.1-2024、GB 4824-2025、GB/T 18655-2025、GB/T 18487.2-2026、GB/T 24338、GJB 151B |
-| [docs/04-americas-standards.md](docs/04-americas-standards.md) | 美洲地区标准：美国 FCC Part 15/18 (§15.109(g))、MIL-STD-461H/464D、DO-160G、SAE J1113、NEBS、加拿大 ISED、巴西 ANATEL、墨西哥 CRT/NOM |
-| [docs/05-apac-emea-standards.md](docs/05-apac-emea-standards.md) | 亚太与欧亚中东非洲标准：日本、韩国、中国台湾、中国香港、澳新、印度、俄/欧亚、印尼 DJID、泰国 NBTC、菲律宾 NTC、越南、沙特/海湾、阿联酋/土耳其/埃及、南非等 |
+| [index.html](index.html) | **100% 离线单文件交互式学习库**（手机/电脑自适应，四维正交筛选 + 官方原文直达 + 本地 PDF 书库挂载阅读器 + 6 大交互模块） |
+| [docs/01-international-iec-cispr.md](docs/01-international-iec-cispr.md) | 国际标准体系：CISPR 发射/抗扰度、IEC 61000 全系列（含 >16A 谐波、TEM/混响室）、ISO 车载/植入医疗、光伏/WPT/智能电表/EMF/海事/IACS/IC 芯片级、ITU-T K 系列 |
+| [docs/02-europe-and-uk.md](docs/02-europe-and-uk.md) | 欧盟与英国标准：EMCD 2014/30/EU、RED 2014/53/EU、EN 55011/55014/55015/55032/55035、ETSI EN 301 489 / 300 328 / 300 386、电梯 EN 12015/12016、欧空局 ECSS、UKCA 与土耳其 TSE |
+| [docs/03-china-standards.md](docs/03-china-standards.md) | 中国国家与行业标准：GB/T 9254、GB 17625 全系列、GB/T 17799、GB 4343.1-2024、GB 4824-2025、GB/T 18655-2025、GB/T 19951/21437/33014、GB/T 18487.2-2026、SRRC 型号核准、GB/T 24338、GJB 151B/1389A |
+| [docs/04-americas-standards.md](docs/04-americas-standards.md) | 美洲地区标准：美国 FCC Part 15/18 (§15.109(g))、ANSI C63.4/10/26、MIL-STD-461H/464D、DO-160G、SAE J1113/J2954、NEBS、FDA/AIM、加拿大 ISED、巴西 ANATEL、墨西哥 CRT/NOM、阿/智 |
+| [docs/05-apac-emea-standards.md](docs/05-apac-emea-standards.md) | 亚太与欧亚中东非洲标准：日本 VCCI/PSE/MIC TELEC、韩国 KC (KS C/KN 301 489)、中国台湾、中国香港、澳新、印度、俄/欧亚、东南亚六国、沙特/海湾、阿联酋、以色列、摩洛哥、埃及、南非 |
 | [docs/06-quick-study-lessons.md](docs/06-quick-study-lessons.md) | **各标准核心知识课速查手册**：12 节高频精讲（含 IC/PCB 叠层接地、X/Y 电容、场地校验、不确定度与避坑清单） |
-| [docs/07-glossary-and-formulas.md](docs/07-glossary-and-formulas.md) | **EMC 术语缩写词典与常用工程公式速查**（40+ 核心缩略语与 dB/距离/趋肤深度/Click/谐振公式） |
-| [data/standards.json](data/standards.json) | 全球 **85 项**核心 EMC 标准结构化数据库（JSON 格式，与 `index.html` 严格同步） |
+| [docs/07-glossary-and-formulas.md](docs/07-glossary-and-formulas.md) | **EMC 术语缩写词典与常用工程公式速查**（39 条核心缩略语与 14 组高频工程公式） |
+| [data/standards.json](data/standards.json) | 全球 **113 项**核心 EMC 标准四维结构化数据库（含 `level`/`categories`/`region_group`/`mandatory_tier`/`docs[]` 官方原文链接，与 `index.html` 严格同步） |
 
 ---
 
