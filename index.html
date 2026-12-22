@@ -367,10 +367,45 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
     }
   
     .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .sm\:col-span-full { }
+    .border-separate { border-collapse: separate; border-spacing: 0; }
+    .divide-\[var\(--border\)\] > * + * { border-top: 1px solid var(--border); }
+    .matrix-table th, .matrix-table td { border-bottom: 1px solid var(--border); }
+    .matrix-table tbody tr:last-child td { border-bottom: 0; }
+    .matrix-sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      width: 104px;
+      min-width: 92px;
+      max-width: 112px;
+      box-shadow: inset -1px 0 0 var(--border);
+    }
+    .matrix-table tbody tr:hover td { background-color: var(--background); }
+    .matrix-table tbody tr:hover .matrix-sticky-col { background-color: var(--background); }
+    .progress-track {
+      background-color: color-mix(in srgb, var(--border) 55%, var(--background));
+    }
+    .bottom-16 { bottom: 4rem; }
+    .m-0 { margin: 0; }
+    .pt-1 { padding-top: 0.25rem; }
+    .bg-\[var\(--foreground\)\] { background-color: var(--foreground); }
+    .text-\[var\(--background\)\] { color: var(--background); }
+    .scroll-hint-x {
+      -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 20px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 20px), transparent 100%);
+      padding-right: 16px;
+    }
+    @media (max-width: 379px) {
+      header h1 { font-size: 0.8125rem; }
+      #themeToggleBtn, #studyBadge, #favBadge { padding-left: 0.375rem; padding-right: 0.375rem; font-size: 0.6875rem; }
+    }
     @media (min-width: 640px) {
       .sm\:flex-nowrap { flex-wrap: nowrap; }
+      .sm\:gap-1\.5 { gap: 0.375rem; }
+      .sm\:px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
       .sm\:px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+      .matrix-sticky-col { width: auto; min-width: 0; max-width: none; white-space: nowrap; }
+      .scroll-hint-x { -webkit-mask-image: none; mask-image: none; padding-right: 0; }
     }
     @media (min-width: 768px) {
       .md\:col-span-2 { grid-column: span 2 / span 2; }
@@ -398,33 +433,36 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
             <p id="headerSubtitle" class="hidden sm:block text-xs text-[var(--muted-foreground)] mt-0.5"></p>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 text-xs shrink-0">
-          <button type="button" id="themeToggleBtn" aria-label="切换深浅主题" title="切换深浅主题" class="px-2 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">🌙</button>
-          <span id="studyBadge" class="px-2 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">
-            课程 0/12
+        <div class="flex items-center gap-1 sm:gap-1.5 text-xs shrink-0">
+          <button type="button" id="themeToggleBtn" aria-label="切换深浅主题" aria-pressed="false" title="切换深浅主题" class="px-2 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">🌙</button>
+          <span id="studyBadge" class="px-1.5 sm:px-2 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums whitespace-nowrap">
+            课 0/12
           </span>
-          <span id="favBadge" class="px-2 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">
+          <span id="favBadge" class="px-1.5 sm:px-2 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums whitespace-nowrap">
             ★ 0
           </span>
         </div>
       </div>
 
       <!-- Horizontally Scrollable Navigation Tabs -->
-      <nav id="mainTabList" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 pb-0.5" role="tablist" aria-label="学习库模块导航">
-        <button type="button" role="tab" id="tabbtn-standards" aria-controls="tab-standards" aria-selected="true" data-tab="standards" class="nav-tab tab-active px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] whitespace-nowrap transition cursor-pointer">
+      <nav id="mainTabList" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-hint-x -mx-3 px-3 sm:mx-0 sm:px-0 pb-0.5" role="tablist" aria-label="学习库模块导航">
+        <button type="button" role="tab" id="tabbtn-standards" aria-controls="tab-standards" aria-selected="true" data-tab="standards" class="nav-tab tab-active px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] whitespace-nowrap transition cursor-pointer shrink-0">
           全球标准库
         </button>
-        <button type="button" role="tab" id="tabbtn-lessons" aria-controls="tab-lessons" aria-selected="false" tabindex="-1" data-tab="lessons" class="nav-tab px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] whitespace-nowrap transition cursor-pointer">
+        <button type="button" role="tab" id="tabbtn-lessons" aria-controls="tab-lessons" aria-selected="false" tabindex="-1" data-tab="lessons" class="nav-tab px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] whitespace-nowrap transition cursor-pointer shrink-0">
           知识课速查
         </button>
-        <button type="button" role="tab" id="tabbtn-matrix" aria-controls="tab-matrix" aria-selected="false" tabindex="-1" data-tab="matrix" class="nav-tab px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] whitespace-nowrap transition cursor-pointer">
+        <button type="button" role="tab" id="tabbtn-matrix" aria-controls="tab-matrix" aria-selected="false" tabindex="-1" data-tab="matrix" class="nav-tab px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] whitespace-nowrap transition cursor-pointer shrink-0">
           各国对照表
         </button>
-        <button type="button" role="tab" id="tabbtn-tools" aria-controls="tab-tools" aria-selected="false" tabindex="-1" data-tab="tools" class="nav-tab px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] whitespace-nowrap transition cursor-pointer">
+        <button type="button" role="tab" id="tabbtn-tools" aria-controls="tab-tools" aria-selected="false" tabindex="-1" data-tab="tools" class="nav-tab px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] whitespace-nowrap transition cursor-pointer shrink-0">
           限值与计算
         </button>
-        <button type="button" role="tab" id="tabbtn-quiz" aria-controls="tab-quiz" aria-selected="false" tabindex="-1" data-tab="quiz" class="nav-tab px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] whitespace-nowrap transition cursor-pointer">
+        <button type="button" role="tab" id="tabbtn-quiz" aria-controls="tab-quiz" aria-selected="false" tabindex="-1" data-tab="quiz" class="nav-tab px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] whitespace-nowrap transition cursor-pointer shrink-0">
           随堂自测
+        </button>
+        <button type="button" role="tab" id="tabbtn-glossary" aria-controls="tab-glossary" aria-selected="false" tabindex="-1" data-tab="glossary" class="nav-tab px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] whitespace-nowrap transition cursor-pointer shrink-0">
+          术语速查
         </button>
       </nav>
     </div>
@@ -437,7 +475,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
         <!-- Row 1: Search Input + Mobile Filter Toggle -->
         <div class="flex items-center gap-2">
           <div class="relative flex-1 min-w-0">
-            <input id="searchInput" type="search" inputmode="search" aria-label="搜索 EMC 标准" placeholder="搜标准号、国家、标志、关键词..."
+            <input id="searchInput" type="search" inputmode="search" aria-label="搜索 EMC 标准" placeholder="搜标准 / 国家 / 关键词"
               class="w-full pl-3 pr-8 py-2 text-base sm:text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
             <button type="button" id="clearSearchBtn" aria-label="清空搜索"
               class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] text-xs items-center justify-center cursor-pointer">
@@ -445,7 +483,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
             </button>
           </div>
           <button type="button" id="mobileFilterToggle" aria-expanded="false" aria-controls="secondaryFilters"
-            class="sm:hidden px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1">
+            class="sm:hidden px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1 transition">
             <span>筛选</span>
             <span id="mobileFilterCount" class="hidden px-1.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs leading-none">0</span>
           </button>
@@ -484,7 +522,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
         </div>
 
         <!-- Row 3: Region Horizontal Chips -->
-        <div id="regionChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 py-0.5"></div>
+        <div id="regionChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-hint-x -mx-1 px-1 py-0.5"></div>
 
         <!-- Row 4: Result Summary & Reset -->
         <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
@@ -505,7 +543,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
           <p class="text-xs text-[var(--muted-foreground)]">涵盖三要素、检波器、CE/RE 限值、谐波闪烁、ESD/EFT/Surge/RS/CS/Dips 参数、车载专项、12 条整改法则、IC/PCB 叠层与场地不确定度避坑。</p>
         </div>
         <div class="flex items-center gap-2.5 shrink-0">
-          <div class="flex-1 sm:w-32 h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lessonProgressTrack" aria-label="课程掌握进度">
+          <div class="flex-1 sm:w-32 h-2.5 rounded-full progress-track border border-[var(--border)] overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lessonProgressTrack" aria-label="课程掌握进度">
             <div id="lessonProgressBar" class="h-full bg-[var(--primary)] transition-all" style="width: 0%"></div>
           </div>
           <span id="lessonProgressText" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">0%</span>
@@ -513,9 +551,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs">
-        <button type="button" id="lessonFilterAllBtn" data-lfilter="all" class="lesson-filter chip-active px-3 py-1.5 rounded-full border border-[var(--border)] cursor-pointer">全部</button>
-        <button type="button" data-lfilter="todo" class="lesson-filter px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] cursor-pointer">待学习</button>
-        <button type="button" data-lfilter="done" class="lesson-filter px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] cursor-pointer">已掌握</button>
+        <button type="button" id="lessonFilterAllBtn" data-lfilter="all" aria-pressed="true" class="lesson-filter chip-active px-3 py-1.5 rounded-full border border-[var(--border)] cursor-pointer">全部</button>
+        <button type="button" data-lfilter="todo" aria-pressed="false" class="lesson-filter px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] cursor-pointer">待学习</button>
+        <button type="button" data-lfilter="done" aria-pressed="false" class="lesson-filter px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] cursor-pointer">已掌握</button>
         <button type="button" id="expandAllLessonsBtn" class="ml-auto px-2.5 py-1.5 rounded-lg text-[var(--link)] hover:underline cursor-pointer">全部展开 / 收起</button>
       </div>
 
@@ -530,25 +568,25 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
             <h2 class="text-sm sm:text-base font-bold">全球主要国家/地区 EMC 标准对照</h2>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">手机端支持按类别卡片速查，也可切换全景横表。</p>
           </div>
-          <div class="flex items-center gap-1.5 text-xs">
-            <button type="button" id="matrixViewCardsBtn" class="md:hidden chip-active px-2.5 py-1.5 rounded-lg border border-[var(--border)] cursor-pointer">卡片速查</button>
-            <button type="button" id="matrixViewTableBtn" class="md:hidden px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">全景横表</button>
+          <div class="flex md:hidden items-center gap-1.5 text-xs">
+            <button type="button" id="matrixViewCardsBtn" aria-pressed="true" class="chip-active px-2.5 py-1.5 rounded-lg border border-[var(--border)] cursor-pointer">卡片速查</button>
+            <button type="button" id="matrixViewTableBtn" aria-pressed="false" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">全景横表</button>
           </div>
         </div>
 
         <!-- Mobile-First Product Category Selector & Country Cards -->
         <div id="matrixMobilePanel" class="md:hidden space-y-3">
-          <div id="matrixCategoryChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 py-0.5"></div>
+          <div id="matrixCategoryChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-hint-x -mx-1 px-1 py-0.5"></div>
           <div id="matrixMobileCards" class="grid grid-cols-1 gap-2"></div>
         </div>
 
         <!-- Desktop Full Table -->
         <div id="matrixTableWrap" class="hidden md:block overflow-x-auto border border-[var(--border)] rounded-lg">
-          <table class="w-full text-xs text-left border-collapse min-w-[960px]">
-            <thead class="bg-[var(--background)] border-b border-[var(--border)]">
+          <table class="matrix-table w-full text-xs text-left border-separate min-w-[960px]">
+            <thead class="bg-[var(--background)]">
               <tr id="matrixHeadRow"></tr>
             </thead>
-            <tbody id="matrixBody" class="divide-y"></tbody>
+            <tbody id="matrixBody"></tbody>
           </table>
         </div>
       </div>
@@ -573,16 +611,16 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
             <p class="text-xs text-[var(--muted-foreground)]">手指拖动或鼠标悬停曲线，实时读取任意频率限值（支持传导、30–1000 MHz 与 1–6 GHz 对比）。</p>
           </div>
           <div class="grid grid-cols-3 sm:flex items-center gap-1.5">
-            <button type="button" id="chartModeCE" class="chip-active px-2 py-2 sm:px-2.5 sm:py-1.5 rounded-lg text-xs border border-[var(--border)] cursor-pointer text-center whitespace-nowrap">传导 CE</button>
-            <button type="button" id="chartModeRE" class="px-2 py-2 sm:px-2.5 sm:py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer text-center whitespace-nowrap">辐射 ≤1G</button>
-            <button type="button" id="chartModeREHF" class="px-2 py-2 sm:px-2.5 sm:py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer text-center whitespace-nowrap">高频 1–6G</button>
+            <button type="button" id="chartModeCE" aria-pressed="true" class="chip-active px-2 py-2 sm:px-2.5 sm:py-1.5 rounded-lg text-xs border border-[var(--border)] cursor-pointer text-center whitespace-nowrap">传导 CE</button>
+            <button type="button" id="chartModeRE" aria-pressed="false" class="px-2 py-2 sm:px-2.5 sm:py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer text-center whitespace-nowrap">辐射 ≤1G</button>
+            <button type="button" id="chartModeREHF" aria-pressed="false" class="px-2 py-2 sm:px-2.5 sm:py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer text-center whitespace-nowrap">高频 1–6G</button>
           </div>
         </div>
 
         <div id="chartLegend" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs"></div>
 
         <div class="relative w-full">
-          <canvas id="limitCanvas" aria-label="EMI 限值曲线交互对比图" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] block touch-none" style="height: 270px;"></canvas>
+          <canvas id="limitCanvas" aria-label="EMI 限值曲线交互对比图" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] block touch-none" style="height: 278px;"></canvas>
         </div>
         <div id="chartReadout" class="text-xs font-mono tabular-nums px-3 py-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-wrap items-center gap-x-4 gap-y-1 leading-relaxed"></div>
       </div>
@@ -709,11 +747,64 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
       </div>
       <div id="quizContainer" class="space-y-3"></div>
     </section>
+
+    <!-- ==================== TAB 6: GLOSSARY & FORMULAS ==================== -->
+    <section id="tab-glossary" role="tabpanel" aria-labelledby="tabbtn-glossary" class="tab-panel hidden space-y-3 sm:space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-2.5 sm:space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 id="glossaryTitle" class="text-sm sm:text-base font-bold">EMC 术语缩略语与工程公式速查</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">点击任意缩略语卡片可一键复制词条；100% 离线同步自 docs/07-glossary-and-formulas.md。</p>
+          </div>
+          <div class="grid grid-cols-3 sm:flex items-center gap-1.5 shrink-0 text-xs">
+            <button type="button" data-gview="all" aria-pressed="true" class="glossary-view chip-active px-2.5 py-1.5 rounded-lg border border-[var(--border)] cursor-pointer text-center whitespace-nowrap">全部</button>
+            <button type="button" data-gview="terms" aria-pressed="false" class="glossary-view px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer text-center whitespace-nowrap">缩略语</button>
+            <button type="button" data-gview="formulas" aria-pressed="false" class="glossary-view px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer text-center whitespace-nowrap">工程公式</button>
+          </div>
+        </div>
+
+        <div class="relative">
+          <input id="glossarySearchInput" type="search" inputmode="search" aria-label="搜索 EMC 术语或公式" placeholder="搜缩写 / 中英文 / 公式"
+            class="w-full pl-3 pr-8 py-2 text-base sm:text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          <button type="button" id="clearGlossarySearchBtn" aria-label="清空术语搜索"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] text-xs items-center justify-center cursor-pointer">
+            ×
+          </button>
+        </div>
+
+        <div id="glossaryCategoryChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-hint-x -mx-1 px-1 py-0.5"></div>
+
+        <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+          <span id="glossaryCount" class="tabular-nums">0/0 术语 · 0/0 公式</span>
+          <button type="button" id="resetGlossaryBtn" class="text-[var(--link)] hover:underline cursor-pointer py-0.5 whitespace-nowrap shrink-0">重置筛选</button>
+        </div>
+      </div>
+
+      <div id="glossaryTermsWrap" class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-sm font-bold">常用测试与认证缩略语</h3>
+          <span id="glossaryTermsSub" class="text-xs text-[var(--muted-foreground)] tabular-nums"></span>
+        </div>
+        <div id="glossaryTermsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5 sm:gap-3"></div>
+      </div>
+
+      <div id="glossaryFormulasWrap" class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-sm font-bold">EMC 高频工程计算公式</h3>
+          <span id="glossaryFormulasSub" class="text-xs text-[var(--muted-foreground)] tabular-nums"></span>
+        </div>
+        <div id="glossaryFormulasGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="max-w-7xl mx-auto px-3 sm:px-6 pt-2 pb-4 text-center text-xs text-[var(--muted-foreground)]">
     数据版本 2026.2 · 标准动态核查至 2026-12-22 · 纯离线运行，零外部依赖（实际认证请以官方现行标准文本为准）
   </footer>
+
+  <!-- Floating Copy Toast -->
+  <div id="copyToast" role="status" aria-live="polite"
+    class="hidden fixed bottom-16 right-4 z-50 px-3 py-1.5 rounded-lg bg-[var(--foreground)] text-[var(--background)] text-xs font-medium shadow-lg"></div>
 
   <!-- Floating Back-to-Top Button -->
   <button type="button" id="backToTopBtn" aria-label="返回顶部"
@@ -912,6 +1003,68 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
       { q: "18. 依据 CISPR 16-4-2，3 m 距离 30–1000 MHz 辐射发射与 150 kHz–30 MHz 传导发射的基准扩展不确定度 Uc_cispr 分别是：", options: ["3.4 dB 与 6.3 dB", "6.3 dB 与 3.4 dB", "10.0 dB 与 5.0 dB", "1.0 dB 与 0.5 dB"], ans: 1, exp: "CISPR 16-4-2 规定 3 m 辐射 (30–1000 MHz) 为 6.3 dB，150 kHz–30 MHz 电源传导为 3.4 dB（9–150 kHz 为 3.8 dB）。" }
     ];
 
+    // ==================== GLOSSARY (39 ABBREVIATIONS) & 14 FORMULAS ====================
+    const GLOSSARY_TERMS = [
+      { abbr: "AAN / ISN", en: "Asymmetric Artificial Network / Impedance Stabilization Network", zh: "不对称人工网络 / 阻抗稳定网络（用于网口/电信端口共模传导骚扰测量）", cat: "测试网络/场地" },
+      { abbr: "AE", en: "Auxiliary Equipment", zh: "辅助设备（配合 EUT 正常工作的配套设备，测试中须隔离放置以免干扰结果）", cat: "测试网络/场地" },
+      { abbr: "ALSE", en: "Absorber-Lined Shielded Enclosure", zh: "铺设吸波材料的屏蔽室（CISPR 25 / ISO 11452-2 / MIL-STD-461 常用）", cat: "测试网络/场地" },
+      { abbr: "AMN / LISN", en: "Artificial Mains Network / Line Impedance Stabilization Network", zh: "人工电源网络 / 线性阻抗稳定网络（民用 50 Ω/50 μH；车载 50 Ω/5 μH；军用 50 μH）", cat: "测试网络/场地" },
+      { abbr: "APD", en: "Amplitude Probability Distribution", zh: "幅度概率分布（统计高频数字噪声对通信影响的新型限值表征法）", cat: "检波/测量参数" },
+      { abbr: "AV / RMS-AV", en: "Average / RMS-Average Detector", zh: "平均值 / 均方根平均值检波器（表征窄带连续波能量）", cat: "检波/测量参数" },
+      { abbr: "BCI", en: "Bulk Current Injection", zh: "大电流注入法（ISO 11452-4 / MIL CS114，用注入钳往线束灌射频电流）", cat: "抗扰度/瞬态" },
+      { abbr: "BOR / UVLO", en: "Brown-Out Reset / Under-Voltage Lock-Out", zh: "欠压复位 / 欠压锁定（防 MCU 在电压暂降时进入假死态）", cat: "抗扰度/瞬态" },
+      { abbr: "CDN / CDNE", en: "Coupling/Decoupling Network (for Emission)", zh: "耦合去耦网络（EFT/CS/Surge 注入用；CDNE 用于 CISPR 15 30–300 MHz 简化辐射法）", cat: "测试网络/场地" },
+      { abbr: "CE / RE", en: "Conducted Emission / Radiated Emission", zh: "传导发射 / 辐射发射", cat: "检波/测量参数" },
+      { abbr: "CS / RS", en: "Conducted Susceptibility / Radiated Susceptibility", zh: "传导抗扰度（敏感度）/ 辐射抗扰度（敏感度）", cat: "抗扰度/瞬态" },
+      { abbr: "CM / DM", en: "Common Mode / Differential Mode", zh: "共模干扰（同向经大地回流，1–30 MHz 主力）/ 差模干扰（L-N 往返，0.15–1 MHz 主力）", cat: "检波/测量参数" },
+      { abbr: "CoC / DoC", en: "Certificate of Conformity / Declaration of Conformity", zh: "合格证书（机构发证）/ 符合性声明（厂商自我声明）", cat: "认证/法规" },
+      { abbr: "DOW", en: "Damped Oscillatory Wave", zh: "阻尼振荡波（IEC 61000-4-18，电网/变电站开关瞬态）", cat: "抗扰度/瞬态" },
+      { abbr: "DPI", en: "Direct Power Injection", zh: "直接功率注入法（IEC 62132-4 芯片级射频抗扰度）", cat: "抗扰度/瞬态" },
+      { abbr: "EMP / HIRF", en: "Electromagnetic Pulse / High-Intensity Radiated Field", zh: "核电磁脉冲（RS105）/ 高强度辐射场（DO-160G Sec 20 航空强雷达场）", cat: "抗扰度/瞬态" },
+      { abbr: "ESA", en: "Electrical/Electronic Sub-Assembly", zh: "车载电子电气组件（UN ECE R10 法规术语）", cat: "产品/系统" },
+      { abbr: "ESD / EFT", en: "Electrostatic Discharge / Electrical Fast Transient", zh: "静电放电（-4-2）/ 电快速瞬变脉冲群（-4-4）", cat: "抗扰度/瞬态" },
+      { abbr: "ESL / ESR", en: "Equivalent Series Inductance / Resistance", zh: "等效串联电感 / 电阻（决定去耦电容自谐振频率与滤波效果）", cat: "检波/测量参数" },
+      { abbr: "EUT", en: "Equipment Under Test", zh: "受试设备（被测产品）", cat: "测试网络/场地" },
+      { abbr: "FAR / SAC / OATS", en: "Fully Anechoic Room / Semi-Anechoic Chamber / Open Area Test Site", zh: "全电波暗室 / 半电波暗室（导电地面）/ 开阔试验场", cat: "测试网络/场地" },
+      { abbr: "FCB / TCB / NB / OCD", en: "Foreign/Telecom Certification Body / Notified Body / Designated Cert. Body", zh: "加拿大 FCB / 美国 TCB / 欧盟公告机构 NB / 巴西 OCD", cat: "认证/法规" },
+      { abbr: "GTEM / RC", en: "Gigahertz TEM Cell / Reverberation Chamber", zh: "吉赫兹横电磁波小室 / 混响室（多路径反射统计均匀场）", cat: "测试网络/场地" },
+      { abbr: "ILAC-MRA", en: "International Laboratory Accreditation Cooperation Mutual Recognition Arrangement", zh: "国际实验室认可合作组织多边互认协议（CNAS/A2LA 等）", cat: "认证/法规" },
+      { abbr: "IPT / WPT", en: "Inductive / Wireless Power Transfer", zh: "感应输电 / 无线功率传输（无线充电）", cat: "产品/系统" },
+      { abbr: "ISM", en: "Industrial, Scientific and Medical", zh: "工业、科学和医疗设备（CISPR 11 / FCC Part 18）", cat: "产品/系统" },
+      { abbr: "MME / ITE", en: "Multimedia Equipment / Information Technology Equipment", zh: "多媒体设备（CISPR 32/35）/ 信息技术设备", cat: "产品/系统" },
+      { abbr: "NSA / SVSWR", en: "Normalized Site Attenuation / Site Voltage Standing Wave Ratio", zh: "归一化场地衰减（≤1 GHz）/ 场地电压驻波比（>1 GHz）", cat: "测试网络/场地" },
+      { abbr: "PCE / EVSE / OBC", en: "Power Conversion Equipment / EV Supply Equipment / On-Board Charger", zh: "光储电力转换设备 / 非车载充电桩 / 车载充电机", cat: "产品/系统" },
+      { abbr: "PFC / THD", en: "Power Factor Correction / Total Harmonic Distortion", zh: "功率因数校正 / 总谐波畸变率（解决 61000-3-2 谐波）", cat: "产品/系统" },
+      { abbr: "PK / QP", en: "Peak / Quasi-Peak Detector", zh: "峰值检波器 / 准峰值检波器（表征脉冲重复频率主观骚扰度）", cat: "检波/测量参数" },
+      { abbr: "PFMF", en: "Power Frequency Magnetic Field", zh: "工频磁场（50/60 Hz，IEC 61000-4-8）", cat: "抗扰度/瞬态" },
+      { abbr: "RBW / VBW", en: "Resolution Bandwidth / Video Bandwidth", zh: "分辨率带宽 / 视频带宽（CISPR 规定 6 dB 带宽）", cat: "检波/测量参数" },
+      { abbr: "REESS", en: "Rechargeable Energy Storage System", zh: "可充电储能系统（新能源汽车动力电池系统）", cat: "产品/系统" },
+      { abbr: "SDoC", en: "Supplier's Declaration of Conformity", zh: "供应商符合性声明（FCC Part 15B / Part 18 主流路径）", cat: "认证/法规" },
+      { abbr: "SRF / SSCG", en: "Self-Resonant Frequency / Spread Spectrum Clock Generation", zh: "自谐振频率 / 展频时钟（分散单频时钟谐波峰值能量）", cat: "检波/测量参数" },
+      { abbr: "TCF", en: "Technical Construction File", zh: "技术文档（欧盟 CE 合规必备归档资料）", cat: "认证/法规" },
+      { abbr: "U_cispr / U_lab", en: "Measurement Instrumentation Uncertainty", zh: "CISPR 基准测量不确定度 / 实验室自身扩展不确定度（CISPR 16-4-2）", cat: "检波/测量参数" },
+      { abbr: "UFA", en: "Uniform Field Area", zh: "均匀场域（IEC 61000-4-3 16 点校准区域）", cat: "测试网络/场地" }
+    ];
+
+    const GLOSSARY_FORMULAS = [
+      { title: "电压 / 场强 dB 换算", group: "对数分贝与单位", expr: "dBμV = 20·log₁₀(V / 1 μV)\ndBμV/m = 20·log₁₀(E / 1 μV/m)", note: "常用倍数：+3 dB ≈ 1.41× 电压(2× 功率)、+6 dB ≈ 2× 电压(4× 功率)、+10 dB ≈ 3.16× 电压(10× 功率)、+20 dB = 10× 电压(100× 功率)。" },
+      { title: "50 Ω 系统电压与功率换算", group: "对数分贝与单位", expr: "dBm = dBμV − 107.0   （精确值 106.99）", note: "仅适用于 50 Ω 端口电压，不可直接用于自由空间场强。" },
+      { title: "远场电场与磁场换算", group: "对数分贝与单位", expr: "E (dBμV/m) = H (dBμA/m) + 51.5 dB", note: "自由空间波阻抗 Z₀ = 377 Ω，20·log₁₀(377) ≈ 51.53 dB。" },
+      { title: "远场测试距离外推", group: "距离与天线系数", expr: "E(d₂) = E(d₁) + 20·log₁₀(d₁ / d₂)", note: "10 m → 3 m 修正量 Δ ≈ +10.46 dB，工程标准常取 +10 dB。" },
+      { title: "暗室实测场强合成公式", group: "距离与天线系数", expr: "E (dBμV/m) = V_receiver (dBμV) + AF (dB/m) + CL (dB) − Gain_preamp (dB)", note: "AF 为天线系数，CL 为线缆插损，Gain_preamp 为前置放大器增益。" },
+      { title: "信号拐点带宽（Knee Frequency）", group: "信号完整性与辐射", expr: "f_knee ≈ 0.35 / t_r   （t_r 为 10%–90% 上升时间）", note: "设计关注上限频率建议取 (3 ~ 5) × f_knee。" },
+      { title: "自由空间波长与安全缝隙", group: "信号完整性与辐射", expr: "λ₀ = c / f ≈ 300 / f_MHz (m)\nL_slot,max ≤ λ₀ / 20", note: "PCB FR-4 介质中（ε_eff ≈ 3.8–4.2），波长缩短约 λ₀ / √ε_eff ≈ 0.5·λ₀。" },
+      { title: "小电流环远场辐射估算", group: "信号完整性与辐射", expr: "E ∝ (f² · A · I) / r", note: "频率 f 翻倍辐射增 +12 dB，环路面积 A 翻倍增 +6 dB。" },
+      { title: "屏蔽效能（SE）", group: "屏蔽与滤波谐振", expr: "SE (dB) = A + R + B", note: "A 为吸收损耗，R 为反射损耗，B 为多次反射修正项。" },
+      { title: "趋肤深度（Skin Depth）", group: "屏蔽与滤波谐振", expr: "δ = √(ρ / (π · f · μ₀ · μ_r))\n铜 20°C：δ ≈ 66 / √f_MHz (μm)", note: "铜在 1 MHz 时 δ ≈ 66 μm，100 MHz 时仅约 6.6 μm。" },
+      { title: "LC 滤波截止 / 电容自谐振（SRF）", group: "屏蔽与滤波谐振", expr: "f₀ = 1 / (2π · √(L · C))", note: "高于 SRF 后电容呈感性，去耦效果急剧下降，应控制寄生 ESL。" },
+      { title: "CISPR 14-1 喀呖声（Click）放宽限值", group: "屏蔽与滤波谐振", expr: "N < 0.2 次/分：Lq = L + 44 dB\n0.2 ≤ N < 30：Lq = L + 20·log₁₀(30 / N) dB\nN ≥ 30 次/分：Lq = L", note: "N 为每分钟喀呖声率，L 为连续骚扰准峰值限值。" },
+      { title: "浪涌短路峰值电流", group: "浪涌与 ESD 能量", expr: "I_peak = V_oc / R_eff", note: "2 Ω 差模 1 kV = 500 A；12 Ω 共模 2 kV ≈ 167 A。" },
+      { title: "ESD 储能对比", group: "浪涌与 ESD 能量", expr: "E = ½ · C · V²", note: "同电压下 ISO 10605（330 pF）能量是 IEC 61000-4-2（150 pF）的 2.2 倍。" }
+    ];
+
+    const GLOSSARY_CATS = ["全部", ...new Set(GLOSSARY_TERMS.map(t => t.cat))];
+
     // ==================== HELPERS: SAFE STORAGE & ESCAPING ====================
     function esc(str) {
       return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -951,7 +1104,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
 
     // ==================== STATE ====================
     const REGIONS = ["全部", "国际", "欧盟", "英国", "中国", "中国香港", "美国", "加拿大", "日本", "韩国", "中国台湾", "澳新", "印度", "俄/欧亚", "美洲其他", "东南亚/中东/非洲"];
-    const CHART_PAD = { top: 24, right: 16, bottom: 38, left: 42 };
+    const CHART_PAD = { top: 26, right: 16, bottom: 44, left: 42 };
     let lastModalTrigger = null;
 
     let state = {
@@ -971,7 +1124,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
       chartMode: "CE",
       hoverFreq: 0.5,
       quizAnswers: {},
-      activeModalId: null
+      activeModalId: null,
+      glossarySearch: "",
+      glossaryCat: "全部",
+      glossaryView: "all"
     };
 
     function saveState() {
@@ -982,12 +1138,16 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
 
     function updateHeaderBadges() {
       const regionCount = new Set(STANDARDS.map(s => s.region)).size;
-      document.getElementById("headerSubtitle").textContent = `${regionCount} 大区域 ${STANDARDS.length} 项完整标准 · ${LESSONS.length} 节核心知识课 · 限值曲线与 5 项工程计算`;
+      document.getElementById("headerSubtitle").textContent = `${regionCount} 大区域 ${STANDARDS.length} 项完整标准 · ${LESSONS.length} 节知识课 · 限值曲线/计算 · ${GLOSSARY_TERMS.length} 术语/${GLOSSARY_FORMULAS.length} 公式`;
+      document.getElementById("glossaryTitle").textContent = `EMC 术语缩略语与工程公式速查（${GLOSSARY_TERMS.length} 词条 · ${GLOSSARY_FORMULAS.length} 公式）`;
       document.getElementById("lessonsTitle").textContent = `EMC 核心知识课速查（${LESSONS.length} 节高频精讲）`;
       document.getElementById("lessonFilterAllBtn").textContent = `全部 (${LESSONS.length})`;
       document.getElementById("quizTitle").textContent = `EMC 核心标准与实战随堂自测（${QUIZ_QUESTIONS.length} 题）`;
 
-      document.getElementById("studyBadge").textContent = `课程 ${state.masteredLessons.length}/${LESSONS.length}`;
+      const studyBadge = document.getElementById("studyBadge");
+      const isNarrow = window.innerWidth < 640;
+      studyBadge.textContent = `${isNarrow ? "课" : "课程"} ${state.masteredLessons.length}/${LESSONS.length}`;
+      studyBadge.title = `已掌握课程 ${state.masteredLessons.length}/${LESSONS.length}`;
       document.getElementById("favBadge").textContent = `★ ${state.favorites.length}`;
       const pct = LESSONS.length ? Math.round((state.masteredLessons.length / LESSONS.length) * 100) : 0;
       document.getElementById("lessonProgressBar").style.width = `${pct}%`;
@@ -1057,7 +1217,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
       const wrap = document.getElementById("regionChips");
       wrap.innerHTML = REGIONS.map(r => {
         const active = state.region === r ? "chip-active" : "bg-[var(--background)] text-[var(--foreground)]";
-        return `<button type="button" data-region="${esc(r)}" aria-pressed="${state.region === r}" class="region-chip ${active} px-3 py-1.5 sm:py-1 rounded-full text-xs border border-[var(--border)] whitespace-nowrap cursor-pointer transition">${esc(r)}</button>`;
+        return `<button type="button" data-region="${esc(r)}" aria-pressed="${state.region === r}" class="region-chip ${active} px-3 py-1.5 sm:py-1 rounded-full text-xs border border-[var(--border)] whitespace-nowrap cursor-pointer transition shrink-0">${esc(r)}</button>`;
       }).join("");
       wrap.querySelectorAll(".region-chip").forEach(b => {
         b.addEventListener("click", () => {
@@ -1276,6 +1436,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
     document.getElementById("mobileFilterToggle").addEventListener("click", (e) => {
       state.mobileFiltersOpen = !state.mobileFiltersOpen;
       e.currentTarget.setAttribute("aria-expanded", String(state.mobileFiltersOpen));
+      e.currentTarget.classList.toggle("chip-active", state.mobileFiltersOpen);
+      e.currentTarget.classList.toggle("bg-[var(--background)]", !state.mobileFiltersOpen);
       const box = document.getElementById("secondaryFilters");
       box.classList.toggle("hidden", !state.mobileFiltersOpen);
       box.classList.toggle("flex", state.mobileFiltersOpen);
@@ -1390,11 +1552,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
       btn.addEventListener("click", () => {
         state.lessonFilter = btn.dataset.lfilter;
         document.querySelectorAll(".lesson-filter").forEach(b => {
-          b.classList.remove("chip-active");
-          b.classList.add("bg-[var(--card)]");
+          const active = b === btn;
+          b.classList.toggle("chip-active", active);
+          b.classList.toggle("bg-[var(--card)]", !active);
+          b.setAttribute("aria-pressed", String(active));
         });
-        btn.classList.add("chip-active");
-        btn.classList.remove("bg-[var(--card)]");
         renderLessons();
       });
     });
@@ -1440,11 +1602,13 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
       if (state.matrixMobileMode === "cards") {
         cardsBtn.classList.add("chip-active"); cardsBtn.classList.remove("bg-[var(--background)]");
         tableBtn.classList.remove("chip-active"); tableBtn.classList.add("bg-[var(--background)]");
+        cardsBtn.setAttribute("aria-pressed", "true"); tableBtn.setAttribute("aria-pressed", "false");
         mobilePanel.classList.remove("hidden");
         tableWrap.classList.add("hidden");
       } else {
         tableBtn.classList.add("chip-active"); tableBtn.classList.remove("bg-[var(--background)]");
         cardsBtn.classList.remove("chip-active"); cardsBtn.classList.add("bg-[var(--background)]");
+        tableBtn.setAttribute("aria-pressed", "true"); cardsBtn.setAttribute("aria-pressed", "false");
         mobilePanel.classList.add("hidden");
         tableWrap.classList.remove("hidden");
       }
@@ -1459,13 +1623,13 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
 
     function renderMatrix() {
       document.getElementById("matrixHeadRow").innerHTML =
-        `<th class="p-2.5 font-semibold sticky left-0 bg-[var(--background)] border-r border-[var(--border)]">产品类别</th>` +
+        `<th class="p-2.5 font-semibold matrix-sticky-col bg-[var(--background)]">产品类别</th>` +
         MATRIX_COLS.map(c => `<th class="p-2.5 font-semibold whitespace-nowrap">${esc(c)}</th>`).join("");
 
       document.getElementById("matrixBody").innerHTML = MATRIX_ROWS.map(row => `
-        <tr class="hover:bg-[var(--background)] transition">
+        <tr class="transition">
           ${row.map((cell, i) => i === 0
-            ? `<td class="p-2.5 font-semibold sticky left-0 bg-[var(--card)] border-r border-[var(--border)] whitespace-nowrap">${esc(cell)}</td>`
+            ? `<td class="p-2.5 font-semibold matrix-sticky-col bg-[var(--card)]">${esc(cell)}</td>`
             : `<td class="p-2.5 font-mono text-[var(--muted-foreground)]">${esc(cell)}</td>`
           ).join("")}
         </tr>
@@ -1594,7 +1758,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
         ctx.beginPath(); ctx.moveTo(x, CHART_PAD.top); ctx.lineTo(x, H - CHART_PAD.bottom); ctx.stroke();
         ctx.setLineDash([]);
         const isLast = idx === xTicks.length - 1;
-        const gapNeeded = W < 420 ? 38 : 32;
+        const gapNeeded = W < 360 ? 44 : W < 420 ? 38 : 32;
         if (idx === 0 || isLast || (x - lastXLabel >= gapNeeded && (xOf(fMax) - x >= gapNeeded))) {
           ctx.fillStyle = muted;
           ctx.textAlign = idx === 0 ? "left" : isLast ? "right" : "center";
@@ -1606,9 +1770,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
       ctx.fillStyle = muted;
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
-      ctx.fillText(mode === "CE" ? "限值 (dBμV)" : "3m 限值 (dBμV/m)", CHART_PAD.left, 5);
+      ctx.fillText(mode === "CE" ? "限值 (dBμV)" : mode === "RE" ? "3m QP 限值 (dBμV/m)" : "3m PK/AV 限值 (dBμV/m)", CHART_PAD.left, 6);
       ctx.textAlign = "right";
-      ctx.fillText(mode === "RE_HF" ? "频率 (GHz, 对数)" : "频率 (MHz, 对数)", W - CHART_PAD.right, H - 14);
+      ctx.textBaseline = "bottom";
+      ctx.fillText(mode === "RE_HF" ? "频率 (GHz, 对数)" : "频率 (MHz, 对数)", W - CHART_PAD.right, H - 5);
 
       function drawCurve(pts, color, dash = []) {
         ctx.strokeStyle = color;
@@ -1630,10 +1795,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
 
       if (mode === "CE") {
         drawCurve([[0.15,79],[0.5,79],[0.5,73],[30,73]], c4);
-        drawCurve([[0.15,66],[0.5,66],[0.5,60],[30,60]], c4, [6,4]);
         drawCurve([[0.15,66],[0.5,56],[5,56],[5,60],[30,60]], c1);
+        drawCurve([[0.15,66],[0.5,66],[0.5,60],[30,60]], c4, [6,6]);
         drawCurve([[0.15,56],[0.5,46],[5,46],[5,50],[30,50]], c2, [6,4]);
-        renderChartLegend([["Class A QP", c4, false], ["Class A AV", c4, true], ["Class B QP", c1, false], ["Class B AV", c2, true]]);
+        renderChartLegend([["CISPR 32 Class A QP", c4, false], ["CISPR 32 Class A AV", c4, true], ["CISPR 32 Class B QP", c1, false], ["CISPR 32 Class B AV", c2, true]]);
         dots = [
           [getCEVal(f, "A", "QP"), c4], [getCEVal(f, "A", "AV"), c4],
           [getCEVal(f, "B", "QP"), c1], [getCEVal(f, "B", "AV"), c2]
@@ -1642,15 +1807,15 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
         drawCurve([[30,50],[230,50],[230,57],[1000,57]], c4);
         drawCurve([[30,40],[230,40],[230,47],[1000,47]], c1);
         drawCurve([[30,40],[88,40],[88,43.5],[216,43.5],[216,46],[960,46],[960,54],[1000,54]], c3, [6,4]);
-        renderChartLegend([["CISPR 32 Class A (3m)", c4, false], ["CISPR 32 Class B (3m)", c1, false], ["FCC 15B Class B (3m)", c3, true]]);
+        renderChartLegend([["CISPR 32 Class A (3m QP)", c4, false], ["CISPR 32 Class B (3m QP)", c1, false], ["FCC 15B Class B (3m QP)", c3, true]]);
         dots = [
           [getREVal(f, "CISPR_A"), c4], [getREVal(f, "CISPR_B"), c1], [getREVal(f, "FCC_B"), c3]
         ];
       } else {
-        drawCurve([[1,74],[6,74]], c3, [6,4]);
-        drawCurve([[1,54],[6,54]], c4, [6,4]);
         drawCurve([[1,70],[3,70],[3,74],[6,74]], c1);
         drawCurve([[1,50],[3,50],[3,54],[6,54]], c2);
+        drawCurve([[1,74],[6,74]], c3, [6,6]);
+        drawCurve([[1,54],[6,54]], c4, [6,6]);
         renderChartLegend([["CISPR 32 B PK", c1, false], ["CISPR 32 B AV", c2, false], ["FCC 15B PK", c3, true], ["FCC 15B AV", c4, true]]);
         dots = [
           [getREHFVal(f, "CISPR_B", "PK"), c1], [getREHFVal(f, "CISPR_B", "AV"), c2],
@@ -1678,7 +1843,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
         const caNum = getREVal(f, "CISPR_A");
         const diffNum = fbNum - cbNum;
         const diffStr = diffNum > 0 ? `+${diffNum.toFixed(1)}` : diffNum.toFixed(1);
-        rd.innerHTML = `<span><b>${f.toFixed(1)} MHz</b></span><span>CISPR B: <b>${cbNum.toFixed(1)}</b> dBμV/m</span><span>FCC B: <b>${fbNum.toFixed(1)}</b> (差 ${diffStr} dB)</span><span>CISPR A: <b>${caNum.toFixed(1)}</b></span>`;
+        rd.innerHTML = `<span><b>${f.toFixed(1)} MHz</b></span><span>CISPR B: <b>${cbNum.toFixed(1)}</b> dBμV/m</span><span>FCC B: <b>${fbNum.toFixed(1)}</b> (差 ${diffStr} dB)</span><span>CISPR A: <b>${caNum.toFixed(1)}</b> dBμV/m</span>`;
       } else {
         const cp = getREHFVal(f, "CISPR_B", "PK");
         const ca = getREHFVal(f, "CISPR_B", "AV");
@@ -1686,7 +1851,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
         const fa = getREHFVal(f, "FCC_B", "AV");
         const diffNum = fp - cp;
         const diffStr = diffNum > 0 ? `+${diffNum.toFixed(1)}` : diffNum.toFixed(1);
-        rd.innerHTML = `<span><b>${f.toFixed(2)} GHz</b></span><span>CISPR 32 B: PK <b>${cp}</b> / AV <b>${ca}</b></span><span>FCC 15B: PK <b>${fp}</b> / AV <b>${fa}</b> (差 ${diffStr} dB)</span>`;
+        rd.innerHTML = `<span><b>${f.toFixed(2)} GHz</b></span><span>CISPR 32 B: PK <b>${cp}</b> / AV <b>${ca}</b> dBμV/m</span><span>FCC 15B: PK <b>${fp}</b> / AV <b>${fa}</b> (差 ${diffStr} dB)</span>`;
       }
     }
 
@@ -1720,12 +1885,16 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
           const active = bmode === mode;
           el.classList.toggle("chip-active", active);
           el.classList.toggle("bg-[var(--background)]", !active);
+          el.setAttribute("aria-pressed", String(active));
         });
         drawChart();
       });
     });
 
-    window.addEventListener("resize", () => { if (state.activeTab === "tools") drawChart(); });
+    window.addEventListener("resize", () => {
+      updateHeaderBadges();
+      if (state.activeTab === "tools") drawChart();
+    });
     window.addEventListener("themechange", () => { if (state.activeTab === "tools") drawChart(); });
 
     // ==================== 5 ENGINEERING CALCULATORS ====================
@@ -1877,6 +2046,178 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
       renderQuiz();
     });
 
+    // ==================== TAB 6: GLOSSARY & FORMULAS ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("copyToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 1800);
+    }
+
+    function copyTextOffline(text, label) {
+      const fallbackCopy = () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(`已复制：${label}`);
+        } catch (_) {
+          showToast(`复制失败，请手动复制：${label}`);
+        }
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(`已复制：${label}`)).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function renderGlossaryCategoryChips() {
+      const wrap = document.getElementById("glossaryCategoryChips");
+      wrap.innerHTML = GLOSSARY_CATS.map(c => {
+        const active = state.glossaryCat === c;
+        return `<button type="button" data-gcat="${esc(c)}" aria-pressed="${active}" class="glossary-cat ${active ? 'chip-active' : 'bg-[var(--background)] text-[var(--foreground)]'} px-3 py-1.5 sm:py-1 rounded-full text-xs border border-[var(--border)] whitespace-nowrap cursor-pointer transition shrink-0">${esc(c)}</button>`;
+      }).join("");
+      wrap.querySelectorAll(".glossary-cat").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.glossaryCat = btn.dataset.gcat;
+          renderGlossaryCategoryChips();
+          renderGlossary();
+        });
+      });
+    }
+
+    function renderGlossary() {
+      const q = state.glossarySearch.trim().toLowerCase();
+      const showTerms = state.glossaryView !== "formulas";
+      const showFormulas = state.glossaryView !== "terms";
+
+      const matchedTerms = GLOSSARY_TERMS.filter(t => {
+        if (state.glossaryCat !== "全部" && t.cat !== state.glossaryCat) return false;
+        if (!q) return true;
+        return `${t.abbr} ${t.en} ${t.zh} ${t.cat}`.toLowerCase().includes(q);
+      });
+
+      const matchedFormulas = GLOSSARY_FORMULAS.filter(fm => {
+        if (!q) return true;
+        return `${fm.title} ${fm.group} ${fm.expr} ${fm.note}`.toLowerCase().includes(q);
+      });
+
+      document.getElementById("glossaryCount").textContent = `${matchedTerms.length}/${GLOSSARY_TERMS.length} 术语 · ${matchedFormulas.length}/${GLOSSARY_FORMULAS.length} 公式`;
+      document.getElementById("glossaryTermsWrap").classList.toggle("hidden", !showTerms);
+      document.getElementById("glossaryFormulasWrap").classList.toggle("hidden", !showFormulas);
+      document.getElementById("glossaryCategoryChips").classList.toggle("hidden", !showTerms);
+      document.getElementById("glossaryTermsSub").textContent = `${matchedTerms.length} 条`;
+      document.getElementById("glossaryFormulasSub").textContent = `${matchedFormulas.length} 条`;
+
+      const tGrid = document.getElementById("glossaryTermsGrid");
+      if (!matchedTerms.length) {
+        tGrid.innerHTML = `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">未找到匹配缩略语，请放宽关键词或切换分类。</div>`;
+      } else {
+        tGrid.innerHTML = matchedTerms.map((t, idx) => `
+          <button type="button" data-copy-idx="${idx}" aria-label="复制 ${esc(t.abbr)}"
+            class="glossary-term text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] active:scale-[0.995] rounded-xl p-3.5 space-y-1.5 transition cursor-pointer flex flex-col justify-between gap-1.5">
+            <div class="w-full space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <span class="font-mono font-bold text-sm text-[var(--foreground)] break-words">${esc(t.abbr)}</span>
+                <span class="px-2 py-0.5 rounded-full text-xs badge-emi shrink-0">${esc(t.cat)}</span>
+              </div>
+              <div class="text-xs font-mono text-[var(--muted-foreground)] break-words leading-snug">${esc(t.en)}</div>
+            </div>
+            <p class="text-xs text-[var(--foreground)] leading-relaxed">${esc(t.zh)}</p>
+          </button>
+        `).join("");
+        tGrid.querySelectorAll(".glossary-term").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const item = matchedTerms[parseInt(btn.dataset.copyIdx, 10)];
+            if (item) copyTextOffline(`${item.abbr} (${item.en}) — ${item.zh}`, item.abbr);
+          });
+        });
+      }
+
+      const fGrid = document.getElementById("glossaryFormulasGrid");
+      if (!matchedFormulas.length) {
+        fGrid.innerHTML = `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">未找到匹配公式，请放宽关键词。</div>`;
+      } else {
+        fGrid.innerHTML = matchedFormulas.map((fm, idx) => `
+          <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-xs sm:text-sm font-bold leading-snug">${esc(fm.title)}</h4>
+                <span class="px-2 py-0.5 rounded-full text-xs badge-both shrink-0">${esc(fm.group)}</span>
+              </div>
+              <pre class="m-0 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono text-xs leading-relaxed overflow-x-auto text-[var(--foreground)]">${esc(fm.expr)}</pre>
+            </div>
+            <div class="flex items-end justify-between gap-2 pt-1">
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed flex-1">${esc(fm.note)}</p>
+              <button type="button" data-copy-fm="${idx}" class="glossary-copy-fm px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs cursor-pointer shrink-0">复制</button>
+            </div>
+          </article>
+        `).join("");
+        fGrid.querySelectorAll(".glossary-copy-fm").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const fm = matchedFormulas[parseInt(btn.dataset.copyFm, 10)];
+            if (fm) copyTextOffline(`${fm.title}\n${fm.expr}\n${fm.note}`, fm.title);
+          });
+        });
+      }
+    }
+
+    const glossarySearchEl = document.getElementById("glossarySearchInput");
+    const clearGlossarySearchBtn = document.getElementById("clearGlossarySearchBtn");
+    function syncGlossaryClearBtn() {
+      const hasVal = glossarySearchEl.value.length > 0;
+      clearGlossarySearchBtn.classList.toggle("hidden", !hasVal);
+      clearGlossarySearchBtn.classList.toggle("flex", hasVal);
+    }
+    glossarySearchEl.addEventListener("input", (e) => {
+      state.glossarySearch = e.target.value;
+      syncGlossaryClearBtn();
+      renderGlossary();
+    });
+    clearGlossarySearchBtn.addEventListener("click", () => {
+      state.glossarySearch = "";
+      glossarySearchEl.value = "";
+      syncGlossaryClearBtn();
+      renderGlossary();
+      glossarySearchEl.focus();
+    });
+    document.querySelectorAll(".glossary-view").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.glossaryView = btn.dataset.gview;
+        document.querySelectorAll(".glossary-view").forEach(b => {
+          const active = b === btn;
+          b.classList.toggle("chip-active", active);
+          b.classList.toggle("bg-[var(--background)]", !active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        renderGlossary();
+      });
+    });
+    document.getElementById("resetGlossaryBtn").addEventListener("click", () => {
+      state.glossarySearch = "";
+      state.glossaryCat = "全部";
+      state.glossaryView = "all";
+      glossarySearchEl.value = "";
+      syncGlossaryClearBtn();
+      document.querySelectorAll(".glossary-view").forEach(b => {
+        const active = b.dataset.gview === "all";
+        b.classList.toggle("chip-active", active);
+        b.classList.toggle("bg-[var(--background)]", !active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      renderGlossaryCategoryChips();
+      renderGlossary();
+    });
+
     // ==================== BACK TO TOP BUTTON ====================
     const backBtn = document.getElementById("backToTopBtn");
     window.addEventListener("scroll", () => {
@@ -1895,6 +2236,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
         btn.textContent = dark ? "☀️" : "🌙";
         const label = dark ? "切换到浅色主题" : "切换到深色主题";
         btn.setAttribute("aria-label", label);
+        btn.setAttribute("aria-pressed", String(dark));
         btn.setAttribute("title", label);
       }
       function applyTheme(dark) {
@@ -1915,6 +2257,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monos
     renderMatrix();
     updateCalculators();
     renderQuiz();
+    renderGlossaryCategoryChips();
+    renderGlossary();
   </script>
 </body>
 </html>
