@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>EMC 全球测试标准与核心知识学习库</title>
+  <style>
+:root {
+  --background: #f8fafc;
+  --content: #ffffff;
+  --card: #ffffff;
+  --sidebar: #f1f5f9;
+  --border: #e2e8f0;
+  --card-border: #e2e8f0;
+  --foreground: #0f172a;
+  --muted-foreground: #475569;
+  --placeholder: #94a3b8;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --link: #2563eb;
+  --success: #16a34a;
+  --warning: #d97706;
+  --error: #dc2626;
+  --chart-1: #2563eb;
+  --chart-2: #059669;
+  --chart-3: #d97706;
+  --chart-4: #dc2626;
+}
+html.dark {
+  --background: #0b1120;
+  --content: #111827;
+  --card: #131c31;
+  --sidebar: #0f172a;
+  --border: #24324d;
+  --card-border: #24324d;
+  --foreground: #f1f5f9;
+  --muted-foreground: #94a3b8;
+  --placeholder: #64748b;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --link: #60a5fa;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #f87171;
+  --chart-1: #60a5fa;
+  --chart-2: #34d399;
+  --chart-3: #fbbf24;
+  --chart-4: #f87171;
+}
+*, *::before, *::after { box-sizing: border-box; border-color: var(--border); }
+html { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif; font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background-color: var(--background); color: var(--foreground); }
+button, input, select { font-family: inherit; color: inherit; }
+button { background: transparent; border: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+ul { margin: 0; padding: 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.92em; padding: 0.1rem 0.3rem; border-radius: 0.25rem; background: var(--background); border: 1px solid var(--border); }
+
+/* Layout & Display */
+.block { display: block; }
+.inline-block { display: inline-block; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+.hidden { display: none !important; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.sticky { position: sticky; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.top-0 { top: 0; }
+.top-1\/2 { top: 50%; }
+.left-0 { left: 0; }
+.right-2 { right: 0.5rem; }
+.right-4 { right: 1rem; }
+.bottom-4 { bottom: 1rem; }
+.-translate-y-1\/2 { transform: translateY(-50%); }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-x-hidden { overflow-x: hidden; }
+.overflow-y-auto { overflow-y: auto; }
+.overscroll-contain { overscroll-behavior: contain; }
+
+/* Flex & Grid */
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-1 { flex: 1 1 0%; }
+.shrink-0 { flex-shrink: 0; }
+.items-start { align-items: flex-start; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.col-span-full { grid-column: 1 / -1; }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-x-4 { column-gap: 1rem; }
+.gap-y-1 { row-gap: 0.25rem; }
+.gap-y-1\.5 { row-gap: 0.375rem; }
+
+/* Spacing */
+.mx-auto { margin-left: auto; margin-right: auto; }
+.ml-auto { margin-left: auto; }
+.mr-1 { margin-right: 0.25rem; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.-mx-1 { margin-left: -0.25rem; margin-right: -0.25rem; }
+.-mx-3 { margin-left: -0.75rem; margin-right: -0.75rem; }
+.p-2\.5 { padding: 0.625rem; }
+.p-3 { padding: 0.75rem; }
+.p-3\.5 { padding: 0.875rem; }
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.pt-0\.5 { padding-top: 0.125rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-2\.5 { padding-top: 0.625rem; }
+.pb-0\.5 { padding-bottom: 0.125rem; }
+.pb-2 { padding-bottom: 0.5rem; }
+.pb-4 { padding-bottom: 1rem; }
+.pb-14 { padding-bottom: 3.5rem; }
+.pl-3 { padding-left: 0.75rem; }
+.pl-4 { padding-left: 1rem; }
+.pr-8 { padding-right: 2rem; }
+.space-y-1 > * + * { margin-top: 0.25rem; }
+.space-y-1\.5 > * + * { margin-top: 0.375rem; }
+.space-y-2 > * + * { margin-top: 0.5rem; }
+.space-y-2\.5 > * + * { margin-top: 0.625rem; }
+.space-y-3 > * + * { margin-top: 0.75rem; }
+.space-y-4 > * + * { margin-top: 1rem; }
+
+/* Sizing */
+.w-full { width: 100%; }
+.w-4 { width: 1rem; }
+.w-6 { width: 1.5rem; }
+.w-7 { width: 1.75rem; }
+.w-8 { width: 2rem; }
+.w-10 { width: 2.5rem; }
+.h-0 { height: 0; }
+.h-1 { height: 0.25rem; }
+.h-2\.5 { height: 0.625rem; }
+.h-6 { height: 1.5rem; }
+.h-7 { height: 1.75rem; }
+.h-8 { height: 2rem; }
+.h-full { height: 100%; }
+.min-h-screen { min-height: 100vh; }
+.min-w-0 { min-width: 0; }
+.min-w-\[120px\] { min-width: 120px; }
+.min-w-\[130px\] { min-width: 130px; }
+.min-w-\[960px\] { min-width: 960px; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-7xl { max-width: 80rem; }
+.max-h-\[90vh\] { max-height: 90vh; }
+
+/* Typography */
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.tracking-tight { letter-spacing: -0.025em; }
+.leading-none { line-height: 1; }
+.leading-snug { line-height: 1.375; }
+.leading-relaxed { line-height: 1.625; }
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.whitespace-nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.break-words { overflow-wrap: break-word; }
+.break-all { word-break: break-all; }
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.list-disc { list-style-type: disc; }
+.antialiased { -webkit-font-smoothing: antialiased; }
+
+/* Colors & Borders */
+.bg-\[var\(--background\)\] { background-color: var(--background); }
+.bg-\[var\(--card\)\] { background-color: var(--card); }
+.bg-\[var\(--primary\)\] { background-color: var(--primary); }
+.bg-\[var\(--border\)\] { background-color: var(--border); }
+.bg-black\/55 { background-color: rgba(0, 0, 0, 0.55); }
+.text-\[var\(--foreground\)\] { color: var(--foreground); }
+.text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+.text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+.text-\[var\(--link\)\] { color: var(--link); }
+.text-\[var\(--warning\)\] { color: var(--warning); }
+.placeholder\:text-\[var\(--placeholder\)\]::placeholder { color: var(--placeholder); }
+.border { border: 1px solid var(--border); }
+.border-t { border-top: 1px solid var(--border); }
+.border-b { border-bottom: 1px solid var(--border); }
+.border-r { border-right: 1px solid var(--border); }
+.border-t-2 { border-top-width: 2px; }
+.border-l-4 { border-left: 4px solid var(--primary); }
+.border-solid { border-style: solid; }
+.border-dashed { border-style: dashed; }
+.border-\[var\(--border\)\] { border-color: var(--border); }
+.border-\[var\(--primary\)\] { border-color: var(--primary); }
+.border-\[var\(--warning\)\] { border-color: var(--warning); }
+.border-\[var\(--success\)\] { border-color: var(--success); }
+.border-\[var\(--error\)\] { border-color: var(--error); }
+.border-collapse { border-collapse: collapse; }
+.divide-y > * + * { border-top: 1px solid var(--border); }
+.rounded { border-radius: 0.25rem; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.rounded-t-2xl { border-top-left-radius: 1rem; border-top-right-radius: 1rem; }
+.rounded-full { border-radius: 9999px; }
+.shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2), 0 4px 6px -4px rgba(0,0,0,0.15); }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); }
+.backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+
+/* Interactions */
+.cursor-pointer { cursor: pointer; }
+.select-none { user-select: none; -webkit-user-select: none; }
+.touch-none { touch-action: none; }
+.transition, .transition-all { transition: all 0.15s ease; }
+.transition-transform { transition: transform 0.15s ease; }
+.hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+.hover\:bg-\[var\(--background\)\]:hover { background-color: var(--background); }
+.hover\:underline:hover { text-decoration: underline; }
+.focus\:outline-none:focus { outline: none; }
+.focus\:border-\[var\(--primary\)\]:focus { border-color: var(--primary); }
+.active\:scale-\[0\.995\]:active { transform: scale(0.995); }
+
+/* Responsive sm (>= 640px) */
+@media (min-width: 640px) {
+  .sm\:block { display: block !important; }
+  .sm\:flex { display: flex !important; }
+  .sm\:hidden { display: none !important; }
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:flex-none { flex: none; }
+  .sm\:items-center { align-items: center; }
+  .sm\:justify-end { justify-content: flex-end; }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:col-span-2 { grid-column: span 2 / span 2; }
+  .sm\:gap-2 { gap: 0.5rem; }
+  .sm\:gap-3 { gap: 0.75rem; }
+  .sm\:mx-0 { margin-left: 0; margin-right: 0; }
+  .sm\:mt-0 { margin-top: 0; }
+  .sm\:p-4 { padding: 1rem; }
+  .sm\:p-5 { padding: 1.25rem; }
+  .sm\:p-6 { padding: 1.5rem; }
+  .sm\:px-0 { padding-left: 0; padding-right: 0; }
+  .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+  .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .sm\:py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+  .sm\:py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+  .sm\:py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .sm\:py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .sm\:py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+  .sm\:pb-8 { padding-bottom: 2rem; }
+  .sm\:space-y-0 > * + * { margin-top: 0; }
+  .sm\:space-y-3 > * + * { margin-top: 0.75rem; }
+  .sm\:space-y-4 > * + * { margin-top: 1rem; }
+  .sm\:w-32 { width: 8rem; }
+  .sm\:w-auto { width: auto; }
+  .sm\:max-h-\[86vh\] { max-height: 86vh; }
+  .sm\:border { border: 1px solid var(--border); }
+  .sm\:rounded-2xl { border-radius: 1rem; }
+  .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+  .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+  .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+}
+/* Responsive md (>= 768px) */
+@media (min-width: 768px) {
+  .md\:block { display: block !important; }
+  .md\:hidden { display: none !important; }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Responsive lg (>= 1024px) */
+@media (min-width: 1024px) {
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Responsive xl (>= 1280px) */
+@media (min-width: 1280px) {
+  .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::marker { content: ""; }
+    details[open] .chevron-icon { transform: rotate(180deg); }
+    .tab-panel.hidden { display: none !important; }
+    .tab-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .chip-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .badge-emi {
+      background-color: color-mix(in srgb, var(--chart-1) 16%, transparent);
+      color: var(--chart-1);
+      border: 1px solid color-mix(in srgb, var(--chart-1) 35%, transparent);
+    }
+    .badge-ems {
+      background-color: color-mix(in srgb, var(--chart-2) 16%, transparent);
+      color: var(--chart-2);
+      border: 1px solid color-mix(in srgb, var(--chart-2) 35%, transparent);
+    }
+    .badge-both {
+      background-color: color-mix(in srgb, var(--chart-3) 16%, transparent);
+      color: var(--chart-3);
+      border: 1px solid color-mix(in srgb, var(--chart-3) 35%, transparent);
+    }
+    .badge-basic {
+      background-color: color-mix(in srgb, var(--chart-4) 16%, transparent);
+      color: var(--chart-4);
+      border: 1px solid color-mix(in srgb, var(--chart-4) 35%, transparent);
+    }
+    .badge-ok {
+      background-color: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);
+    }
+    .badge-warn {
+      background-color: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .badge-err {
+      background-color: color-mix(in srgb, var(--error) 16%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen overflow-x-hidden pb-14 sm:pb-8">
+  <!-- Compact Sticky Header (Mobile-Optimized) -->
+  <header class="sticky top-0 z-30 bg-[var(--background)] border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-col gap-2 sm:gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs shrink-0">EMC</span>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-lg font-bold tracking-tight truncate">全球 EMC 标准与知识库</h1>
+            <p class="hidden sm:block text-xs text-[var(--muted-foreground)] mt-0.5">16+ 国家/地区 58 项完整标准 · 10 节核心知识课速查 · 限值曲线与工程计算</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs shrink-0">
+          <button type="button" id="themeToggleBtn" aria-label="切换深浅主题" class="px-2 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">🌙</button>
+          <span id="studyBadge" class="px-2 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">
+            课程 0/10
+          </span>
+          <span id="favBadge" class="px-2 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">
+            ★ 0
+          </span>
+        </div>
+      </div>
+
+      <!-- Horizontally Scrollable Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 pb-0.5" role="tablist">
+        <button type="button" data-tab="standards" class="nav-tab tab-active px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] whitespace-nowrap transition cursor-pointer">
+          全球标准库
+        </button>
+        <button type="button" data-tab="lessons" class="nav-tab px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] whitespace-nowrap transition cursor-pointer">
+          知识课速查
+        </button>
+        <button type="button" data-tab="matrix" class="nav-tab px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] whitespace-nowrap transition cursor-pointer">
+          各国对照表
+        </button>
+        <button type="button" data-tab="tools" class="nav-tab px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] whitespace-nowrap transition cursor-pointer">
+          限值与计算
+        </button>
+        <button type="button" data-tab="quiz" class="nav-tab px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] whitespace-nowrap transition cursor-pointer">
+          随堂自测
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 space-y-3 sm:space-y-4">
+    <!-- ==================== TAB 1: STANDARDS ==================== -->
+    <section id="tab-standards" class="tab-panel space-y-3 sm:space-y-4">
+      <!-- Mobile-Friendly Search & Collapsible Secondary Filters -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-2.5 sm:space-y-3">
+        <!-- Row 1: Search Input + Mobile Filter Toggle -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 min-w-0">
+            <input id="searchInput" type="search" inputmode="search" placeholder="搜标准号、国家、标志、关键词..."
+              class="w-full pl-3 pr-8 py-2 text-base sm:text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <button type="button" id="clearSearchBtn" aria-label="清空搜索"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] text-xs items-center justify-center cursor-pointer">
+              ×
+            </button>
+          </div>
+          <!-- Mobile Toggle Button for Secondary Filters -->
+          <button type="button" id="mobileFilterToggle"
+            class="sm:hidden px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1">
+            <span>筛选</span>
+            <span id="mobileFilterCount" class="hidden px-1.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs leading-none">0</span>
+          </button>
+        </div>
+
+        <!-- Row 2: Secondary Filters (Collapsible on Mobile, Inline on Desktop) -->
+        <div id="secondaryFilters" class="hidden sm:flex flex-wrap items-center gap-2 pt-0.5">
+          <select id="categoryFilter" aria-label="按行业领域筛选"
+            class="flex-1 sm:flex-none min-w-[130px] px-2.5 py-2 text-base sm:text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
+            <option value="全部">全部领域</option>
+            <option value="多媒体/ITE/AV">多媒体 / ITE / AV</option>
+            <option value="通用/基础">通用 / 基础标准</option>
+            <option value="工业/ISM">工业 / ISM / 仪表</option>
+            <option value="家电/照明">家电 / 照明</option>
+            <option value="无线/通信">无线 / 通信</option>
+            <option value="汽车电子">汽车电子 / EV</option>
+            <option value="医疗">医疗器械</option>
+            <option value="军工/航空">军工 / 航空</option>
+            <option value="轨道交通">轨道交通</option>
+          </select>
+          <select id="typeFilter" aria-label="按测试类型筛选"
+            class="flex-1 sm:flex-none min-w-[120px] px-2.5 py-2 text-base sm:text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
+            <option value="全部">全部类型</option>
+            <option value="EMI">仅 EMI 发射</option>
+            <option value="EMS">仅 EMS 抗扰度</option>
+            <option value="EMI+EMS">EMI + EMS 全项</option>
+            <option value="基础">基础测量规范</option>
+          </select>
+          <button type="button" id="favOnlyBtn"
+            class="w-full sm:w-auto px-3 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] whitespace-nowrap cursor-pointer">
+            ☆ 仅看已收藏
+          </button>
+        </div>
+
+        <!-- Row 3: Region Horizontal Chips -->
+        <div id="regionChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 py-0.5"></div>
+
+        <!-- Row 4: Result Summary & Reset -->
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+          <span id="resultCount" class="tabular-nums">共显示 0 项标准</span>
+          <button type="button" id="resetFiltersBtn" class="text-[var(--link)] hover:underline cursor-pointer py-0.5">重置筛选</button>
+        </div>
+      </div>
+
+      <!-- Standards Grid -->
+      <div id="standardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- ==================== TAB 2: QUICK LESSONS ==================== -->
+    <section id="tab-lessons" class="tab-panel hidden space-y-3 sm:space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <h2 class="text-sm sm:text-base font-bold">EMC 核心知识课速查（10 节高频精讲）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">涵盖三要素、检波器、CE/RE 限值、谐波闪烁、ESD/EFT/Surge/RS/CS/Dips 参数、车载专项与 12 条整改法则。</p>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="flex-1 sm:w-32 h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div id="lessonProgressBar" class="h-full bg-[var(--primary)] transition-all" style="width: 0%"></div>
+          </div>
+          <span id="lessonProgressText" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">0%</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs">
+        <button type="button" data-lfilter="all" class="lesson-filter chip-active px-3 py-1.5 rounded-full border border-[var(--border)] cursor-pointer">全部 (10)</button>
+        <button type="button" data-lfilter="todo" class="lesson-filter px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] cursor-pointer">待学习</button>
+        <button type="button" data-lfilter="done" class="lesson-filter px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] cursor-pointer">已掌握</button>
+        <button type="button" id="expandAllLessonsBtn" class="ml-auto px-2.5 py-1.5 rounded-lg text-[var(--link)] hover:underline cursor-pointer">全部展开 / 收起</button>
+      </div>
+
+      <div id="lessonsList" class="space-y-2.5 sm:space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: GLOBAL MATRIX ==================== -->
+    <section id="tab-matrix" class="tab-panel hidden space-y-3 sm:space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">全球主要国家/地区 EMC 标准对照</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">手机端支持按类别卡片速查，也可切换全景横表。</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button type="button" id="matrixViewCardsBtn" class="md:hidden chip-active px-2.5 py-1.5 rounded-lg border border-[var(--border)] cursor-pointer">卡片速查</button>
+            <button type="button" id="matrixViewTableBtn" class="md:hidden px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">全景横表</button>
+          </div>
+        </div>
+
+        <!-- Mobile-First Product Category Selector & Country Cards -->
+        <div id="matrixMobilePanel" class="md:hidden space-y-3">
+          <div id="matrixCategoryChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 py-0.5"></div>
+          <div id="matrixMobileCards" class="grid grid-cols-1 gap-2"></div>
+        </div>
+
+        <!-- Desktop Full Table (or Toggled on Mobile) -->
+        <div id="matrixTableWrap" class="hidden md:block overflow-x-auto border border-[var(--border)] rounded-lg">
+          <table class="w-full text-xs text-left border-collapse min-w-[960px]">
+            <thead class="bg-[var(--background)] border-b border-[var(--border)]">
+              <tr>
+                <th class="p-2.5 font-semibold sticky left-0 bg-[var(--background)] border-r border-[var(--border)]">产品类别</th>
+                <th class="p-2.5 font-semibold">国际 IEC/CISPR</th>
+                <th class="p-2.5 font-semibold">欧盟 CE</th>
+                <th class="p-2.5 font-semibold">中国 GB/CCC</th>
+                <th class="p-2.5 font-semibold">美国 FCC/专标</th>
+                <th class="p-2.5 font-semibold">加拿大 ISED</th>
+                <th class="p-2.5 font-semibold">日本 VCCI/PSE</th>
+                <th class="p-2.5 font-semibold">韩国 KC</th>
+                <th class="p-2.5 font-semibold">台湾 BSMI</th>
+                <th class="p-2.5 font-semibold">澳新 RCM</th>
+                <th class="p-2.5 font-semibold">欧亚 EAC</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Country Market Access Summary Cards -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold">各国市场准入与测试条件速查</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">核对电网电压频率、是否强制抗扰度、以及实验室报告互认要求。</p>
+        </div>
+        <div id="marketCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CHARTS & CALCULATORS ==================== -->
+    <section id="tab-tools" class="tab-panel hidden space-y-3 sm:space-y-4">
+      <!-- Interactive Limit Curve Visualizer -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">EMI 限值曲线交互对比图</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">手指拖动或鼠标悬停曲线，实时读取任意频率限值。</p>
+          </div>
+          <div class="grid grid-cols-2 sm:flex items-center gap-1.5">
+            <button type="button" id="chartModeCE" class="chip-active px-2.5 py-2 sm:py-1.5 rounded-lg text-xs border border-[var(--border)] cursor-pointer text-center">传导 CE (0.15–30M)</button>
+            <button type="button" id="chartModeRE" class="px-2.5 py-2 sm:py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer text-center">辐射 RE (30–1000M)</button>
+          </div>
+        </div>
+
+        <!-- Responsive HTML Legend (Never Overlaps Canvas on Mobile!) -->
+        <div id="chartLegend" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs"></div>
+
+        <div class="relative w-full">
+          <canvas id="limitCanvas" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] block touch-none" style="height: 270px;"></canvas>
+        </div>
+        <div id="chartReadout" class="text-xs font-mono tabular-nums px-3 py-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-wrap items-center gap-x-4 gap-y-1 leading-relaxed"></div>
+      </div>
+
+      <!-- Engineering Calculators -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <!-- Unit Converter -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+          <h3 class="text-sm font-bold">dBμV / 电压 / 场强换算</h3>
+          <div class="space-y-2.5 text-xs">
+            <label class="block text-[var(--muted-foreground)]">输入 dBμV（或 dBμV/m）
+              <input id="calcDb" type="number" inputmode="decimal" step="0.1" value="40"
+                class="mt-1 w-full px-3 py-2 text-base sm:text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            </label>
+            <div id="calcDbResult" class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono space-y-1"></div>
+          </div>
+        </div>
+
+        <!-- Distance Converter -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+          <h3 class="text-sm font-bold">辐射距离换算 (3m ↔ 10m)</h3>
+          <div class="space-y-2.5 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[var(--muted-foreground)]">原距离 (m)
+                <input id="distD1" type="number" inputmode="decimal" step="0.5" min="0.1" value="10"
+                  class="mt-1 w-full px-3 py-2 text-base sm:text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+              </label>
+              <label class="text-[var(--muted-foreground)]">目标距离 (m)
+                <input id="distD2" type="number" inputmode="decimal" step="0.5" min="0.1" value="3"
+                  class="mt-1 w-full px-3 py-2 text-base sm:text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+              </label>
+            </div>
+            <label class="block text-[var(--muted-foreground)]">原限值/读数 (dBμV/m)
+              <input id="distE1" type="number" inputmode="decimal" step="0.1" value="30"
+                class="mt-1 w-full px-3 py-2 text-base sm:text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            </label>
+            <div id="distResult" class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono space-y-1"></div>
+          </div>
+        </div>
+
+        <!-- Knee Frequency & Slot Aperture -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+          <h3 class="text-sm font-bold">上升沿带宽 & 屏蔽缝隙速算</h3>
+          <div class="space-y-2.5 text-xs">
+            <label class="block text-[var(--muted-foreground)]">信号上升时间 t_r (ns)
+              <input id="riseTime" type="number" inputmode="decimal" step="0.1" min="0.01" value="1.0"
+                class="mt-1 w-full px-3 py-2 text-base sm:text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            </label>
+            <label class="block text-[var(--muted-foreground)]">关注最高频率 f (MHz)
+              <input id="slotFreq" type="number" inputmode="decimal" step="10" min="1" value="1000"
+                class="mt-1 w-full px-3 py-2 text-base sm:text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            </label>
+            <div id="slotResult" class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono space-y-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: QUIZ ==================== -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-3 sm:space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold">EMC 核心标准与实战随堂自测（12 题）</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">覆盖国际/各国标准换算、检波器、波形参数、车载规范与整改高频考点。</p>
+        </div>
+        <div class="flex items-center justify-between sm:justify-end gap-2 text-xs">
+          <span id="quizScore" class="font-mono font-semibold px-3 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] tabular-nums">得分: 0 / 12</span>
+          <button type="button" id="resetQuizBtn" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">重新测验</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- Floating Back-to-Top Button (Mobile Friendly) -->
+  <button type="button" id="backToTopBtn" aria-label="返回顶部"
+    class="hidden fixed bottom-4 right-4 z-40 px-3 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium shadow-lg cursor-pointer">
+    ↑ 顶部
+  </button>
+
+  <!-- Standard Detail Modal (Bottom Sheet on Mobile, Centered Dialog on Desktop) -->
+  <div id="detailModal" role="dialog" aria-modal="true"
+    class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-6 bg-black/55 backdrop-blur-sm">
+    <div class="bg-[var(--card)] border-t sm:border border-[var(--border)] rounded-t-2xl sm:rounded-2xl max-w-2xl w-full max-h-[90vh] sm:max-h-[86vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Drag handle indicator on mobile -->
+      <div class="sm:hidden flex justify-center pt-2 pb-0.5">
+        <span class="w-10 h-1 rounded-full bg-[var(--border)]"></span>
+      </div>
+      <div class="px-4 sm:px-5 py-3 border-b border-[var(--border)] flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="mCode" class="text-sm sm:text-lg font-bold font-mono break-words"></span>
+            <span id="mType" class="px-2 py-0.5 rounded-full text-xs font-medium shrink-0"></span>
+            <span id="mMark" class="px-2 py-0.5 rounded-full text-xs bg-[var(--background)] border border-[var(--border)]"></span>
+          </div>
+          <p id="mName" class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1 leading-snug"></p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="modalFavBtn" aria-label="收藏该标准"
+            class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs bg-[var(--background)] cursor-pointer">☆</button>
+          <button type="button" id="closeModalBtn"
+            class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">关闭</button>
+        </div>
+      </div>
+      <div id="mBody" class="p-4 sm:p-5 overflow-y-auto overscroll-contain space-y-4 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== COMPLETE 58 GLOBAL STANDARDS ====================
+    const STANDARDS = [
+      { id: "cispr-32", code: "CISPR 32", edition: "Ed. 2.1 (2015+A1:2019)", name: "多媒体设备电磁兼容 — 发射要求", region: "国际", country: "国际 (CISPR/IEC)", mark: "国际基准", mandatory: "各国引用", type: "EMI", category: "多媒体/ITE/AV", freq: "150 kHz – 6 GHz", equivalent: "EN 55032 / GB/T 9254.1 / KS C 9832 / CNS 15936 / AS/NZS CISPR 32 / VCCI-CISPR 32", scope: "额定电压 ≤ 600V 的信息技术设备(ITE)、音视频设备(AV)、广播接收机、打印/显示/网络设备。", tests: ["AC 电源端传导发射 (150kHz-30MHz, LISN)", "有线网络/电信端不对称传导 (AAN)", "30MHz-1GHz 辐射发射 (3m/10m SAC)", "1-6GHz 高频辐射发射 (最高时钟 > 108MHz)", "广播天线端骚扰"], limits: "Class B 电源传导: 0.15-0.5MHz 66→56 dBμV(QP)/56→46(AV)，0.5-5MHz 56/46，5-30MHz 60/50；3m 辐射: 30-230MHz 40(QP)，230-1000MHz 47(QP)，1-3GHz 70/50(PK/AV)，3-6GHz 74/54。", notes: ["合并替代旧版 CISPR 22 (ITE) 与 CISPR 13 (AV)，是全球民用电子最核心的发射基准。", "Class B（居住环境）比 Class A（商业/工业）严格约 10 dB。", "1 GHz 以上测试上限由内部最高频率决定，CISPR 32 最高封顶 6 GHz（FCC 可达 40 GHz）。"] },
+      { id: "cispr-35", code: "CISPR 35", edition: "Ed. 1.0 (2016)", name: "多媒体设备电磁兼容 — 抗扰度要求", region: "国际", country: "国际 (CISPR/IEC)", mark: "国际基准", mandatory: "各国引用", type: "EMS", category: "多媒体/ITE/AV", freq: "0 Hz – 5 GHz", equivalent: "EN 55035 / GB/T 9254.2 / KS C 9835 / GOST CISPR 35", scope: "多媒体设备（ITE/AV/广播接收机）在居住与商业环境下的抗扰度测试。", tests: ["ESD ±4kV 接触 / ±8kV 空气 (B)", "RS 80MHz-1GHz + 1.8/2.6/3.5/5GHz 定频 3V/m (A)", "EFT AC±1kV / 信号±0.5kV (B)", "Surge ±1kV 差模 / ±2kV 共模 (B)", "CS 0.15-80MHz 3V→1V (A)", "PFMF 1A/m (A)", "电压暂降与中断 (B/C)"], limits: "新增 1.8/2.6/3.5/5 GHz 无线定频点；对音频声学参考电平、网络误码和显示画质给出客观判据。", notes: ["合并替代 CISPR 24 与 CISPR 20，最大变化是增加 1–5 GHz 无线定频抗扰度。", "CS 传导抗扰度在 10–30 MHz 从 3 V 线性降至 1 V，30–80 MHz 为 1 V。", "超过 3 m 线缆的信号/网络端口须考核 EFT 与 CS，室外直连线须考核 Surge。"] },
+      { id: "cispr-11", code: "CISPR 11", edition: "Ed. 6.2 / Ed. 7.0 (2024)", name: "工业、科学和医疗 (ISM) 设备射频骚扰特性", region: "国际", country: "国际 (CISPR/IEC)", mark: "国际基准", mandatory: "各国引用", type: "EMI", category: "工业/ISM", freq: "9 kHz – 400 GHz", equivalent: "EN 55011 / GB 4824 / KS C 9811 / CNS 13803 / AS/NZS CISPR 11", scope: "工业加热、光伏逆变器、实验室仪器、医疗器械、微波炉、电磁炉、高频焊机、无线输电(WPT)。", tests: ["AC 电源端传导 (150kHz-30MHz)", "DC 电源端传导 (光伏/逆变器)", "辐射发射 (30MHz-1GHz / 1-18GHz)", "9kHz-30MHz 磁场发射 (Group 2)"], limits: "按 Group 1（内部用 RF）/ Group 2（对外辐射/感应 RF 用于材料处理）× Class A / B 划分四套限值。", notes: ["医疗设备发射均直接引用 CISPR 11 Group 1，MRI/高频电刀属 Group 2。", "光伏逆变器、储能变流器、充电桩等大功率电力电子设备通常归入 CISPR 11。", "必考区别：Group 1 = 内部电路工作用 RF；Group 2 = 有意产生 RF 用于材料处理或检测分析。"] },
+      { id: "cispr-14", code: "CISPR 14-1 / 14-2", edition: "Ed. 7.0 (2020) / Ed. 3.0 (2020)", name: "家用电器、电动工具及类似器具发射与抗扰度", region: "国际", country: "国际 (CISPR/IEC)", mark: "国际基准", mandatory: "各国引用", type: "EMI+EMS", category: "家电/照明", freq: "150 kHz – 1 GHz", equivalent: "EN IEC 55014-1/-2 / GB 4343.1 / GB/T 4343.2 / KS C 9814", scope: "冰箱、空调、洗衣机、吸尘器、电钻、厨房小家电、电动玩具、自动售货机。", tests: ["电源端传导 (150kHz-30MHz)", "断续骚扰 Click 喀呖声 (0.15/0.5/1.4/30MHz)", "骚扰功率 (30-300MHz) 或 辐射发射 (30MHz-1GHz)", "Cat I~V 分级抗扰度"], limits: "喀呖声按每分钟计数率 N 放宽限值 Lq = L + 20log(30/N)；抗扰度按电子复杂度分 5 类。", notes: ["家电两大独有项目：喀呖声（Click）与吸收钳骚扰功率。", "2020 版 14-1 已向 30–1000 MHz 辐射发射统一，并纳入电池供电与无线充电家电。", "纯机械无电子器件的 Cat I 器具可豁免抗扰度测试。"] },
+      { id: "cispr-15", code: "CISPR 15 & IEC 61547", edition: "Ed. 9.0 (2018) / Ed. 3.0 (2020)", name: "电气照明和类似设备无线电骚扰与抗扰度", region: "国际", country: "国际 (CISPR/IEC)", mark: "国际基准", mandatory: "各国引用", type: "EMI+EMS", category: "家电/照明", freq: "9 kHz – 1 GHz", equivalent: "EN IEC 55015 / EN 61547 / GB/T 17743 / GB/T 18595 / CNS 14115", scope: "LED 灯具、LED 驱动电源、镇流器、调光器、紫外/红外照明、广告灯箱。", tests: ["电源端传导 (9 kHz 起测！)", "2 m 三环天线磁场辐射 (9kHz-30MHz)", "30-300MHz/1GHz 辐射 (或 CDNE 法)", "IEC 61547 抗扰度 (按功率分级浪涌)"], limits: "传导 9 kHz 起测；IEC 61547 浪涌按功率划分：≤25W 为 0.5/1 kV，>25W 为 1/2 kV。", notes: ["最大考点：传导起始频率是 9 kHz（不是 150 kHz！），并配有 2 米三轴大环天线测低频磁场。", "新版引入 CDNE 法简化 30–300 MHz 测试，时钟 >30 MHz 时辐射测至 1 GHz。"] },
+      { id: "cispr-16", code: "CISPR 16 系列", edition: "多部分现行版 (2019–2024)", name: "无线电骚扰和抗扰度测量设备与测量方法规范", region: "国际", country: "国际 (CISPR/IEC)", mark: "基础标准", mandatory: "实验室计量基准", type: "基础", category: "通用/基础", freq: "9 kHz – 18 GHz+", equivalent: "GB/T 6113 系列 / EN 55016 系列", scope: "规定 EMI 接收机、LISN、吸收钳、天线、暗室场地校验（NSA/SVSWR）及测量不确定度。", tests: ["接收机检波器 (PK/QP/AV/RMS-AV)", "6 dB 带宽 (200Hz/9kHz/120kHz/1MHz)", "LISN 阻抗曲线校验", "暗室 NSA / SVSWR 场地确认"], limits: "不规定产品限值；CISPR 16-4-2 规定基准不确定度 Uc_cispr（3m 辐射 6.3 dB、电源传导 3.4 dB）。", notes: ["接收机 4 档经典 6 dB 带宽：Band A=200Hz，Band B=9kHz，Band C/D=120kHz，Band E=1MHz。", "检波器读数铁律：PK ≥ QP ≥ AV。"] },
+      { id: "cispr-25", code: "CISPR 25", edition: "Ed. 5.0 (2021)", name: "保护车载接收机的无线电骚扰特性限值和测量方法", region: "国际", country: "国际 (CISPR/IEC)", mark: "车规核心", mandatory: "车厂/法规强制引用", type: "EMI", category: "汽车电子", freq: "150 kHz – 5.925 GHz", equivalent: "GB/T 18655 / EN 55025", scope: "汽车零部件（ECU、电机控制器、DC-DC、OBC、中控屏、雷达）及整车车载接收机保护。", tests: ["传导电压法 (150kHz-108MHz, 5μH LISN)", "传导电流探头法 (150kHz-245MHz)", "1m ALSE 暗室辐射发射 (150kHz-5.925GHz)", "高压 EV 部件充电与驱动模式"], limits: "分 Class 1~5，Class 5 最严苛（FM 76-108 MHz 辐射限值仅 24 dBμV/m PK / 18 dBμV/m AV）。", notes: ["车载 LISN 为 5 μH / 50 Ω（民标是 50 μH！），辐射距离 1 m。", "Ed. 5 扩展至 5.925 GHz（V2X / Wi-Fi 5G），并规范高压屏蔽线与动力电池模拟布置。"] },
+      { id: "cispr-36", code: "CISPR 36", edition: "Ed. 1.0 (2020+A1:2023)", name: "电动和混合动力道路车辆 30 MHz 以下车外无线电骚扰", region: "国际", country: "国际 (CISPR/IEC)", mark: "EV 整车发射", mandatory: "UN ECE R10 / 车规引用", type: "EMI", category: "汽车电子", freq: "150 kHz – 30 MHz", equivalent: "对标中国 GB/T 18387", scope: "纯电动（BEV）与混合动力（HEV/PHEV）整车 30 MHz 以下对车外 AM 广播的磁场骚扰。", tests: ["3 m 距离单环磁天线测试", "转鼓 16 km/h 或 40 km/h 行驶工况"], limits: "以 dBμA/m (QP) 考核低频磁场限值。", notes: ["填补 CISPR 12 仅测 30–1000 MHz 的空白，针对电驱 IGBT/SiC 开关低频强磁场。"] },
+      { id: "iec-61000-3-2", code: "IEC 61000-3-2", edition: "Ed. 5.2 (2018+A1:2020+A2:2024)", name: "每相输入电流 ≤ 16 A 设备的谐波电流发射限值", region: "国际", country: "国际 (IEC)", mark: "国际基准", mandatory: "欧盟/中国/欧亚强制", type: "EMI", category: "通用/基础", freq: "100 Hz – 2 kHz (2–40 次)", equivalent: "EN IEC 61000-3-2 / GB 17625.1-2022 / GOST IEC 61000-3-2", scope: "接入公用低压电网（220–240 V AC）、每相额定输入电流 ≤ 16 A 的设备。", tests: ["2 次至 40 次交流输入电流谐波测量", "按 Class A / B / C / D 分类判定"], limits: "Class D (75-600W PC/TV) 按 mA/W 限制常需 PFC；Class C (照明) 对 5-25W LED 也有严格要求；≤75W 非照明一般豁免。", notes: ["美国 FCC 与加拿大 ISED 不强制测试谐波电流，欧盟 CE 与中国 CCC 为强测项！"] },
+      { id: "iec-61000-3-3", code: "IEC 61000-3-3", edition: "Ed. 3.2 (2013+A1:2017+A2:2021)", name: "每相额定电流 ≤ 16 A 设备的电压变化、波动和闪烁限值", region: "国际", country: "国际 (IEC)", mark: "国际基准", mandatory: "欧盟/欧亚强制", type: "EMI", category: "通用/基础", freq: "低频包络 (0.05–35 Hz)", equivalent: "EN 61000-3-3 / GB/T 17625.2", scope: "接入公用低压电网 ≤ 16 A 设备（尤其加热、电机启停、脉冲功率负载）。", tests: ["短期闪烁 Pst (10 min)", "长期闪烁 Plt (2 h)", "稳态电压变化 dc / 最大变化 dmax"], limits: "Pst ≤ 1.0；Plt ≤ 0.65；dc ≤ 3.3%；dmax ≤ 4%（特定手动开关放宽至 6%/7%）。", notes: ["电磁炉、电吹风、激光打印机定影器最易超标，常通过过零触发和软启动 NTC 改善。"] },
+      { id: "iec-61000-4-2", code: "IEC 61000-4-2", edition: "Ed. 3.0 (2025)", name: "静电放电 (ESD) 抗扰度基础试验", region: "国际", country: "国际 (IEC)", mark: "基础标准", mandatory: "抗扰度核心引用", type: "EMS", category: "通用/基础", freq: "上升沿 0.8 ns (宽带 GHz)", equivalent: "EN 61000-4-2 / GB/T 17626.2 / KS C 9610-4-2", scope: "模拟人体或物体接触电子设备时产生的静电放电瞬态干扰。", tests: ["直接接触放电 (2/4/6/8 kV)", "直接空气放电 (2/4/8/15 kV)", "水平耦合板 HCP 间接放电", "垂直耦合板 VCP 间接放电"], limits: "RC 网络 150 pF / 330 Ω；上升沿 0.8 ns ±25%；4 kV 接触峰值电流 15 A。", notes: ["2025 年发布第 3 版，更新靶标校准与桌面布置细节。", "TVS 必须紧挨接口且接地走线极短，塑料缝隙可贴麦拉片增加爬电距离。"] },
+      { id: "iec-61000-4-3", code: "IEC 61000-4-3", edition: "Ed. 4.0 (2020)", name: "射频电磁场辐射抗扰度 (RS) 试验", region: "国际", country: "国际 (IEC)", mark: "基础标准", mandatory: "抗扰度核心引用", type: "EMS", category: "通用/基础", freq: "80 MHz – 6 GHz", equivalent: "EN IEC 61000-4-3 / GB/T 17626.3-2023", scope: "模拟手机、对讲机、基站、广播电视发射塔的空间射频场照射干扰。", tests: ["全电波暗室 16 点均匀场域校准", "水平/垂直双极化四面照射", "80% AM 1 kHz 调幅，步长 1%"], limits: "1/3/10/30 V/m 四档（消费 3 V/m，工业/家用医疗 10 V/m，通常要求判据 A）。", notes: ["80% AM 1 kHz 调制会被半导体 PN 结解调出 1 kHz 低频干扰落入模拟/音频通带！"] },
+      { id: "iec-61000-4-4", code: "IEC 61000-4-4", edition: "Ed. 3.0 (2012)", name: "电快速瞬变脉冲群 (EFT/Burst) 抗扰度试验", region: "国际", country: "国际 (IEC)", mark: "基础标准", mandatory: "抗扰度核心引用", type: "EMS", category: "通用/基础", freq: "5/50 ns 脉冲 (频谱 300 MHz)", equivalent: "EN 61000-4-4 / GB/T 17626.4-2018", scope: "模拟电网中继电器、接触器、感性负载断开时触点电弧产生的高频脉冲群。", tests: ["AC/DC 电源端 CDN 注入 (0.5/1/2/4 kV)", "信号线容性耦合钳 CCL 注入 (减半)", "5 kHz 或 100 kHz 重复频率"], limits: "波形 5/50 ns，50 Ω 源阻，周期 300 ms；典型表现是 MCU 复位死机等软故障。", notes: ["EFT 属高频共模干扰，电源入口共模电感 + Y 电容、信号屏蔽层 360° 接机壳地效果极佳。"] },
+      { id: "iec-61000-4-5", code: "IEC 61000-4-5", edition: "Ed. 3.1 (2014+A1:2017)", name: "浪涌（雷击冲击）抗扰度 (Surge) 试验", region: "国际", country: "国际 (IEC)", mark: "基础标准", mandatory: "抗扰度核心引用", type: "EMS", category: "通用/基础", freq: "1.2/50 μs 电压 & 8/20 μs 电流", equivalent: "EN 61000-4-5 / GB/T 17626.5-2019", scope: "模拟间接雷击感应或大型电力开关切换在电源与户外通信线上的高能量冲击。", tests: ["电源线-线差模 (2 Ω + 18 μF)", "电源线-地共模 (12 Ω + 9 μF)", "通信线 (42 Ω / 10/700 μs)", "0°/90°/180°/270° 四相位正负各 5 次"], limits: "0.5 / 1 / 2 / 4 kV；2 Ω 下 1 kV 峰值电流高达 500 A，硬损坏风险极高！", notes: ["经典三级防雷：前级 GDT/MOV 泄流 → 退耦阻抗限流 → 后级 TVS 钳位；90°/270° 波峰叠加最危险。"] },
+      { id: "iec-61000-4-6", code: "IEC 61000-4-6", edition: "Ed. 5.0 (2023)", name: "射频场感应的传导骚扰抗扰度 (CS) 试验", region: "国际", country: "国际 (IEC)", mark: "基础标准", mandatory: "抗扰度核心引用", type: "EMS", category: "通用/基础", freq: "150 kHz – 80 MHz (可扩展 230M)", equivalent: "EN IEC 61000-4-6 / GB/T 17626.6", scope: "模拟 80 MHz 以下空间射频场耦合到线缆上以共模电流灌入设备的干扰。", tests: ["CDN 耦合去耦网络 (首选)", "EM 电磁钳 / 电流注入钳", "80% AM 1 kHz，150 Ω 源阻抗"], limits: "1 / 3 / 10 Vrms（消费 3 V，工业 10 V，通常判据 A）。", notes: ["与 RS 在 80 MHz 衔接：80 MHz 以下波长长，线缆充当接收天线，故用传导注入代替暗室照射。"] },
+      { id: "iec-61000-4-8", code: "IEC 61000-4-8", edition: "Ed. 2.0 (2009)", name: "工频磁场抗扰度 (PFMF) 试验", region: "国际", country: "国际 (IEC)", mark: "基础标准", mandatory: "抗扰度引用", type: "EMS", category: "通用/基础", freq: "50 Hz / 60 Hz", equivalent: "EN 61000-4-8 / GB/T 17626.8", scope: "评估电力变压器、母排、大电流电缆周围 50/60 Hz 工频强磁场的影响。", tests: ["X/Y/Z 三轴线圈连续磁场暴露", "短时 1–3 s 故障大磁场暴露"], limits: "连续场：1 A/m (消费) / 3 A/m (轻工) / 30 A/m (工业/医疗) / 100 A/m (变电站)。", notes: ["重点高危元件是霍尔传感器、干簧管、磁编码器和电流互感器，需坡莫合金/硅钢片屏蔽。"] },
+      { id: "iec-61000-4-11", code: "IEC 61000-4-11", edition: "Ed. 3.0 (2020)", name: "电压暂降、短时中断和电压变化抗扰度试验", region: "国际", country: "国际 (IEC)", mark: "基础标准", mandatory: "抗扰度核心引用", type: "EMS", category: "通用/基础", freq: "50 Hz / 60 Hz 电网", equivalent: "EN IEC 61000-4-11 / GB/T 17626.11-2023", scope: "模拟电网短路故障与大型负载投切引起的电压跌落与断电（≤16 A AC；>16 A 见 -4-34；DC 见 -4-29）。", tests: ["0% 0.5/1 周期 (B)", "40% 10/12 周期 (C)", "70% 25/30 周期 (C)", "0% 250/300 周期中断 (C)"], limits: "0% 0.5 周期（10 ms）依赖电源初级大电解电容储能维持；须防 MCU 掉电假死。", notes: ["加大初级电解电容保 Hold-up Time + 宽压电源 + 独立 BOR 复位芯片是过关关键。"] },
+      { id: "iec-61000-6-x", code: "IEC 61000-6-1 / 6-2 / 6-3 / 6-4", edition: "2016–2020 现行版", name: "通用环境发射与抗扰度标准系列", region: "国际", country: "国际 (IEC)", mark: "通用兜底标准", mandatory: "无专标时强制", type: "EMI+EMS", category: "通用/基础", freq: "0 Hz – 6 GHz", equivalent: "EN IEC 61000-6-1/2/3/4 / GB/T 17799.1~4 / JIS C 61000-6-x", scope: "当产品没有对应产品专标或产品类标准时使用的通用标准。", tests: ["6-1 居住/轻工抗扰度", "6-2 工业抗扰度 (RS 10V/m, CS 10V, EFT ±2kV)", "6-3 居住/轻工发射 (严)", "6-4 工业发射 (宽)"], limits: "超级口诀：“一二抗扰三四发，单数居住双工业”！", notes: ["工业环境“抗扰严、发射宽”，居住环境正好相反“发射严、抗扰适中”。"] },
+      { id: "iec-60601-1-2", code: "IEC 60601-1-2", edition: "Ed. 4.1 (2014+A1:2020)", name: "医用电气设备电磁骚扰要求与试验", region: "国际", country: "国际 (IEC)", mark: "医疗全球基准", mandatory: "FDA / MDR / NMPA 强制", type: "EMI+EMS", category: "医疗", freq: "9 kHz – 6 GHz", equivalent: "EN 60601-1-2 / YY 9706.102-2021 / JIS T 0601-1-2", scope: "医院与家庭护理用各类有源医疗电气设备（监护仪、呼吸机、超声、输液泵等）。", tests: ["发射引用 CISPR 11", "ESD ±8kV 接触 / ±15kV 空气", "RS 专业 3V/m / 家用 10V/m + 15 个手机近场频段最高 28V/m", "Ed 4.1 新增近场磁场 IEC 61000-4-39", "EFT/Surge/CS/PFMF 30A/m/Dips"], limits: "以“基本安全”和“基本性能 (Essential Performance)”取代 A/B/C 判据，须交风险管理文档。", notes: ["家用医疗设备 RS 要求 10 V/m，比医院专业设备 3 V/m 更严！", "美国 FDA 另重点关注 AIM 7351731（RFID 近场抗扰度）。"] },
+      { id: "iec-61326-1", code: "IEC 61326-1 / 61326-2-x", edition: "Ed. 3.0 (2020)", name: "测量、控制和实验室用电气设备 EMC 要求", region: "国际", country: "国际 (IEC)", mark: "仪器仪表专标", mandatory: "欧盟/全球广泛采用", type: "EMI+EMS", category: "工业/ISM", freq: "0 Hz – 6 GHz", equivalent: "EN IEC 61326-1 / GB/T 18268.1", scope: "示波器、万用表、PLC 仪表、传感器变送器、实验室分析仪及体外诊断 IVD 设备 (-2-6)。", tests: ["发射引用 CISPR 11", "基本 / 工业 / 受控三档电磁环境抗扰度"], limits: "工业场所 RS 达 10 V/m (80M-1GHz) + 3 V/m (1.4-6GHz)，EFT ±2 kV，PFMF 30 A/m。", notes: ["体外诊断医疗设备（IVD，如生化分析仪、PCR 仪）走 IEC 61326-2-6 而非 60601-1-2！"] },
+      { id: "iec-61800-3", code: "IEC 61800-3", edition: "Ed. 4.0 (2022)", name: "调速电气传动系统 (PDS) EMC 要求与试验", region: "国际", country: "国际 (IEC)", mark: "工业驱动专标", mandatory: "欧盟 CE / 工业强制", type: "EMI+EMS", category: "工业/ISM", freq: "0 Hz – 6 GHz", equivalent: "EN IEC 61800-3 / GB/T 12668.3", scope: "变频器、伺服驱动器、直流调速器等电力电子传动系统。", tests: ["按环境分 C1/C2/C3/C4 四类发射限值", "第一环境(公网)与第二环境(工业专网)抗扰度"], limits: "C1 最严（居住区）；C2 专业安装公网；C3 工业专网；C4 超大功率/高压系统可现场评估。", notes: ["变频器长屏蔽电机线需两端 360° 接地并配专用 EMC 滤波器才能达 C2 级。"] },
+      { id: "iec-61851-21", code: "IEC 61851-21-1 / -21-2", edition: "2017 / 2018", name: "电动汽车车载充电机 (OBC) 与非车载充电桩 (EVSE) EMC", region: "国际", country: "国际 (IEC)", mark: "新能源专标", mandatory: "UN ECE R10 / CE / 国标引用", type: "EMI+EMS", category: "汽车电子", freq: "0 Hz – 6 GHz", equivalent: "EN IEC 61851-21-2 / GB/T 18487.2", scope: "-21-1 适用车端 OBC 传导连接电网；-21-2 适用交流/直流非车载充电桩。", tests: ["AC 电网传导/谐波/闪烁", "DC 充电枪输出端口传导发射", "辐射发射 30MHz-1GHz", "全套工业/住宅级抗扰度"], limits: "住宅用充电桩须满足 Class B 严发射限值 + 高等级浪涌/EFT 抗扰度。", notes: ["直流枪线缆端口（DC Power Port）同样必须按标准考核传导发射与抗扰度！"] },
+      { id: "iso-11452", code: "ISO 11452 系列", edition: "多部分现行版 (2019–2024)", name: "道路车辆 — 窄带辐射电磁能抗扰度（零部件级）", region: "国际", country: "国际 (ISO)", mark: "车规抗扰度", mandatory: "车厂/ECE R10 强制", type: "EMS", category: "汽车电子", freq: "15 Hz – 18 GHz", equivalent: "GB/T 33014 系列", scope: "汽车电子电气零部件在强射频场、大电流注入及近场手台干扰下的抗扰度。", tests: ["-2 电波暗室 ALSE (200MHz-18GHz, 100-200V/m)", "-4 大电流注入 BCI (1-400MHz, 60-200mA)", "-8 磁场 (15Hz-150kHz)", "-9 便携发射机近场 (26MHz-6GHz)", "-11 混响室法"], limits: "安全相关 ECU 典型要求 ALSE 100–200 V/m（含雷达脉冲调制）、BCI 100–200 mA。", notes: ["ISO 11452 是零部件级，整车级为 ISO 11451；BCI (-4) 是最易暴露 CAN/LIN 失效的杀手级项目！"] },
+      { id: "iso-7637-16750", code: "ISO 7637-2/-3/-4 & ISO 16750-2", edition: "2011–2023 现行版", name: "道路车辆传导瞬态与电气负荷试验", region: "国际", country: "国际 (ISO)", mark: "车规瞬态", mandatory: "车厂/ECE R10 强制", type: "EMI+EMS", category: "汽车电子", freq: "纳秒至数百毫秒瞬态", equivalent: "GB/T 21437 / GB/T 28046.2", scope: "12V/24V 电源瞬态(7637-2)、信号线瞬态(7637-3)、高压直流瞬态(TS 7637-4)及抛负载(16750-2)。", tests: ["Pulse 1 (感性断电 -150V)", "Pulse 2a/2b (正脉冲)", "Pulse 3a/3b (5ns 电弧串 -220/+150V)", "Pulse 5a/5b (抛负载 Load Dump)", "CCC/ICC 信号线瞬态"], limits: "无集中抑制抛负载 5a 可达 +101 V / 400 ms，能量极大，须用汽车级 SM8S 大功率 TVS！", notes: ["重要演变：抛负载 Pulse 5a/5b 已从旧版 ISO 7637-2 正式迁移至 ISO 16750-2！"] },
+      { id: "iso-10605", code: "ISO 10605", edition: "Ed. 3.0 (2023)", name: "道路车辆 — 静电放电 (ESD) 抗扰度试验", region: "国际", country: "国际 (ISO)", mark: "车规 ESD", mandatory: "车厂强制", type: "EMS", category: "汽车电子", freq: "上升沿 0.7–1 ns", equivalent: "GB/T 19951-2019", scope: "整车及车载电子零部件在车内乘员操作、装车及搬运维修过程中的静电抗扰度。", tests: ["上电工作态直接/间接放电", "非上电搬运态针脚直接放电 (2000 Ω 皮肤模型)"], limits: "4 组 RC 网络：150/330 pF × 330/2000 Ω；最高可达 ±15 kV 接触 / ±25 kV 空气。", notes: ["车内触摸常用 330 pF / 330 Ω，能量是民标 150 pF / 330 Ω 的 2.2 倍！"] },
+      { id: "en-55032-55035", code: "EN 55032 & EN 55035", edition: "2015+A11:2020 / 2017+A11:2020", name: "欧盟多媒体设备发射与抗扰度协调标准 (CE)", region: "欧盟", country: "欧盟 (EU / CENELEC)", mark: "CE (EMCD 2014/30/EU)", mandatory: "强制", type: "EMI+EMS", category: "多媒体/ITE/AV", freq: "0 Hz – 6 GHz", equivalent: "等同 CISPR 32 / CISPR 35", scope: "所有进入欧盟 EEA 市场的非无线多媒体、IT 及音视频产品。", tests: ["全套 CE/RE 发射 (230V/50Hz, 含 1-6GHz)", "全套 ESD/RS/EFT/Surge/CS/PFMF/Dips", "配套 EN IEC 61000-3-2 谐波 & EN 61000-3-3 闪烁"], limits: "与 CISPR 32/35 一致，OJEU 协调标准已全面停用旧版 EN 55022/55013/55024/55020。", notes: ["欧盟 CE 民用四件套：EN 55032 + EN 55035 + EN IEC 61000-3-2 + EN 61000-3-3，EMI 与 EMS 均强制！"] },
+      { id: "etsi-en-301-489", code: "ETSI EN 301 489-1 / -3 / -17 / -19 / -52", edition: "V2.2.3 / V2.3.2 / V3.2.4", name: "欧盟无线电设备及服务 EMC 标准系列 (RED)", region: "欧盟", country: "欧盟 (EU / ETSI)", mark: "CE (RED 2014/53/EU)", mandatory: "强制", type: "EMI+EMS", category: "无线/通信", freq: "0 Hz – 6 GHz", equivalent: "YD/T 1312 / QCVN 18 / KN 301 489", scope: "-1 总则；-3 SRD/NFC/雷达；-17 Wi-Fi/BT/BLE/Zigbee；-19 GNSS；-52 4G/5G 蜂窝设备。", tests: ["带排除频带的发射 (引 EN 55032)", "连续发射/接收态 RS (80MHz-6GHz 全扫频 3 V/m)", "通信链路实时吞吐/误码监控"], limits: "RS 须连续扫频至 6 GHz；工作频带两侧设排除频带（改由 RED 3.2 射频标准考核）。", notes: ["只要产品含蓝牙/Wi-Fi/GPS 等任何无线模块，欧盟合规即走 RED 指令而非 EMCD 指令！"] },
+      { id: "un-ece-r10", code: "UN ECE R10", edition: "Rev. 6 (06) & Rev. 7 (07, 2025)", name: "联合国欧洲经济委员会车辆与电子组件 EMC 法规", region: "欧盟", country: "欧盟及 58 协定国", mark: "E-Mark (E1/E4/E13等)", mandatory: "强制", type: "EMI+EMS", category: "汽车电子", freq: "0 Hz – 6 GHz", equivalent: "中国 GB 34660", scope: "道路车辆整车及车载电子组件（ESA），含新能源车充电模式。", tests: ["宽/窄带辐射发射 (30MHz-1GHz)", "ALSE 30V/m & BCI 60mA 抗扰度", "ISO 7637-2 电源瞬态", "EV 充电模式电网 CE/谐波/闪烁/EFT/Surge"], limits: "Rev. 7 (2025年6月通过) 强化新能源高压、ADAS 与至 6 GHz 抗扰度。", notes: ["须由成员国交通部认可的技术服务机构见证或实测并签发 E-Mark 证书。"] },
+      { id: "en-50121", code: "EN 50121 系列 (IEC 62236)", edition: "2017 / 2022", name: "欧盟轨道交通系统及设备 EMC 标准", region: "欧盟", country: "欧盟 (CENELEC)", mark: "CE / 轨交认证", mandatory: "轨交项目强制", type: "EMI+EMS", category: "轨道交通", freq: "0 Hz – 6 GHz", equivalent: "IEC 62236 / GB/T 24338 系列", scope: "-2 铁路对外发射、-3-1 整车、-3-2 车载电子设备、-4 信号通信、-5 固定供电。", tests: ["车载发射", "RS 高达 20 V/m (80M-1GHz) + 10/5/3 V/m 至 6GHz", "EFT ±2kV / Surge / CS 10V / ESD ±6/8kV"], limits: "车载设备 (-3-2) RS 20 V/m 远严于普通工业 10 V/m。", notes: ["地铁/高铁车载控制器、PIS 屏必看 EN 50121-3-2（国标 GB/T 24338.4）。"] },
+      { id: "ukca-emc", code: "SI 2016 No. 1091 & BS EN 系列", edition: "现行有效 (CE 无限期并行)", name: "英国电磁兼容法规与指定标准 (UKCA)", region: "英国", country: "英国 (UK / OPSS)", mark: "UKCA (兼容 CE)", mandatory: "强制", type: "EMI+EMS", category: "多媒体/ITE/AV", freq: "0 Hz – 6 GHz", equivalent: "完全同步 EU EMCD / RED 与 EN 协调标准", scope: "大不列颠市场电子电气和无线设备（无线为 SI 2017 No. 1206）。", tests: ["BS EN 55032 / BS EN 55035", "BS EN IEC 61000-3-2 / -3-3", "BS EN 301 489 系列"], limits: "技术限值与欧盟 EN 标准完全一致。", notes: ["英国已无限期承认 CE 标志用于绝大多数电子/无线产品；UK DoC 须引用英国 SI 法规号。"] },
+      { id: "gb-t-9254", code: "GB/T 9254.1-2021 & GB/T 9254.2-2021", edition: "2021 版 (CCC 全面执行)", name: "中国多媒体设备电磁兼容 — 发射与抗扰度", region: "中国", country: "中国 (China / CNCA)", mark: "CCC (3C)", mandatory: "目录内强制", type: "EMI+EMS", category: "多媒体/ITE/AV", freq: "0 Hz – 6 GHz", equivalent: "等同 CISPR 32:2015 / CISPR 35:2016", scope: "电脑、服务器、显示器、电视、路由器、电源适配器、打印机、音响等。", tests: ["GB/T 9254.1 传导/辐射 (220V/50Hz, 含 1-6GHz)", "GB/T 9254.2 抗扰度", "CCC 配套 GB 17625.1-2022 谐波"], limits: "Class A/B 同 CISPR 32；旧版 GB/T 9254-2008 / GB/T 13837 已废止。", notes: ["CCC 认证中多媒体一般强测 GB/T 9254.1 + GB 17625.1，须在国内 CCC 指定实验室实测。"] },
+      { id: "gb-17625-1", code: "GB 17625.1-2022", edition: "2022 版 (2024-07-01 实施)", name: "中国低压电气及电子设备谐波电流限值 (≤16 A)", region: "中国", country: "中国 (China)", mark: "CCC (3C)", mandatory: "强制性国标", type: "EMI", category: "通用/基础", freq: "100 Hz – 2 kHz", equivalent: "等同 IEC 61000-3-2:2018+A1", scope: "中国市场所有每相输入电流 ≤ 16 A 的 CCC 目录及低压电子设备。", tests: ["2–40 次谐波电流测量", "Class A / B / C / D 分类判定"], limits: "替代 2012 版，大幅收紧 5–25 W 照明设备（Class C）谐波与波形要求。", notes: ["注意是强制性国标 GB（无 /T），与 GB/T 9254.1 共同构成 CCC EMC 必测项。"] },
+      { id: "gb-4343", code: "GB 4343.1-2024 & GB/T 4343.2-2020", edition: "2024 版 / 2020 版", name: "中国家用电器、电动工具及类似器具 EMC 标准", region: "中国", country: "中国 (China)", mark: "CCC (3C)", mandatory: "强制性国标", type: "EMI+EMS", category: "家电/照明", freq: "150 kHz – 1 GHz", equivalent: "等同 CISPR 14-1:2020 / CISPR 14-2", scope: "冰箱、空调、洗衣机、电饭煲、吸尘器、电动工具等家用器具。", tests: ["电源端传导 (150kHz-30MHz)", "喀呖声 Click", "30-1000MHz 辐射发射", "GB/T 4343.2 抗扰度"], limits: "2024 版纳入电池供电家电、感应炊具与统一 30-1000MHz 辐射法。", notes: ["家电 CCC 强测 GB 4343.1 + GB 17625.1；带机械温控器/继电器产品警惕 Click 测试。"] },
+      { id: "gb-4824", code: "GB 4824-2025 / 2019", edition: "2019 / 2025 换代版", name: "中国工业、科学和医疗 (ISM) 设备射频骚扰特性", region: "中国", country: "中国 (China)", mark: "CCC / NMPA", mandatory: "强制性国标", type: "EMI", category: "工业/ISM", freq: "9 kHz – 400 GHz", equivalent: "等同 CISPR 11", scope: "工业高频设备、光伏逆变器、微波炉、医疗器械（由 YY 9706.102 引用）、实验室设备。", tests: ["Group 1 / Group 2 传导与辐射骚扰", "DC 电源口传导 (光伏逆变器)"], limits: "按 1/2 组与 A/B 类分级限值执行。", notes: ["中国医疗器械注册（NMPA）发射部分直接引用 GB 4824！微波炉/电磁炉属 Group 2 Class B。"] },
+      { id: "gb-t-17743", code: "GB/T 17743-2021 & GB/T 18595-2014", edition: "2021 / 2014", name: "中国电气照明和类似设备无线电骚扰与抗扰度", region: "中国", country: "中国 (China)", mark: "CCC (3C)", mandatory: "照明目录强制", type: "EMI+EMS", category: "家电/照明", freq: "9 kHz – 1 GHz", equivalent: "等同 CISPR 15:2018 / IEC 61547", scope: "固定式/可移式灯具、LED 控制装置、镇流器、调光模块。", tests: ["9kHz-30MHz 电源端传导", "2m 三环天线磁场", "30-300MHz/1GHz 辐射 (或 CDNE)", "GB/T 18595 抗扰度"], limits: "等同 CISPR 15:2018 与 IEC 61547。", notes: ["CCC 照明类强制考核 GB/T 17743 + GB 17625.1，LED 驱动 9 kHz 传导与谐波是重点。"] },
+      { id: "gb-t-17626", code: "GB/T 17626.2 ~ .34 系列", edition: "2006–2023 现行版", name: "中国电磁兼容试验和测量技术（抗扰度基础全系列）", region: "中国", country: "中国 (China)", mark: "国家基础标准", mandatory: "各产品标引用", type: "EMS", category: "通用/基础", freq: "0 Hz – 6 GHz", equivalent: "一一对应 IEC 61000-4-x", scope: "涵盖 ESD(.2)、RS(.3)、EFT(.4)、Surge(.5)、CS(.6)、PFMF(.8)、Dips(.11)、阻尼振荡波(.18)。", tests: ["17626.2 ESD", "17626.3 RS (2023新版)", "17626.4 EFT", "17626.5 Surge", "17626.6 CS", "17626.8 PFMF", "17626.11 Dips (2023新版)"], limits: "基础标准提供等级表，具体严酷度由各产品标准规定。", notes: ["黄金换算公式：GB/T 17626.N = IEC 61000-4-N，记住即可秒懂所有国标抗扰度编号！"] },
+      { id: "yy-9706-102", code: "YY 9706.102-2021", edition: "2021 版 (2023-05 全面强制)", name: "中国医用电气设备电磁兼容强制行业标准", region: "中国", country: "中国 (NMPA)", mark: "NMPA 医疗器械注册", mandatory: "强制", type: "EMI+EMS", category: "医疗", freq: "9 kHz – 6 GHz", equivalent: "等同 IEC 60601-1-2:2014 (Ed. 4.0)", scope: "中国境内注册上市的全部有源二类、三类医用电气设备。", tests: ["发射 GB 4824 + GB 17625.1", "ESD ±8kV / ±15kV", "RS 3/10 V/m + 手机近场 28 V/m", "EFT/Surge/CS/PFMF 30A/m/Dips"], limits: "全面替代 YY 0505-2012，强制审查基本性能定义与风险管理文档。", notes: ["家用医疗器械 RS 须过 10 V/m，比医院专业设备 3 V/m 更严；IVD 走 GB/T 18268.26。"] },
+      { id: "gb-34660", code: "GB 34660-2017 & GB/T 18387-2017", edition: "2017 版", name: "中国道路车辆及电动车辆 EMC 强制标准", region: "中国", country: "中国 (工信部)", mark: "CCC / 工信部公告", mandatory: "强制", type: "EMI+EMS", category: "汽车电子", freq: "9 kHz – 2 GHz+", equivalent: "对标 UN ECE R10 & CISPR 36", scope: "中国上市的燃油车、纯电动/混动整车及关键电子电气组件（ESA）。", tests: ["整车与 ESA 宽/窄带辐射发射", "整车与 ESA 辐射抗扰度/BCI/电源瞬态", "GB/T 18387 电动车 9kHz-30MHz 磁/电场发射", "充电模式 EMC"], limits: "GB 34660 为整车公告强检标准；电动车须额外通过 GB/T 18387 低频辐射强检。", notes: ["中国车规三驾马车：GB 34660（法规准入）+ GB/T 18655（CISPR 25）+ GB/T 33014/19951/21437。"] },
+      { id: "gjb-151b", code: "GJB 151B-2013", edition: "2013 版", name: "中国军用设备和分系统电磁发射和敏感度要求与测量", region: "中国", country: "中国 (军标)", mark: "军工鉴定", mandatory: "国防装备强制", type: "EMI+EMS", category: "军工/航空", freq: "25 Hz – 40 GHz", equivalent: "高度对标美军标 MIL-STD-461F", scope: "陆、海、空、天、潜艇、地面车辆等全部军用电子设备与分系统。", tests: ["CE101/CE102/CE106/CE107", "RE101/RE102/RE103 (1m 距离)", "CS101/103~106/109/114(BCI)/115/116", "RS101/RS103(20-200V/m)/RS105(50kV/m EMP)"], limits: "按军种平台分多条限值曲线；RS103 舰载甲板/机载外部高达 200 V/m！", notes: ["合并旧版 GJB 151A 与 152A；特征为 50 μH 军用 LISN、1 m 距离、铜板桌面接地。"] },
+      { id: "fcc-part-15b", code: "47 CFR FCC Part 15 Subpart B", edition: "现行法规 (ANSI C63.4-2014)", name: "美国无意辐射体（数字设备）EMC 法规", region: "美国", country: "美国 (USA / FCC)", mark: "FCC SDoC", mandatory: "强制", type: "EMI", category: "多媒体/ITE/AV", freq: "150 kHz – 40 GHz", equivalent: "§15.109(g) 允许引用 CISPR 32 限值", scope: "内部时钟 ≥ 9 kHz 的数字设备、电脑、外设、显示器、电源、非无线消费电子。", tests: ["AC 电源端传导 (150kHz-30MHz, 120V/60Hz)", "3m/10m 辐射发射 (最高至 5 次谐波或 40 GHz)"], limits: "Class B 3m 辐射: 30-88MHz 40.0；88-216MHz 43.5；216-960MHz 46.0；>960MHz 54.0；>1GHz 74(PK)/54(AV)。", notes: ["美国民用 FCC 仅强制 EMI 发射，不强制 EMS 抗扰度与谐波电流！", "230–960 MHz FCC (46) 比 CISPR 32 (47) 严 1 dB；1–3 GHz CISPR 32 (70/50) 比 FCC (74/54) 严 4 dB！", "SDoC 模式需指定美国本土责任方（Responsible Party）。"] },
+      { id: "fcc-part-15c-e", code: "47 CFR FCC Part 15 Subpart C / E / F", edition: "现行法规 (ANSI C63.10-2020)", name: "美国有意辐射体（无线电设备）认证法规 (FCC ID)", region: "美国", country: "美国 (USA / FCC)", mark: "FCC ID (Certification)", mandatory: "强制", type: "EMI", category: "无线/通信", freq: "9 kHz – 200 GHz", equivalent: "加拿大 RSS-247 / 欧盟 EN 300 328 / 301 893", scope: "15C (蓝牙/BLE/2.4G Wi-Fi/Zigbee/NFC)、15E (5G/6G U-NII Wi-Fi)、15F (UWB)。", tests: ["传导输出功率与 PSD", "占用带宽与带边杂散", "15.205 受限频段辐射杂散 (至 10 次谐波或 40 GHz)", "5GHz DFS 雷达避让", "SAR/MPE 射频暴露"], limits: "须由 FCC 认可测试实验室实测并经 TCB 发证，机身须标唯一 FCC ID。", notes: ["使用已认证模块（Modular Approval）整机仍须做宿主整合杂散复核（KDB 996369）。"] },
+      { id: "fcc-part-18", code: "47 CFR FCC Part 18", edition: "现行法规 (MP-5 / KDB 680106)", name: "美国工业、科学和医疗 (ISM) 设备法规", region: "美国", country: "美国 (USA / FCC)", mark: "FCC SDoC / FCC ID", mandatory: "强制", type: "EMI", category: "工业/ISM", freq: "9 kHz – 18 GHz+", equivalent: "功能对应 CISPR 11 (限值体系不同)", scope: "微波炉、电磁炉、射频灯具、超声波清洗机、工业感应加热、无线充电器 (WPT)。", tests: ["AC 电源端传导 (9kHz/150kHz/450kHz 起测)", "ISM 带外辐射场强 (300 m 折算)", "WPT 磁/电场暴露 (KDB 680106)"], limits: "ISM 频段内不限基波，带外限值极严。", notes: ["无线充电器（Qi/MagSafe）进入美国常同时涉及 Part 18 与 Part 15C，务必核对最新 KDB 680106！"] },
+      { id: "mil-std-461g", code: "MIL-STD-461G", edition: "Rev. G (2015)", name: "美国军用分系统与设备电磁干扰控制要求", region: "美国", country: "美国 (DoD 军标)", mark: "美军标 / 北约基准", mandatory: "军工装备强制", type: "EMI+EMS", category: "军工/航空", freq: "30 Hz – 40 GHz", equivalent: "中国 GJB 151B / 英国 DEF STAN 59-411", scope: "全球军用 EMC 标杆，涵盖水面舰、潜艇、军机、航天、地面装甲车辆与固定设施。", tests: ["CE101/102/106 & RE101/102/103 (1 m)", "CS101/103~105/109/114/115/116", "461G 新增 CS117 (间接雷击) & CS118 (人员 ESD)", "RS101/103(最高 200V/m)/105"], limits: "1 m 距离、50 μH 军用 LISN、铜板接地桌面；CS118 接触 ±8 kV / 空气 ±15 kV。", notes: ["461G 相对 461F 最大升级是新增 CS117（多脉冲雷电）与 CS118（人员静电）。"] },
+      { id: "rtca-do-160g", code: "RTCA DO-160G (EUROCAE ED-14G)", edition: "Rev. G (2010)", name: "民用机载设备环境条件和试验程序（EMC 章节）", region: "美国", country: "美国/欧洲 (FAA / EASA)", mark: "适航认证 (TSO/PMA)", mandatory: "民航机载强制", type: "EMI+EMS", category: "军工/航空", freq: "10 Hz – 18 GHz", equivalent: "EUROCAE ED-14G / 中国 HB 6167", scope: "民航客机、通航飞机、eVTOL 电动垂直起降飞行器及大型无人机机载航电。", tests: ["Sec 15 磁场 / Sec 16 电源 / Sec 17 尖峰 / Sec 18-19 音频感应", "Sec 20 RF 敏感度 (BCI + HIRF 高场强)", "Sec 21 RF 发射 (B/L/M/H/P/Q 类)", "Sec 22 雷电间接瞬态 5 波形", "Sec 25 ESD (±15kV)"], limits: "Sec 20 HIRF 雷达脉冲峰值可达数千 V/m；Sec 21 H/P/Q 发射限值极严。", notes: ["低空经济（eVTOL / 工业无人机）与商用航电必考标准！核心 EMC 章节为第 15–22 及 25 章。"] },
+      { id: "ised-ices-003", code: "ICES-003 / ICES-001 / ICES-005 & RSS-Gen", edition: "ICES-003 Issue 7 (2020)", name: "加拿大 ISED 干扰产生设备与无线电标准", region: "加拿大", country: "加拿大 (ISED)", mark: "CAN ICES / IC ID", mandatory: "强制", type: "EMI", category: "多媒体/ITE/AV", freq: "9 kHz – 40 GHz", equivalent: "高度对标美国 FCC Part 15/18 与 CISPR 32", scope: "ICES-003 (ITE)、ICES-001 (ISM)、ICES-002 (车辆)、ICES-005 (照明)、RSS-247/210 (无线)。", tests: ["接受 ANSI C63.4 或 CAN/CSA-CISPR 32 (120V/60Hz)", "无线设备按 RSS-Gen/RSS-247 由 FCB 发证"], limits: "限值与 FCC Part 15B / CISPR 32 高度一致。", notes: ["加拿大最高频退回点：忘记标注英法双语声明 `CAN ICES-003(B) / NMB-003(B)`！"] },
+      { id: "vcci-cispr-32", code: "VCCI-CISPR 32:2016", edition: "2016 版 (替代 V-3)", name: "日本信息技术/多媒体设备电磁骚扰自愿控制规范", region: "日本", country: "日本 (VCCI)", mark: "VCCI Class A / B", mandatory: "自愿（市场事实准入）", type: "EMI", category: "多媒体/ITE/AV", freq: "150 kHz – 6 GHz", equivalent: "基本等同 CISPR 32:2015", scope: "在日本销售的电脑、服务器、路由器、打印机、显示器等 ITE/多媒体设备。", tests: ["AC 100V (50/60Hz) 电源传导", "电信/网络端传导", "30MHz-1GHz 及 1-6GHz 辐射发射"], limits: "等同 CISPR 32 Class A / B 限值。", notes: ["三项硬条件：① 成为 VCCI 会员；② 在 VCCI 注册实验室测试；③ 网上备案登记。注意日本 100 V 低压输入电流更大，传导更易超标！"] },
+      { id: "pse-j550xx", code: "PSE (DENAN) J55032 / J55014-1 / J55015 / J55011", edition: "H27 / H29 现行省令技术基准", name: "日本电气用品安全法 (PSE) 杂音强度强制标准", region: "日本", country: "日本 (METI)", mark: "菱形 PSE / 圆形 PSE", mandatory: "强制", type: "EMI", category: "家电/照明", freq: "9 kHz – 1 GHz", equivalent: "日本化 CISPR 32 / 14-1 / 15 / 11", scope: "日本电安法目录内 457 类产品：电源适配器（菱形）、家电、LED 灯具、AV 设备（圆形）。", tests: ["100V AC 端子杂音电压 (传导)", "杂音功率 (30-300MHz) 或辐射杂音场强", "灯具 J55015 低频传导与磁场"], limits: "省令第 2 项 J550xx 与国际 CISPR 高度对齐；无线设备另强制 TELEC / MIC 技适认证。", notes: ["PSE 仅强制安全 + EMI 杂音，一般不强制抗扰度（医疗 PMDA 另强制 JIS T 0601-1-2）。"] },
+      { id: "kc-ksc-9832-9835", code: "KS C 9832:2023 & KS C 9835:2019", edition: "2023 / 2019 (原 KN 32/35)", name: "韩国 KC 多媒体设备发射与抗扰度强制标准", region: "韩国", country: "韩国 (RRA)", mark: "KC Mark", mandatory: "强制", type: "EMI+EMS", category: "多媒体/ITE/AV", freq: "0 Hz – 6 GHz", equivalent: "等同 CISPR 32/35 (KS C 9811/9814/9815 对应 11/14/15)", scope: "韩国市场全部电子、IT、AV、家电、照明、工科医与无线设备 (KN 301 489)。", tests: ["AC 220V/60Hz 全套 CE/RE 发射", "全套 ESD/RS/EFT/Surge/CS/PFMF/Dips (KS C 9610-4-x)"], limits: "同时强制 EMI + EMS，一般消费品不强测谐波。", notes: ["旧称 KN 32 / KN 35 已更名 KS C 9832 / KS C 9835；须 RRA 指定或韩国 MRA 实验室测试并加印韩文声明。"] },
+      { id: "bsmi-cns-15936", code: "CNS 15936 & CNS 13803 / 13783-1 / 14115", edition: "CNS 15936 (2016) 现行版", name: "中国台湾 BSMI 电磁兼容与 NCC 无线强制标准", region: "中国台湾", country: "中国台湾 (BSMI / NCC)", mark: "BSMI / NCC", mandatory: "强制", type: "EMI", category: "多媒体/ITE/AV", freq: "9 kHz – 6 GHz", equivalent: "CNS 15936=CISPR 32；13803=11；13783-1=14-1；14115=15", scope: "多媒体、电源、家电、照明及工科医设备；无线射频另归 NCC (LP0002)。", tests: ["AC 110V/60Hz 传导发射", "30MHz-1GHz 及 1-6GHz 辐射发射", "搭配 CNS 15598-1 (62368-1) 安规"], limits: "全面替代旧版 CNS 13438；消费类强测 EMI，不强测抗扰度。", notes: ["须由 BSMI 认可指定实验室测试并申请 RPC 验证登录；带蓝牙/Wi-Fi 须另过 NCC。"] },
+      { id: "rcm-as-nzs", code: "AS/NZS CISPR 32 / 11 / 14.1 / 15", edition: "AS/NZS CISPR 32:2015+A1:2020", name: "澳大利亚与新西兰 RCM 电磁兼容强制标准", region: "澳新", country: "澳大利亚/新西兰 (ACMA/RSM)", mark: "RCM Mark", mandatory: "强制", type: "EMI", category: "多媒体/ITE/AV", freq: "9 kHz – 6 GHz", equivalent: "等同 CISPR 32 / 11 / 14-1 / 15", scope: "澳新市场电子电气、IT/AV、家电、照明及无线设备（叠加 AS/NZS 4268）。", tests: ["AC 230V/50Hz 传导与辐射发射", "按风险分 Level 1 / 2 / 3 合规等级"], limits: "民品强制 EMI，医疗 (TGA) 强制 IEC 60601-1-2 全项 EMS。", notes: ["广泛接受国际 ILAC-MRA 实验室的 EN 55032 / CISPR 32 报告，须由澳新当地责任供应商备案！"] },
+      { id: "india-tec-bis", code: "TEC MTCTE ER & BIS IS 14700 / IS 6873", edition: "MTCTE Phase I–V", name: "印度电信 MTCTE 与标准局 BIS 电磁兼容要求", region: "印度", country: "印度 (TEC / BIS / WPC)", mark: "MTCTE / BIS CRS / WPC ETA", mandatory: "强制", type: "EMI+EMS", category: "无线/通信", freq: "0 Hz – 6 GHz", equivalent: "引用 CISPR 32 + IEC 61000-4-x", scope: "TEC 管电信与网络设备 EMC+安全；BIS 管 IT/电源/照明安规；WPC 管免许可无线。", tests: ["CISPR 32 EMI 发射", "IEC 61000-4-2/-3/-4/-5/-6/-8/-11 全套抗扰度", "手机 SAR 1.6 W/kg (1g, 同美标)"], limits: "具体限值逐项核查对应产品的 TEC Essential Requirement (ER)。", notes: ["印度合规三驾马车：安规 BIS（须本土测）+ 无线 WPC（认国际报告）+ 电信网络 TEC MTCTE。"] },
+      { id: "eac-tr-cu-020", code: "TR CU 020/2011 (GOST CISPR 32 / 35)", edition: "EEC 2024 第79号修订 (2025 生效)", name: "俄罗斯与欧亚经济联盟 (EAEU) EAC 电磁兼容法规", region: "俄/欧亚", country: "俄/白俄/哈/亚/吉五国", mark: "EAC Mark", mandatory: "强制", type: "EMI+EMS", category: "多媒体/ITE/AV", freq: "0 Hz – 6 GHz", equivalent: "对标欧盟 2014/30/EU (EMCD)", scope: "覆盖欧亚五国市场的全部电子电气设备（常与 LVD 004/2011、RoHS 037/2016 联办）。", tests: ["GOST CISPR 32 发射", "GOST CISPR 35-2019 抗扰度 (替代旧 GOST EN 55020)", "GOST IEC 61000-3-2/-3-3 谐波闪烁"], limits: "技术要求高度对齐欧盟 EN，AC 230V/50Hz。", notes: ["分 EAC CoC（需送样与审厂）与 EAC DoC，持证人必须为欧亚联盟境内法人，说明书需俄文。"] },
+      { id: "brazil-anatel", code: "ANATEL Act 1120 (ABNT NBR IEC/CISPR)", edition: "Act 1120 (2018) 及新修订", name: "巴西国家电信局 ANATEL 电磁兼容与防雷规范", region: "美洲其他", country: "巴西 (ANATEL)", mark: "ANATEL", mandatory: "电信/无线强制", type: "EMI+EMS", category: "无线/通信", freq: "0 Hz – 6 GHz", equivalent: "引用 CISPR 32/22/11 + IEC 61000-4-x + ITU-T K.20/21", scope: "巴西市场 I/II 类电信终端、无线设备（Wi-Fi/BT/蜂窝）、网络交换/路由及充电器。", tests: ["EMI 传导与辐射 (CISPR 22/32)", "EMS 抗扰度全项", "抗电涌与电力线碰线测试 (Resistibility)"], limits: "同时强制通过发射、抗扰度与过压防雷测试。", notes: ["原则上强制要求在巴西本土认可实验室实测，不直接认可海外 FCC/CE 报告，需预留 6–10 周！"] },
+      { id: "mexico-nom", code: "NOM-208-SCFI / NMX-I-CISPR 32", edition: "现行版", name: "墨西哥 IFT 无线与 NOM 电子设备合规体系", region: "美洲其他", country: "墨西哥 (IFT / NOM)", mark: "NOM / IFT", mandatory: "无线与安规强制", type: "EMI", category: "无线/通信", freq: "150 kHz – 40 GHz", equivalent: "参考 FCC Part 15 & CISPR 32", scope: "2.4G/5G 无线设备 (NOM-208/IFT-008)、电信终端及通用电子安规 (NOM-001/019)。", tests: ["无线射频与杂散 (NOM-208/IFT-008)", "NMX-I-CISPR 32 电磁发射 (配套评估)"], limits: "技术指标接近美国 FCC Part 15C/E，AC 127V/60Hz。", notes: ["证书持证人须为墨西哥当地进口商/法人，无线测试多需本土或美墨 MRA 路径办理。"] },
+      { id: "vietnam-qcvn", code: "QCVN 118:2018/BTTTT & QCVN 18:2022/BTTTT", edition: "2018 / 2022 现行版", name: "越南通信部 (MIC) 多媒体与无线设备 EMC 强制标准", region: "东南亚/中东/非洲", country: "越南 (MIC)", mark: "CR (ICT Mark)", mandatory: "强制", type: "EMI+EMS", category: "无线/通信", freq: "0 Hz – 6 GHz", equivalent: "QCVN 118=CISPR 32；QCVN 18=ETSI EN 301 489-1", scope: "越南销售的电脑、平板、电视、路由器、手机、蓝牙/Wi-Fi 无线设备。", tests: ["QCVN 118 多媒体发射", "QCVN 18 无线设备 EMI+EMS", "QCVN 112/86/117 特定无线 EMC"], limits: "完全对接 CISPR 32 与 ETSI EN 301 489 系列。", notes: ["须由越南本地指定实验室或与越南签署双边 MRA 的实验室出具报告，越南进口商持证。"] },
+      { id: "gcc-saso-gmark", code: "SASO / GSO CISPR 32 & GSO CISPR 14-1/-2", edition: "海湾技术法规 BD-142004-01", name: "沙特 (SABER) 与海湾七国 (G-Mark) EMC 强制标准", region: "东南亚/中东/非洲", country: "沙特及海湾六国+也门", mark: "G-Mark / SABER", mandatory: "强制", type: "EMI+EMS", category: "家电/照明", freq: "0 Hz – 6 GHz", equivalent: "等同 IEC / CISPR / EN 系列", scope: "海湾 13 类家电/插头强制 G-Mark（安规+EMC）；沙特全品类电子走 SABER PCoC/SCoC。", tests: ["GSO CISPR 14-1/-2 家电 EMI+EMS", "GSO IEC 61000-3-2/-3-3 谐波闪烁", "SASO CISPR 32 / IEC 61000-4-x"], limits: "遵循 IEC/CISPR 国际标准，沙特电网为 230 V / 60 Hz！", notes: ["出口沙特务必确认报告覆盖 60 Hz 供电频点（很多欧盟 50 Hz 报告因缺 60 Hz 被退回）！无线需 CST 审批。"] },
+      { id: "south-africa-icasa", code: "SANS 2332 / SANS 2335 / SANS 211 / 214", edition: "现行南非国家标准", name: "南非 ICASA 与 SABS 电磁兼容强制标准", region: "东南亚/中东/非洲", country: "南非 (South Africa)", mark: "ICASA / SABS EMC CoC", mandatory: "强制", type: "EMI+EMS", category: "多媒体/ITE/AV", freq: "0 Hz – 6 GHz", equivalent: "SANS 2332=CISPR 32；SANS 2335=CISPR 35", scope: "南非市场所有无线设备 (ICASA) 与非无线电子电器 (SABS EMC CoC + NRCS LOA)。", tests: ["SANS 2332/2335 多媒体 EMI+EMS", "SANS 211(ISM) / 214(家电) / 215(照明)", "ICASA 无线引 ETSI EN 301 489"], limits: "与 CISPR/EN 协调标准一致，230 V / 50 Hz。", notes: ["广泛接受 ILAC-MRA 认可实验室的 EN/CISPR 报告转证，无需寄样到南非重测。"] },
+      { id: "singapore-malaysia-morocco-israel", code: "IMDA / SIRIM MS CISPR 32 / CMIM / SI 961", edition: "各国现行标准", name: "新加坡、马来西亚、摩洛哥、以色列 EMC 市场准入标准", region: "东南亚/中东/非洲", country: "新/马/摩/以", mark: "IMDA / SIRIM / CMIM / SII", mandatory: "强制", type: "EMI+EMS", category: "无线/通信", freq: "0 Hz – 6 GHz", equivalent: "直接认可或等同 EN 55032/55035/CISPR 32/FCC", scope: "新加坡 IMDA、马来西亚 SIRIM、摩洛哥 CMIM（对标欧盟 CE）、以色列 SII。", tests: ["新加坡 IMDA：直接认可 CE/FCC 报告", "马来西亚 SIRIM：MS CISPR 32 + 射频", "摩洛哥 CMIM：NM EN 55032/55035", "以色列 SII：SI 961"], limits: "均以 IEC/CISPR/EN 为核心，完整 CE + FCC 报告可高效转证。", notes: ["出海“一测多证”策略：ILAC 实验室一次测齐 EN 55032/55035/301 489 + FCC Part 15，可转证 50+ 国家！"] }
+    ];
+
+    // ==================== 10 QUICK STUDY LESSONS ====================
+    const LESSONS = [
+      { id: "l1", num: "01", title: "EMC 三要素、分类与标准 4 层优先级", tag: "基础入门", summary: "一切 EMC 问题的本质都是“干扰源 → 耦合路径 → 敏感体”，选错标准比测不过更致命。", bullets: ["<b>两大分支</b>：EMI（发射：CE/RE/谐波/闪烁/喀呖声）管“不伤害别人”；EMS（抗扰度：ESD/RS/EFT/Surge/CS/PFMF/Dips）管“不被别人伤害”。", "<b>干扰耦合四途径</b>：公共阻抗传导、容性电场耦合（高 dv/dt）、感性磁场耦合（高 di/dt）、空间电磁辐射。", "<b>标准 4 层优先级（IEC Guide 107）</b>：① 产品专标（60601-1-2、61800-3） > ② 产品类标准（CISPR 32/35、14、15、11） > ③ 通用标准（IEC 61000-6-1~4） > ④ 基础标准（IEC 61000-4-x / CISPR 16，只定方法不定限值）。"], formula: "选标口诀：有专标用专标，无专标用产品类，再无用 61000-6 兜底；含无线在欧盟必走 RED！" },
+      { id: "l2", num: "02", title: "传导发射 (CE) — LISN、检波器与限值速记", tag: "EMI 核心", summary: "150 kHz–30 MHz 传导测试是开关电源第一关，吃透 LISN 与 PK/QP/AV 关系省一半整改时间。", bullets: ["<b>LISN / AMN (50 Ω / 50 μH) 三大使命</b>：① 提供标准 50 Ω 射频阻抗；② 隔离电网背景噪声；③ 将高频骚扰耦合至接收机（车载 CISPR 25 为 5 μH）。", "<b>检波器铁律</b>：<code>Peak (PK) ≥ Quasi-Peak (QP) ≥ Average (AV)</code>。预扫若 PK 已低于 AV 限值则必过！", "<b>经典 6 dB 带宽</b>：9–150 kHz 用 <b>200 Hz</b>；0.15–30 MHz 用 <b>9 kHz</b>；30–1000 MHz 用 <b>120 kHz</b>；>1 GHz 用 <b>1 MHz</b>。", "<b>CISPR 32 / FCC Class B 限值</b>：0.15–0.5 MHz 为 <code>66→56(QP) / 56→46(AV)</code>；0.5–5 MHz 为 <code>56 / 46</code>；5–30 MHz 为 <code>60 / 50 dBμV</code>。"], formula: "排错速断：0.15–1 MHz 超标多为差模（X 电容/差模电感）；1–30 MHz 超标多为共模（共模电感/Y 电容/变压器屏蔽）！" },
+      { id: "l3", num: "03", title: "辐射发射 (RE) — 暗室、天线、3m/10m 换算与上限", tag: "EMI 核心", summary: "30 MHz–6 GHz 空间辐射是最贵也最难改的项目，掌握距离换算与线缆定位直击要害。", bullets: ["<b>场地与天线</b>：30–1000 MHz 半电波暗室 (SAC) + BiLog 天线（水平/垂直双极化、1–4 m 升降、360° 旋转）；1–6 GHz 铺吸波材料 + 喇叭天线。", "<b>CISPR 32 Class B (3 m)</b>：30–230 MHz = <b>40 dBμV/m (QP)</b>；230–1000 MHz = <b>47 dBμV/m (QP)</b>；1–3 GHz = <b>70/50 (PK/AV)</b>；3–6 GHz = <b>74/54</b>。", "<b>高频截止规则</b>：最高时钟 ≤108 MHz 测至 1 GHz；108–500 MHz 测至 2 GHz；500–1000 MHz 测至 5 GHz；>1 GHz 测至 5 倍频（CISPR 封顶 6 GHz，FCC 封顶 40 GHz）。"], formula: "距离换算：E(3m) ≈ E(10m) + 20·log10(10/3) ≈ E(10m) + 10.46 dB（标准工程取 10 dB）" },
+      { id: "l4", num: "04", title: "谐波电流 (-3-2) 与电压闪烁 (-3-3) 速查", tag: "低频电网", summary: "欧盟 CE、中国 CCC 强检项，北美 FCC 不强检；大功率电源与 LED 灯具高发雷区。", bullets: ["<b>IEC 61000-3-2 / GB 17625.1-2022 四分类</b>：<b>Class D</b>（75–600 W PC/显示器/TV，最严按 mA/W，常需 PFC）；<b>Class C</b>（照明，2022 版收紧 5–25 W LED）；<b>Class B</b>（便携工具=1.5×A）；<b>Class A</b>（平衡三相/家电等）。", "<b>豁免红线</b>：额定功率 ≤ 75 W 的非照明设备通常无谐波限值要求。", "<b>IEC 61000-3-3 闪烁四限值</b>：<code>Pst ≤ 1.0</code>（10 min），<code>Plt ≤ 0.65</code>（2 h），<code>dc ≤ 3.3%</code>，<code>dmax ≤ 4%</code>。"], formula: "闪烁整改：加热器用过零触发 SSR，大电机加软启动/变频，电源入口加 NTC 限合闸浪涌。" },
+      { id: "l5", num: "05", title: "静电放电 (ESD) — IEC 61000-4-2 vs 车载 ISO 10605", tag: "EMS 瞬态", summary: "不到 1 ns 的超快上升沿让任何寄生电感与外壳缝隙都成为突破口。", bullets: ["<b>民标 IEC 61000-4-2:2025</b>：<code>150 pF / 330 Ω</code>，上升沿 <b>0.8 ns (±25%)</b>，4 kV 接触峰值电流 <b>15 A</b>！典型等级：消费 ±4/±8 kV，医疗/工业 ±8/±15 kV。", "<b>四大放电方式</b>：直接接触（金属）、直接空气（缝隙/按键）、HCP 水平耦合板、VCP 垂直耦合板（瞬态强磁场）。", "<b>车标 ISO 10605</b>：车内触摸用 <code>330 pF / 330 Ω</code>（能量是民标的 <b>2.2 倍</b>），另含 2000 Ω 搬运/非上电针脚测试，最高 ±25 kV。"], formula: "ESD 防护三板斧：低阻疏导（接机壳地） + 紧贴接口 TVS 钳位（极短走线） + 绝缘缝隙隔离（爬电距离 ≥ 6 mm）" },
+      { id: "l6", num: "06", title: "脉冲群 (EFT) vs 浪涌 (Surge) — 波形与防护对比", tag: "EMS 瞬态", summary: "EFT 是高频“针刺”专打软死机，Surge 是低频“重锤”专炸硬件，防护器件截然不同！", bullets: ["<b>EFT (IEC 61000-4-4)</b>：波形 <b>5/50 ns</b>、50 Ω 源阻、5 kHz 或 100 kHz；单脉冲能量微弱但频谱高达 300 MHz，易致 MCU 复位丢包（软故障）。对策：<b>共模电感 + Y 电容 + 屏蔽 360° 端接</b>。", "<b>Surge (IEC 61000-4-5)</b>：开路 <b>1.2/50 μs</b> / 短路 <b>8/20 μs</b>；差模内阻 <b>2 Ω</b>（1 kV 即 500 A！），共模 <b>12 Ω</b>；90°/270° 波峰最危险（硬损坏）。对策：<b>GDT + MOV + 退耦 + TVS 三级防雷</b>。"], formula: "口诀：EFT 靠高频共模滤波泄放，Surge 靠大通流泄放与退耦分级钳位！" },
+      { id: "l7", num: "07", title: "射频抗扰度 (RS/CS) 80 MHz 分界与 AM 调制奥秘", tag: "EMS 射频", summary: "为什么 CS 测到 80 MHz 而 RS 从 80 MHz 开始？为什么一定要加 80% AM 1 kHz 调制？", bullets: ["<b>80 MHz 物理分界</b>：80 MHz 波长 λ = 3.75 m，与外部线缆相当——故 <b>0.15–80 MHz (CS)</b> 由线缆感应共模电流导入，直接 CDN/钳注入；<b>80 MHz–6 GHz (RS)</b> 波长短直接穿透机壳缝隙，须暗室天线照射。", "<b>为何用 80% AM 1 kHz 调制</b>：半导体 PN 结具有非线性包络检波特性，会把高频载波解调成 <b>1 kHz 低频干扰</b>，直击音频功放与传感器工作通带！", "<b>等级参考</b>：民用 3 V/m (RS) & 3 V (CS)；工业/家用医疗 10 V/m & 10 V；轨交 20 V/m；车载 100–200 V/m。"], formula: "整改核心：模拟引脚并 10–100 pF 高频电容 + 输入串磁珠/电阻 + 机壳缝隙 < λ/20。" },
+      { id: "l8", num: "08", title: "电压暂降 (-4-11) 与性能判据 A / B / C / D 速记", tag: "EMS 判据", summary: "看懂测试报告里的 A/B/C/D 判据，才能准确判断产品到底是 PASS 还是 FAIL。", bullets: ["<b>判据 A</b>：测试<b>期间与之后</b>完全正常，无任何性能降级（连续干扰：RS、CS、PFMF）。", "<b>判据 B</b>：测试期间允许暂时异常，干扰停止后<b>无需人工干预自动恢复</b>，不丢数据/设置（瞬态：ESD、EFT、Surge、0% 0.5 周期跌落）。", "<b>判据 C</b>：允许暂时丧失功能，但须能通过<b>人工操作或断电重启恢复</b>（40%/70% 长跌落与 5 秒中断）。", "<b>判据 D</b>：硬件损坏、永久丢数据或不可恢复 —— <b>直接 FAIL</b>！（医疗 60601-1-2 用“基本安全与基本性能”替代）。"], formula: "暂降过关关键：加大初级电解电容保 Hold-up ≥ 20 ms + 宽压电源 + 外部硬件 BOR 复位芯片防 MCU 假死。" },
+      { id: "l9", num: "09", title: "车载电子 EMC — CISPR 25 / ISO 11452 / 7637 脉冲", tag: "汽车电子", summary: "汽车电子是民用 EMC 的“地狱难度”：1 m 暗室、5 μH LISN、200 V/m 场强、101 V 抛负载。", bullets: ["<b>CISPR 25 Class 5</b>：保护车内 FM/AM/GNSS/V2X 天线，76–108 MHz 辐射均值限值低至 <b>18 dBμV/m</b>（比民标严 20+ dB！）。", "<b>ISO 11452 强抗扰</b>：-2 ALSE 暗室达 100–200 V/m；-4 BCI 大电流注入 1–400 MHz 达 100–200 mA。", "<b>ISO 7637-2 & 16750-2 五大脉冲</b>：<b>Pulse 1</b>（感性断电 -150V）；<b>Pulse 2a/2b</b>（正瞬态）；<b>Pulse 3a/3b</b>（5 ns 电弧串 -220/+150V）；<b>Pulse 5a/5b</b>（抛负载，已迁至 ISO 16750-2，5a 高达 +101V/400ms，需车规 SM8S TVS！）。"], formula: "车载五大差异：5 μH LISN · 1 m 暗室 · 330 pF/330 Ω ESD · 200 V/m 抗扰 · 101 V 抛负载！" },
+      { id: "l10", num: "10", title: "硬件设计与 EMC 整改 12 条黄金法则", tag: "实战整改", summary: "90% 的 EMC 问题在原理图和 PCB 阶段已注定，牢记这些铁律少跑三次暗室。", bullets: ["<b>① 完整参考地</b>：高速线严禁跨地平面分割槽，让高频回流紧贴信号线正下方（辐射 E ∝ f² · A · I）。", "<b>② 时钟治理</b>：晶振紧贴芯片且下方铺孤岛地禁走线；时钟线包地 + 串 22–47 Ω 阻尼电阻缓沿 + 必要时开 SSCG 展频。", "<b>③ 接口“先保护、后滤波”</b>：TVS/MOV 摆在最靠连接器入口（<5 mm），后面再接共模电感/磁珠进芯片。", "<b>④ 线缆就是天线</b>：30–200 MHz 辐射超标 80% 源自外接电缆共模电流，摸底时逐根拔线或夹扣磁环一秒定位。", "<b>⑤ 屏蔽缝隙 < λ/20</b>：1 GHz 波长 30 cm，机壳缝隙须 < 1.5 cm；喷漆金属壳接缝留导电裸铜加弹片/衬垫。", "<b>⑥ 开关电源最小热点环路</b>：Buck 上下管与输入电容、反激初级回路面积压到极致，板边打缝合地过孔。"], formula: "摸底定位三件套：频谱仪 + 近场探头（H 环查回路电流 / E 针查高 dv/dt）+ 线缆共模电流卡钳！" }
+    ];
+
+    // ==================== CROSS-REFERENCE MATRIX ====================
+    const MATRIX_COLS = ["国际 IEC/CISPR", "欧盟 CE", "中国 GB/CCC", "美国 FCC/专标", "加拿大 ISED", "日本 VCCI/PSE", "韩国 KC", "台湾 BSMI", "澳新 RCM", "欧亚 EAC"];
+    const MATRIX_ROWS = [
+      ["多媒体 / ITE / AV (发射)", "CISPR 32", "EN 55032", "GB/T 9254.1", "FCC Part 15B", "ICES-003 Iss.7", "VCCI-CISPR 32 / J55032", "KS C 9832", "CNS 15936", "AS/NZS CISPR 32", "GOST CISPR 32"],
+      ["多媒体 / ITE / AV (抗扰)", "CISPR 35", "EN 55035", "GB/T 9254.2", "非强制 (NEBS)", "非强制", "非强制 (JIS)", "KS C 9835", "非强制", "非强制", "GOST CISPR 35"],
+      ["工科医 ISM (发射)", "CISPR 11", "EN 55011", "GB 4824", "FCC Part 18", "ICES-001", "J55011", "KS C 9811", "CNS 13803", "AS/NZS CISPR 11", "GOST CISPR 11"],
+      ["家用电器 / 电动工具", "CISPR 14-1/-2", "EN IEC 55014-1/-2", "GB 4343.1 / .2", "FCC Part 15B", "ICES-003", "J55014-1 (PSE)", "KS C 9814-1/-2", "CNS 13783-1", "AS/NZS CISPR 14.1", "GOST CISPR 14-1/-2"],
+      ["照明灯具 / LED 驱动", "CISPR 15 / IEC 61547", "EN IEC 55015 / 61547", "GB/T 17743 / 18595", "FCC Part 15B/18", "ICES-005", "J55015 (PSE)", "KS C 9815 / 9547", "CNS 14115", "AS/NZS CISPR 15", "GOST CISPR 15"],
+      ["谐波电流 / 电压闪烁", "IEC 61000-3-2 / -3-3", "EN IEC 61000-3-2/-3", "GB 17625.1 / .2", "非强制", "非强制", "JIS C 61000-3-2", "非强制", "非强制", "非强制", "GOST IEC 61000-3-2"],
+      ["通用环境 (居住/工业)", "IEC 61000-6-1~4", "EN IEC 61000-6-1~4", "GB/T 17799.1~4", "FCC Part 15A/B", "ICES-003", "JIS C 61000-6-x", "KS C 9610-6-x", "CNS 14676/13438", "AS/NZS 61000.6", "GOST 30804.6.x"],
+      ["无线电设备 EMC", "CISPR 32/35 参考", "ETSI EN 301 489-x", "YD/T 1312 / 2583", "FCC Part 15C/E", "RSS-Gen / 247", "MIC / TELEC", "KN 301 489", "NCC LP0002", "AS/NZS 4268", "EAC + FAC"],
+      ["医用电气设备", "IEC 60601-1-2 Ed 4.1", "EN 60601-1-2 (MDR)", "YY 9706.102-2021", "FDA 60601-1-2 + AIM", "CAN/CSA 60601-1-2", "JIS T 0601-1-2", "KS C IEC 60601-1-2", "CNS 15425 / TFDA", "TGA 60601-1-2", "GOST R IEC 60601"],
+      ["汽车整车与零部件", "CISPR 25 / ISO 11452", "UN ECE R10 Rev 6/7", "GB 34660 / 18655", "SAE J1113 / J551", "ICES-002", "JASO D001 / R10", "KS C 9990 / R10", "VSCC 56-x", "ADR / ECE R10", "TR CU 018 / R10"],
+      ["抗扰度基础方法", "IEC 61000-4-x", "EN 61000-4-x", "GB/T 17626.x", "ANSI C63.16/IEC", "IEC 61000-4-x", "JIS C 61000-4-x", "KS C 9610-4-x", "CNS 14676-x", "AS/NZS 61000.4", "GOST IEC 61000-4-x"]
+    ];
+
+    const MARKET_CARDS = [
+      { flag: "欧盟 CE", grid: "230V / 50Hz", req: "EMI + EMS + 谐波闪烁 全强制", lab: "接受 ILAC/权威第三方报告；含无线须走 RED 3.1b & 3.2" },
+      { flag: "中国 CCC", grid: "220V / 50Hz", req: "目录内强制 EMI + 谐波；医疗/通信强测 EMS", lab: "须在 CNCA 指定中国境内实验室实测（需工厂检查）" },
+      { flag: "美国 FCC", grid: "120V / 60Hz", req: "民品仅强制 EMI；医疗/军工/航电强测 EMS", lab: "FCC ID 须认可实验室 + TCB 发证；SDoC 需美方责任人" },
+      { flag: "日本 VCCI/PSE", grid: "100V / 50/60Hz", req: "仅强制 EMI（VCCI 属行业自愿准入）", lab: "VCCI 须入会+注册实验室；注意 100V 低压输入电流更大" },
+      { flag: "韩国 KC", grid: "220V / 60Hz", req: "EMI + EMS 全面强制", lab: "须 RRA 指定或韩国 MRA 互认实验室，印韩文警示语" },
+      { flag: "澳新 RCM", grid: "230V / 50Hz", req: "民品强制 EMI；医疗强测 EMS", lab: "高度接受国际 ILAC-MRA CISPR/EN 报告直接转证" },
+      { flag: "巴西 ANATEL", grid: "127/220V 60Hz", req: "电信无线强制 EMI + EMS + 防雷", lab: "基本要求巴西本土实验室实测 + OCD 发证，周期较长" },
+      { flag: "印度 TEC/BIS", grid: "230V / 50Hz", req: "电信 MTCTE 强测 EMI+EMS；BIS 管安规", lab: "BIS 须印度本土测试；MTCTE 严格限定认可实验室范围" },
+      { flag: "沙特/海湾 GCC", grid: "230V / 60Hz", req: "EMI + EMS 强制 (G-Mark / SABER)", lab: "切记测试报告必须包含 60 Hz 供电频点评估！" }
+    ];
+
+    // ==================== 12 QUIZ QUESTIONS ====================
+    const QUIZ_QUESTIONS = [
+      { q: "1. 在中国国家标准中，抗扰度基础标准 GB/T 17626.5 对应哪一项国际标准及测试项目？", options: ["IEC 61000-4-4 电快速瞬变脉冲群 (EFT)", "IEC 61000-4-5 浪涌（雷击冲击）抗扰度 (Surge)", "IEC 61000-4-2 静电放电 (ESD)", "IEC 61000-4-6 射频传导抗扰度 (CS)"], ans: 1, exp: "牢记公式 GB/T 17626.N = IEC 61000-4-N，因此 17626.5 对应 IEC 61000-4-5 浪涌（冲击）抗扰度。" },
+      { q: "2. 同一信号源在 EMI 接收机上测量时，峰值 (PK)、准峰值 (QP) 与平均值 (AV) 三种检波器读数恒满足：", options: ["QP ≥ PK ≥ AV", "AV ≥ QP ≥ PK", "PK ≥ QP ≥ AV", "三者读数完全相等"], ans: 2, exp: "由于检波器充放电时间常数特性，对任意信号永远满足 PK ≥ QP ≥ AV。预扫若 PK 已低于 AV 限值，则必过。" },
+      { q: "3. 下列哪类产品标准的电源端传导发射测试起始频率低至 9 kHz（而非一般的 150 kHz）？", options: ["CISPR 32 多媒体设备", "CISPR 15 / GB/T 17743 电气照明设备", "CISPR 14-1 家用电器", "FCC Part 15 Subpart B 数字设备"], ans: 1, exp: "照明标准 CISPR 15 / EN IEC 55015 / GB/T 17743 电源端传导从 9 kHz 起测，并配 2 米三环天线测磁场。" },
+      { q: "4. 一款普通 Wi-Fi 智能音箱出口欧盟申请 CE 认证，其 EMC 合规应适用哪项欧盟指令与核心标准？", options: ["仅 EMCD 2014/30/EU + EN 55022", "RED 2014/53/EU (3.1b) + ETSI EN 301 489-1/-17", "仅 LVD 2014/35/EU", "UN ECE R10"], ans: 1, exp: "凡含无线收发功能的设备，在欧盟统一归 RED 2014/53/EU 管辖，EMC 引用 ETSI EN 301 489-1 及 -17（Wi-Fi/BT）。" },
+      { q: "5. 对比 IEC 61000-4-2 民用 ESD 与 ISO 10605 车载乘员触摸 ESD，两者最关键的 RC 放电网络差异是：", options: ["民用 150 pF/330 Ω，车载常用 330 pF/330 Ω（能量 2.2 倍）", "两者完全相同，均为 150 pF/330 Ω", "车载电容更小，为 100 pF/1500 Ω", "民用不做空气放电，车载只做空气放电"], ans: 0, exp: "ISO 10605 针对车内人体触摸工况采用 330 pF / 330 Ω，储能是民标 150 pF / 330 Ω 的 2.2 倍。" },
+      { q: "6. 关于美国 FCC Part 15 Subpart B（民用数字设备）与欧盟 CE 的核心法规差异，以下哪项正确？", options: ["FCC 强制要求测全套 EMS 抗扰度与谐波电流", "FCC 民用一般仅强制 EMI 发射，不强制 EMS 抗扰度与谐波", "欧盟 CE 只测发射不测抗扰度", "FCC 辐射测试最高只测到 1 GHz"], ans: 1, exp: "北美民用（FCC / ISED）以保护无线电频谱为核心，一般不强制 EMS 抗扰度与谐波；欧盟 CE 则全强制。" },
+      { q: "7. CISPR 32 Class B 30–230 MHz 的 10 m 法辐射限值为 30 dBμV/m，折算到 3 m 半电波暗室的标准限值为：", options: ["20 dBμV/m", "33 dBμV/m", "40 dBμV/m", "50 dBμV/m"], ans: 2, exp: "20 × log10(10/3) ≈ 10.46 dB，标准工程按 10 dB 换算，30 + 10 = 40 dBμV/m。" },
+      { q: "8. 为什么射频传导抗扰度 CS (IEC 61000-4-6) 与射频辐射抗扰度 RS (IEC 61000-4-3) 以 80 MHz 为界？", options: ["80 MHz 以上没有无线电台", "80 MHz 以下波长长，主要通过线缆感应共模电流传入；以上主要空间辐射直接耦合", "80 MHz 以下无法制作发射天线", "只是历史巧合没有物理原因"], ans: 1, exp: "80 MHz 波长 3.75 m，与外部线缆匹配，因此 0.15–80 MHz 走线缆注入（CS），80 MHz 以上用暗室辐射（RS）。" },
+      { q: "9. 电源端口浪涌测试 (IEC 61000-4-5) 中，线-线差模与线-地共模对应的组合波发生器有效输出阻抗分别是：", options: ["均为 50 Ω", "差模 2 Ω，共模 12 Ω", "差模 12 Ω，共模 2 Ω", "差模 150 Ω，共模 330 Ω"], ans: 1, exp: "IEC 61000-4-5 规定电源差模内阻 2 Ω（18 μF 耦合），共模内阻 12 Ω（9 μF + 10 Ω 耦合），差模峰值电流极大！" },
+      { q: "10. 抗扰度测试过程中，设备屏幕短暂闪烁，干扰撤除后无需任何人工操作即自行恢复正常且未丢数据，应判为：", options: ["判据 A", "判据 B", "判据 C", "判据 D"], ans: 1, exp: "测试期间暂时降级、干扰停止后无需人工干预自动恢复且不丢数据属于判据 B。" },
+      { q: "11. 韩国 KC 多媒体设备发射与抗扰度现行国家标准编号（替代原 KN 32 / KN 35）是：", options: ["CNS 15936 / CNS 14676", "KS C 9832 / KS C 9835", "J55032 / VCCI-CISPR 32", "QCVN 118 / QCVN 18"], ans: 1, exp: "韩国已将旧 KN 系列整合进 KS C 国家标准：KN 32 → KS C 9832，KN 35 → KS C 9835。" },
+      { q: "12. 著名汽车抛负载（Load Dump）试验 Pulse 5a/5b 现已归入哪项国际标准，且 12 V 无集中抑制 5a 峰值可达约多少？", options: ["CISPR 25，约 24 V", "ISO 16750-2，可达 101 V / 400 ms", "IEC 61000-4-11，约 50 V", "ISO 10605，约 15 kV"], ans: 1, exp: "原 ISO 7637-2 中的抛负载 Pulse 5a/5b 已正式迁移至 ISO 16750-2，12 V 无集中钳位 5a 可达 101 V / 400 ms。" }
+    ];
+
+    // ==================== SAFE STORAGE (SANDBOX-FRIENDLY) ====================
+    function safeLoadJSON(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+    function safeSaveJSON(key, value) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {
+        // Sandboxed iframe without allow-same-origin: keep state in memory
+      }
+    }
+
+    // ==================== STATE ====================
+    const REGIONS = ["全部", "国际", "欧盟", "英国", "中国", "美国", "加拿大", "日本", "韩国", "中国台湾", "澳新", "印度", "俄/欧亚", "美洲其他", "东南亚/中东/非洲"];
+    let state = {
+      activeTab: "standards",
+      region: "全部",
+      category: "全部",
+      type: "全部",
+      search: "",
+      favOnly: false,
+      mobileFiltersOpen: false,
+      favorites: safeLoadJSON("emc_favs_v2", []),
+      masteredLessons: safeLoadJSON("emc_lessons_v2", []),
+      openLessons: new Set(["l1"]),
+      lessonFilter: "all",
+      matrixCatIdx: 0,
+      matrixMobileMode: "cards",
+      chartMode: "CE",
+      hoverFreq: 0.5,
+      quizAnswers: {},
+      activeModalId: null
+    };
+
+    function saveState() {
+      safeSaveJSON("emc_favs_v2", state.favorites);
+      safeSaveJSON("emc_lessons_v2", state.masteredLessons);
+      updateHeaderBadges();
+    }
+
+    function updateHeaderBadges() {
+      document.getElementById("studyBadge").textContent = `课程 ${state.masteredLessons.length}/${LESSONS.length}`;
+      document.getElementById("favBadge").textContent = `★ ${state.favorites.length}`;
+      const pct = Math.round((state.masteredLessons.length / LESSONS.length) * 100);
+      document.getElementById("lessonProgressBar").style.width = `${pct}%`;
+      document.getElementById("lessonProgressText").textContent = `${pct}%`;
+
+      // Update active secondary filter badge count on mobile
+      let activeSec = 0;
+      if (state.category !== "全部") activeSec++;
+      if (state.type !== "全部") activeSec++;
+      if (state.favOnly) activeSec++;
+      const badge = document.getElementById("mobileFilterCount");
+      badge.textContent = String(activeSec);
+      badge.classList.toggle("hidden", activeSec === 0);
+    }
+
+    // ==================== TABS ====================
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        document.querySelectorAll(".nav-tab").forEach(b => {
+          b.classList.remove("tab-active");
+          b.classList.add("bg-[var(--card)]", "text-[var(--foreground)]");
+        });
+        btn.classList.add("tab-active");
+        btn.classList.remove("bg-[var(--card)]", "text-[var(--foreground)]");
+        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+        document.getElementById(`tab-${state.activeTab}`).classList.remove("hidden");
+        if (state.activeTab === "tools") {
+          requestAnimationFrame(() => drawChart());
+        }
+      });
+    });
+
+    // ==================== TAB 1: STANDARDS ====================
+    function badgeClassForType(t) {
+      if (t === "EMI") return "badge-emi";
+      if (t === "EMS") return "badge-ems";
+      if (t === "EMI+EMS") return "badge-both";
+      return "badge-basic";
+    }
+
+    function renderRegionChips() {
+      const wrap = document.getElementById("regionChips");
+      wrap.innerHTML = REGIONS.map(r => {
+        const active = state.region === r ? "chip-active" : "bg-[var(--background)] text-[var(--foreground)]";
+        return `<button type="button" data-region="${r}" class="region-chip ${active} px-3 py-1.5 sm:py-1 rounded-full text-xs border border-[var(--border)] whitespace-nowrap cursor-pointer transition">${r}</button>`;
+      }).join("");
+      wrap.querySelectorAll(".region-chip").forEach(b => {
+        b.addEventListener("click", () => {
+          state.region = b.dataset.region;
+          renderRegionChips();
+          renderStandards();
+        });
+      });
+    }
+
+    function toggleFavorite(id) {
+      if (state.favorites.includes(id)) state.favorites = state.favorites.filter(x => x !== id);
+      else state.favorites.push(id);
+      saveState();
+      renderStandards();
+      if (state.activeModalId === id) syncModalFavBtn(id);
+    }
+
+    function renderStandards() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = STANDARDS.filter(s => {
+        if (state.region !== "全部" && s.region !== state.region) return false;
+        if (state.category !== "全部" && s.category !== state.category) return false;
+        if (state.type !== "全部" && s.type !== state.type) return false;
+        if (state.favOnly && !state.favorites.includes(s.id)) return false;
+        if (!q) return true;
+        const hay = [s.code, s.name, s.country, s.region, s.mark, s.category, s.equivalent, s.scope, s.limits, ...s.tests, ...s.notes].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      document.getElementById("resultCount").textContent = `共匹配 ${filtered.length} / ${STANDARDS.length} 项标准`;
+      const grid = document.getElementById("standardsGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center text-xs text-[var(--muted-foreground)]">未找到匹配标准，请尝试放宽关键词或点击右上角“重置筛选”。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => {
+        const isFav = state.favorites.includes(s.id);
+        return `
+          <article data-card="${s.id}" class="std-card bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] active:scale-[0.995] rounded-xl p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 sm:gap-3 transition cursor-pointer">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-mono font-bold text-sm text-[var(--foreground)] break-words">${s.code}</span>
+                    <span class="px-2 py-0.5 rounded-full text-xs font-medium ${badgeClassForType(s.type)}">${s.type}</span>
+                  </div>
+                  <h3 class="text-xs font-semibold text-[var(--foreground)] mt-1 leading-snug">${s.name}</h3>
+                </div>
+                <button type="button" data-fav="${s.id}" aria-label="收藏标准" class="fav-btn w-8 h-8 flex items-center justify-center rounded-lg text-sm border border-[var(--border)] bg-[var(--background)] cursor-pointer shrink-0 ${isFav ? 'text-[var(--warning)] border-[var(--warning)]' : 'text-[var(--muted-foreground)]'}">
+                  ${isFav ? '★' : '☆'}
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${s.country}</span>
+                <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${s.mark}</span>
+                <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${s.category}</span>
+              </div>
+
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed line-clamp-2">${s.scope}</p>
+
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs space-y-1">
+                <div class="font-semibold text-[var(--foreground)]">速查要点</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">${s.notes[0]}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-[var(--border)] text-xs gap-2">
+              <span class="font-mono text-[var(--muted-foreground)] truncate">${s.freq}</span>
+              <span class="text-[var(--link)] font-medium shrink-0">查看详情 →</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".fav-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleFavorite(btn.dataset.fav);
+        });
+      });
+
+      grid.querySelectorAll(".std-card").forEach(card => {
+        card.addEventListener("click", () => openDetailModal(card.dataset.card));
+      });
+    }
+
+    function syncModalFavBtn(id) {
+      const btn = document.getElementById("modalFavBtn");
+      const isFav = state.favorites.includes(id);
+      btn.textContent = isFav ? "★ 已收藏" : "☆ 收藏";
+      btn.className = `px-2.5 py-1.5 rounded-lg border text-xs cursor-pointer ${isFav ? 'border-[var(--warning)] text-[var(--warning)] bg-[var(--background)]' : 'border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--background)]'}`;
+    }
+
+    function openDetailModal(id) {
+      const s = STANDARDS.find(x => x.id === id);
+      if (!s) return;
+      state.activeModalId = id;
+      document.getElementById("mCode").textContent = s.code;
+      const tEl = document.getElementById("mType");
+      tEl.textContent = s.type;
+      tEl.className = `px-2 py-0.5 rounded-full text-xs font-medium shrink-0 ${badgeClassForType(s.type)}`;
+      document.getElementById("mMark").textContent = `${s.mark} · ${s.mandatory}`;
+      document.getElementById("mName").textContent = `${s.name}（${s.edition}）`;
+      syncModalFavBtn(id);
+
+      document.getElementById("mBody").innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">国家 / 监管地区</div>
+            <div class="font-semibold mt-0.5">${s.country}</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">测试频率 / 瞬态范围</div>
+            <div class="font-mono font-semibold mt-0.5">${s.freq}</div>
+          </div>
+          <div class="sm:col-span-2 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">等效 / 对应国际与各国标准</div>
+            <div class="font-mono mt-0.5 break-words">${s.equivalent}</div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <h4 class="font-bold text-xs sm:text-sm">适用范围</h4>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${s.scope}</p>
+        </div>
+
+        <div class="space-y-1.5">
+          <h4 class="font-bold text-xs sm:text-sm">核心测试项目清单</h4>
+          <ul class="list-disc pl-4 space-y-1 text-xs text-[var(--muted-foreground)] leading-relaxed">
+            ${s.tests.map(t => `<li>${t}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="space-y-1.5">
+          <h4 class="font-bold text-xs sm:text-sm">关键限值 / 严酷等级</h4>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed">${s.limits}</div>
+        </div>
+
+        <div class="space-y-1.5 pb-2">
+          <h4 class="font-bold text-xs sm:text-sm">本标准重要知识课速览（必背考点）</h4>
+          <div class="space-y-2">
+            ${s.notes.map((n, idx) => `
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border-l-4 border-[var(--primary)] text-xs leading-relaxed">
+                <span class="font-bold mr-1">要点 ${idx + 1}：</span>${n}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("mBody").scrollTop = 0;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+      state.activeModalId = null;
+    }
+
+    document.getElementById("modalFavBtn").addEventListener("click", () => {
+      if (state.activeModalId) toggleFavorite(state.activeModalId);
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", closeDetailModal);
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") closeDetailModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDetailModal();
+    });
+
+    // Search & filter listeners
+    const searchInputEl = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    function syncClearBtn() {
+      const hasVal = searchInputEl.value.length > 0;
+      clearSearchBtn.classList.toggle("hidden", !hasVal);
+      clearSearchBtn.classList.toggle("flex", hasVal);
+    }
+    searchInputEl.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      syncClearBtn();
+      renderStandards();
+    });
+    clearSearchBtn.addEventListener("click", () => {
+      state.search = "";
+      searchInputEl.value = "";
+      syncClearBtn();
+      renderStandards();
+      searchInputEl.focus();
+    });
+
+    document.getElementById("mobileFilterToggle").addEventListener("click", () => {
+      state.mobileFiltersOpen = !state.mobileFiltersOpen;
+      const box = document.getElementById("secondaryFilters");
+      box.classList.toggle("hidden", !state.mobileFiltersOpen);
+      box.classList.toggle("flex", state.mobileFiltersOpen);
+    });
+
+    document.getElementById("categoryFilter").addEventListener("change", (e) => {
+      state.category = e.target.value;
+      updateHeaderBadges();
+      renderStandards();
+    });
+    document.getElementById("typeFilter").addEventListener("change", (e) => {
+      state.type = e.target.value;
+      updateHeaderBadges();
+      renderStandards();
+    });
+    document.getElementById("favOnlyBtn").addEventListener("click", (e) => {
+      state.favOnly = !state.favOnly;
+      e.currentTarget.classList.toggle("chip-active", state.favOnly);
+      e.currentTarget.textContent = state.favOnly ? "★ 仅看已收藏" : "☆ 仅看已收藏";
+      updateHeaderBadges();
+      renderStandards();
+    });
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      state.region = "全部"; state.category = "全部"; state.type = "全部"; state.search = ""; state.favOnly = false;
+      searchInputEl.value = ""; syncClearBtn();
+      document.getElementById("categoryFilter").value = "全部";
+      document.getElementById("typeFilter").value = "全部";
+      const favBtn = document.getElementById("favOnlyBtn");
+      favBtn.classList.remove("chip-active");
+      favBtn.textContent = "☆ 仅看已收藏";
+      updateHeaderBadges();
+      renderRegionChips();
+      renderStandards();
+    });
+
+    // ==================== TAB 2: LESSONS (PRESERVES OPEN STATE!) ====================
+    function renderLessons() {
+      const list = document.getElementById("lessonsList");
+      const items = LESSONS.filter(l => {
+        const done = state.masteredLessons.includes(l.id);
+        if (state.lessonFilter === "done") return done;
+        if (state.lessonFilter === "todo") return !done;
+        return true;
+      });
+
+      if (!items.length) {
+        list.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">当前筛选下暂无课程。</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(l => {
+        const done = state.masteredLessons.includes(l.id);
+        const isOpen = state.openLessons.has(l.id);
+        return `
+          <details data-lid="${l.id}" ${isOpen ? "open" : ""} class="lesson-details bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+            <summary class="px-3.5 sm:px-4 py-3 flex items-start sm:items-center justify-between gap-2 cursor-pointer select-none">
+              <div class="flex items-start sm:items-center gap-2 min-w-0 flex-1">
+                <span class="chevron-icon inline-block text-xs text-[var(--muted-foreground)] transition-transform mt-0.5 sm:mt-0 shrink-0">▾</span>
+                <div class="min-w-0 flex-1 space-y-1 sm:space-y-0 sm:flex sm:items-center sm:gap-2">
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="font-mono font-bold text-xs px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">第 ${l.num} 课</span>
+                    <span class="px-2 py-0.5 rounded-full text-xs badge-both">${l.tag}</span>
+                  </div>
+                  <span class="block font-bold text-xs sm:text-sm leading-snug break-words">${l.title}</span>
+                </div>
+              </div>
+              <button type="button" data-master="${l.id}" class="master-btn px-2.5 py-1.5 rounded-full text-xs cursor-pointer shrink-0 ${done ? 'badge-ok font-medium' : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]'}">
+                ${done ? '✓ 已掌握' : '标记掌握'}
+              </button>
+            </summary>
+            <div class="px-3.5 sm:px-4 pb-4 pt-2.5 border-t border-[var(--border)] space-y-3 text-xs leading-relaxed">
+              <p class="text-[var(--muted-foreground)]">${l.summary}</p>
+              <ul class="space-y-1.5 list-disc pl-4">
+                ${l.bullets.map(b => `<li>${b}</li>`).join("")}
+              </ul>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border-l-4 border-[var(--primary)] font-medium">
+                💡 速记卡片：${l.formula}
+              </div>
+            </div>
+          </details>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".lesson-details").forEach(det => {
+        det.addEventListener("toggle", () => {
+          const id = det.dataset.lid;
+          if (det.open) state.openLessons.add(id);
+          else state.openLessons.delete(id);
+        });
+      });
+
+      list.querySelectorAll(".master-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const id = btn.dataset.master;
+          if (state.masteredLessons.includes(id)) state.masteredLessons = state.masteredLessons.filter(x => x !== id);
+          else state.masteredLessons.push(id);
+          saveState();
+          renderLessons();
+        });
+      });
+    }
+
+    document.querySelectorAll(".lesson-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.lessonFilter = btn.dataset.lfilter;
+        document.querySelectorAll(".lesson-filter").forEach(b => {
+          b.classList.remove("chip-active");
+          b.classList.add("bg-[var(--card)]");
+        });
+        btn.classList.add("chip-active");
+        btn.classList.remove("bg-[var(--card)]");
+        renderLessons();
+      });
+    });
+
+    document.getElementById("expandAllLessonsBtn").addEventListener("click", () => {
+      if (state.openLessons.size < LESSONS.length) {
+        LESSONS.forEach(l => state.openLessons.add(l.id));
+      } else {
+        state.openLessons.clear();
+      }
+      renderLessons();
+    });
+
+    // ==================== TAB 3: MATRIX (MOBILE CARDS + DESKTOP TABLE) ====================
+    function renderMatrixMobile() {
+      const chipWrap = document.getElementById("matrixCategoryChips");
+      chipWrap.innerHTML = MATRIX_ROWS.map((row, idx) => {
+        const active = idx === state.matrixCatIdx ? "chip-active" : "bg-[var(--background)] text-[var(--foreground)]";
+        return `<button type="button" data-mcat="${idx}" class="mcat-chip ${active} px-3 py-1.5 rounded-full text-xs border border-[var(--border)] whitespace-nowrap cursor-pointer">${row[0]}</button>`;
+      }).join("");
+      chipWrap.querySelectorAll(".mcat-chip").forEach(b => {
+        b.addEventListener("click", () => {
+          state.matrixCatIdx = parseInt(b.dataset.mcat, 10);
+          renderMatrixMobile();
+        });
+      });
+
+      const activeRow = MATRIX_ROWS[state.matrixCatIdx];
+      document.getElementById("matrixMobileCards").innerHTML = MATRIX_COLS.map((country, idx) => `
+        <div class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+          <span class="font-semibold text-[var(--foreground)] shrink-0">${country}</span>
+          <span class="font-mono text-[var(--muted-foreground)] text-right break-all">${activeRow[idx + 1]}</span>
+        </div>
+      `).join("");
+    }
+
+    function syncMatrixMobileView() {
+      const cardsBtn = document.getElementById("matrixViewCardsBtn");
+      const tableBtn = document.getElementById("matrixViewTableBtn");
+      const mobilePanel = document.getElementById("matrixMobilePanel");
+      const tableWrap = document.getElementById("matrixTableWrap");
+
+      if (state.matrixMobileMode === "cards") {
+        cardsBtn.classList.add("chip-active"); cardsBtn.classList.remove("bg-[var(--background)]");
+        tableBtn.classList.remove("chip-active"); tableBtn.classList.add("bg-[var(--background)]");
+        mobilePanel.classList.remove("hidden");
+        tableWrap.classList.add("hidden");
+      } else {
+        tableBtn.classList.add("chip-active"); tableBtn.classList.remove("bg-[var(--background)]");
+        cardsBtn.classList.remove("chip-active"); cardsBtn.classList.add("bg-[var(--background)]");
+        mobilePanel.classList.add("hidden");
+        tableWrap.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("matrixViewCardsBtn").addEventListener("click", () => {
+      state.matrixMobileMode = "cards"; syncMatrixMobileView();
+    });
+    document.getElementById("matrixViewTableBtn").addEventListener("click", () => {
+      state.matrixMobileMode = "table"; syncMatrixMobileView();
+    });
+
+    function renderMatrix() {
+      document.getElementById("matrixBody").innerHTML = MATRIX_ROWS.map(row => `
+        <tr class="hover:bg-[var(--background)] transition">
+          ${row.map((cell, i) => i === 0
+            ? `<td class="p-2.5 font-semibold sticky left-0 bg-[var(--card)] border-r border-[var(--border)] whitespace-nowrap">${cell}</td>`
+            : `<td class="p-2.5 font-mono text-[var(--muted-foreground)]">${cell}</td>`
+          ).join("")}
+        </tr>
+      `).join("");
+
+      renderMatrixMobile();
+
+      document.getElementById("marketCards").innerHTML = MARKET_CARDS.map(m => `
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-sm">${m.flag}</span>
+            <span class="font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${m.grid}</span>
+          </div>
+          <div class="text-[var(--foreground)] font-medium">${m.req}</div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${m.lab}</div>
+        </div>
+      `).join("");
+    }
+
+    // ==================== TAB 4: RESPONSIVE CANVAS LIMIT CHART ====================
+    const canvas = document.getElementById("limitCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function getCEVal(f, cls, det) {
+      if (cls === "A") {
+        if (f < 0.5) return det === "QP" ? 79 : 66;
+        return det === "QP" ? 73 : 60;
+      } else {
+        if (f < 0.5) {
+          const t = (Math.log10(f) - Math.log10(0.15)) / (Math.log10(0.5) - Math.log10(0.15));
+          return det === "QP" ? 66 - 10 * t : 56 - 10 * t;
+        }
+        if (f < 5) return det === "QP" ? 56 : 46;
+        return det === "QP" ? 60 : 50;
+      }
+    }
+
+    function getREVal(f, std) {
+      if (std === "CISPR_B") return f < 230 ? 40 : 47;
+      if (std === "CISPR_A") return f < 230 ? 50 : 57;
+      if (std === "FCC_B") {
+        if (f < 88) return 40.0;
+        if (f < 216) return 43.5;
+        if (f < 960) return 46.0;
+        return 54.0;
+      }
+      return 40;
+    }
+
+    function renderChartLegend(items) {
+      document.getElementById("chartLegend").innerHTML = items.map(([label, color, dashed]) => `
+        <span class="inline-flex items-center gap-1.5 text-[var(--foreground)]">
+          <span class="inline-block w-4 h-0 border-t-2 ${dashed ? 'border-dashed' : 'border-solid'}" style="border-color:${color}"></span>
+          <span>${label}</span>
+        </span>
+      `).join("");
+    }
+
+    function drawChart() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cs = getComputedStyle(document.documentElement);
+      const fg = cs.getPropertyValue("--foreground").trim() || "#e5e7eb";
+      const muted = cs.getPropertyValue("--muted-foreground").trim() || "#9ca3af";
+      const border = cs.getPropertyValue("--border").trim() || "#374151";
+      const c1 = cs.getPropertyValue("--chart-1").trim() || "#3b82f6";
+      const c2 = cs.getPropertyValue("--chart-2").trim() || "#10b981";
+      const c3 = cs.getPropertyValue("--chart-3").trim() || "#f59e0b";
+      const c4 = cs.getPropertyValue("--chart-4").trim() || "#ef4444";
+
+      const W = rect.width, H = rect.height;
+      const pad = { top: 24, right: 16, bottom: 38, left: 42 };
+      const plotW = Math.max(10, W - pad.left - pad.right);
+      const plotH = Math.max(10, H - pad.top - pad.bottom);
+
+      ctx.clearRect(0, 0, W, H);
+
+      const isCE = state.chartMode === "CE";
+      const fMin = isCE ? 0.15 : 30;
+      const fMax = isCE ? 30 : 1000;
+      const yMin = isCE ? 40 : 30;
+      const yMax = isCE ? 85 : 65;
+
+      const xOf = f => pad.left + ((Math.log10(f) - Math.log10(fMin)) / (Math.log10(fMax) - Math.log10(fMin))) * plotW;
+      const yOf = v => pad.top + (1 - (v - yMin) / (yMax - yMin)) * plotH;
+
+      // Y grid & labels (12px minimum)
+      ctx.font = "12px monospace";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      const yTicks = isCE ? [40, 50, 60, 70, 80] : [30, 40, 47, 50, 57, 60];
+      let lastYLabel = -999;
+      yTicks.forEach(v => {
+        const y = yOf(v);
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
+        ctx.setLineDash([]);
+        if (Math.abs(y - lastYLabel) >= 14) {
+          ctx.fillStyle = muted;
+          ctx.fillText(`${v}`, pad.left - 6, y);
+          lastYLabel = y;
+        }
+      });
+
+      // X grid & collision-free labels
+      const xTicks = isCE ? [0.15, 0.5, 1, 5, 10, 30] : [30, 50, 88, 150, 230, 500, 1000];
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      let lastXLabel = -999;
+      xTicks.forEach((f, idx) => {
+        const x = xOf(f);
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(x, pad.top); ctx.lineTo(x, H - pad.bottom); ctx.stroke();
+        ctx.setLineDash([]);
+        const isLast = idx === xTicks.length - 1;
+        const gapNeeded = W < 420 ? 38 : 32;
+        if (idx === 0 || isLast || (x - lastXLabel >= gapNeeded && (xOf(fMax) - x >= gapNeeded))) {
+          ctx.fillStyle = muted;
+          ctx.textAlign = idx === 0 ? "left" : isLast ? "right" : "center";
+          ctx.fillText(`${f}`, x, H - pad.bottom + 6);
+          lastXLabel = x;
+        }
+      });
+
+      // Axis unit headers
+      ctx.fillStyle = muted;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      ctx.fillText(isCE ? "限值 (dBμV)" : "3m 限值 (dBμV/m)", pad.left, 5);
+      ctx.textAlign = "right";
+      ctx.fillText("频率 (MHz, 对数)", W - pad.right, H - 14);
+
+      function drawCurve(pts, color, dash = []) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        pts.forEach(([f, v], idx) => {
+          const x = xOf(f), y = yOf(v);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      if (isCE) {
+        drawCurve([[0.15,79],[0.5,79],[0.5,73],[30,73]], c4);
+        drawCurve([[0.15,66],[0.5,66],[0.5,60],[30,60]], c4, [6,4]);
+        drawCurve([[0.15,66],[0.5,56],[5,56],[5,60],[30,60]], c1);
+        drawCurve([[0.15,56],[0.5,46],[5,46],[5,50],[30,50]], c2, [6,4]);
+        renderChartLegend([["Class A QP", c4, false], ["Class A AV", c4, true], ["Class B QP", c1, false], ["Class B AV", c2, true]]);
+      } else {
+        drawCurve([[30,50],[230,50],[230,57],[1000,57]], c4);
+        drawCurve([[30,40],[230,40],[230,47],[1000,47]], c1);
+        drawCurve([[30,40],[88,40],[88,43.5],[216,43.5],[216,46],[960,46],[960,54],[1000,54]], c3, [6,4]);
+        renderChartLegend([["CISPR 32 Class A (3m)", c4, false], ["CISPR 32 Class B (3m)", c1, false], ["FCC 15B Class B (3m)", c3, true]]);
+      }
+
+      // Crosshair & Readout
+      const f = Math.min(fMax, Math.max(fMin, state.hoverFreq));
+      const hx = xOf(f);
+      ctx.strokeStyle = fg;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(hx, pad.top); ctx.lineTo(hx, H - pad.bottom); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Highlight active point on primary curve
+      const mainVal = isCE ? getCEVal(f, "B", "QP") : getREVal(f, "CISPR_B");
+      ctx.fillStyle = c1;
+      ctx.beginPath(); ctx.arc(hx, yOf(mainVal), 4, 0, Math.PI * 2); ctx.fill();
+
+      const rd = document.getElementById("chartReadout");
+      if (isCE) {
+        const bqp = getCEVal(f, "B", "QP").toFixed(1);
+        const bav = getCEVal(f, "B", "AV").toFixed(1);
+        const aqp = getCEVal(f, "A", "QP").toFixed(1);
+        const aav = getCEVal(f, "A", "AV").toFixed(1);
+        rd.innerHTML = `<span><b>${f.toFixed(2)} MHz</b></span><span>Class B: QP <b>${bqp}</b> / AV <b>${bav}</b> dBμV</span><span>Class A: QP <b>${aqp}</b> / AV <b>${aav}</b> dBμV</span>`;
+      } else {
+        const cb = getREVal(f, "CISPR_B").toFixed(1);
+        const fb = getREVal(f, "FCC_B").toFixed(1);
+        const ca = getREVal(f, "CISPR_A").toFixed(1);
+        const diff = (fb - cb).toFixed(1);
+        rd.innerHTML = `<span><b>${f.toFixed(1)} MHz</b></span><span>CISPR B: <b>${cb}</b> dBμV/m</span><span>FCC B: <b>${fb}</b> (差 ${diff > 0 ? '+'+diff : diff} dB)</span><span>CISPR A: <b>${ca}</b></span>`;
+      }
+    }
+
+    function handleCanvasPointer(e) {
+      if (e.cancelable && e.type === "touchmove") e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+      const x = clientX - rect.left;
+      const padLeft = 42, padRight = 16;
+      const ratio = Math.max(0, Math.min(1, (x - padLeft) / Math.max(1, rect.width - padLeft - padRight)));
+      const isCE = state.chartMode === "CE";
+      const fMin = isCE ? 0.15 : 30, fMax = isCE ? 30 : 1000;
+      state.hoverFreq = Math.pow(10, Math.log10(fMin) + ratio * (Math.log10(fMax) - Math.log10(fMin)));
+      drawChart();
+    }
+
+    canvas.addEventListener("mousemove", handleCanvasPointer);
+    canvas.addEventListener("click", handleCanvasPointer);
+    canvas.addEventListener("touchstart", handleCanvasPointer, { passive: true });
+    canvas.addEventListener("touchmove", handleCanvasPointer, { passive: false });
+
+    document.getElementById("chartModeCE").addEventListener("click", (e) => {
+      state.chartMode = "CE"; state.hoverFreq = 0.5;
+      e.currentTarget.classList.add("chip-active"); e.currentTarget.classList.remove("bg-[var(--background)]");
+      const other = document.getElementById("chartModeRE");
+      other.classList.remove("chip-active"); other.classList.add("bg-[var(--background)]");
+      drawChart();
+    });
+    document.getElementById("chartModeRE").addEventListener("click", (e) => {
+      state.chartMode = "RE"; state.hoverFreq = 230;
+      e.currentTarget.classList.add("chip-active"); e.currentTarget.classList.remove("bg-[var(--background)]");
+      const other = document.getElementById("chartModeCE");
+      other.classList.remove("chip-active"); other.classList.add("bg-[var(--background)]");
+      drawChart();
+    });
+
+    window.addEventListener("resize", () => { if (state.activeTab === "tools") drawChart(); });
+    window.addEventListener("themechange", () => { if (state.activeTab === "tools") drawChart(); });
+
+    // ==================== CALCULATORS (FIXED ZERO-VALUE BUG!) ====================
+    function parseNum(id, fallback) {
+      const v = parseFloat(document.getElementById(id).value);
+      return Number.isFinite(v) ? v : fallback;
+    }
+
+    function updateCalculators() {
+      const db = parseNum("calcDb", 0);
+      const uv = Math.pow(10, db / 20);
+      const mv = uv / 1000;
+      const vm = uv / 1e6;
+      const dbm50 = db - 107;
+      document.getElementById("calcDbResult").innerHTML = `
+        <div>电压/场强: <b>${uv >= 1000 || uv < 0.01 ? uv.toExponential(2) : uv.toFixed(2)} μV(/m)</b></div>
+        <div>毫伏级: <b>${mv >= 1000 || mv < 0.0001 ? mv.toExponential(2) : mv.toFixed(4)} mV(/m)</b></div>
+        <div>伏特级: <b>${vm.toExponential(3)} V/m</b></div>
+        <div>50 Ω 功率等效: <b>${dbm50.toFixed(1)} dBm</b></div>
+      `;
+
+      const d1 = parseNum("distD1", NaN);
+      const d2 = parseNum("distD2", NaN);
+      const e1 = parseNum("distE1", NaN);
+      if (Number.isFinite(d1) && Number.isFinite(d2) && Number.isFinite(e1) && d1 > 0 && d2 > 0) {
+        const delta = 20 * Math.log10(d1 / d2);
+        const e2 = e1 + delta;
+        document.getElementById("distResult").innerHTML = `
+          <div>距离修正量 Δ: <b>${delta >= 0 ? '+' : ''}${delta.toFixed(2)} dB</b></div>
+          <div>目标 ${d2}m 限值: <b>${e2.toFixed(2)} dBμV/m</b></div>
+        `;
+      } else {
+        document.getElementById("distResult").innerHTML = `<div class="text-[var(--warning)]">请输入大于 0 的距离与有效场强值</div>`;
+      }
+
+      const tr = parseNum("riseTime", NaN);
+      const freq = parseNum("slotFreq", NaN);
+      if (Number.isFinite(tr) && Number.isFinite(freq) && tr > 0 && freq > 0) {
+        const fk = 350 / tr;
+        const lambdaMm = (300 / freq) * 1000;
+        const slotMax = lambdaMm / 20;
+        document.getElementById("slotResult").innerHTML = `
+          <div>拐点带宽 (0.35/t_r): <b>${fk.toFixed(1)} MHz</b></div>
+          <div>波长 λ: <b>${lambdaMm.toFixed(1)} mm</b></div>
+          <div>安全缝隙上限 (λ/20): <b>${slotMax.toFixed(2)} mm</b></div>
+        `;
+      } else {
+        document.getElementById("slotResult").innerHTML = `<div class="text-[var(--warning)]">请输入大于 0 的上升时间与频率</div>`;
+      }
+    }
+    ["calcDb", "distD1", "distD2", "distE1", "riseTime", "slotFreq"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateCalculators);
+    });
+
+    // ==================== TAB 5: QUIZ ====================
+    function renderQuiz() {
+      let score = 0;
+      const answeredCount = Object.keys(state.quizAnswers).length;
+      Object.entries(state.quizAnswers).forEach(([idx, choice]) => {
+        if (QUIZ_QUESTIONS[idx].ans === choice) score++;
+      });
+      document.getElementById("quizScore").textContent = `得分: ${score} / ${QUIZ_QUESTIONS.length}` + (answeredCount > 0 ? ` (已答 ${answeredCount})` : "");
+
+      document.getElementById("quizContainer").innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+        const picked = state.quizAnswers[qIdx];
+        const answered = picked !== undefined;
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3 text-xs sm:text-sm">
+            <div class="font-semibold leading-snug">${item.q}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.options.map((opt, oIdx) => {
+                let cls = "bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]";
+                if (answered) {
+                  if (oIdx === item.ans) cls = "badge-ok font-semibold";
+                  else if (oIdx === picked) cls = "badge-err";
+                }
+                return `<button type="button" data-q="${qIdx}" data-o="${oIdx}" class="quiz-opt text-left px-3 py-2.5 sm:py-2 rounded-lg border text-xs leading-snug transition cursor-pointer ${cls}">${String.fromCharCode(65+oIdx)}. ${opt}</button>`;
+              }).join("")}
+            </div>
+            ${answered ? `<div class="p-2.5 rounded-lg bg-[var(--background)] border-l-4 ${picked === item.ans ? 'border-[var(--success)]' : 'border-[var(--error)]'} text-xs text-[var(--muted-foreground)] leading-relaxed"><b class="text-[var(--foreground)]">${picked === item.ans ? '回答正确！' : '解析：'}</b>${item.exp}</div>` : ''}
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.quizAnswers[parseInt(btn.dataset.q, 10)] = parseInt(btn.dataset.o, 10);
+          renderQuiz();
+        });
+      });
+    }
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      state.quizAnswers = {};
+      renderQuiz();
+    });
+
+    // ==================== BACK TO TOP BUTTON ====================
+    const backBtn = document.getElementById("backToTopBtn");
+    window.addEventListener("scroll", () => {
+      backBtn.classList.toggle("hidden", window.scrollY < 320);
+    }, { passive: true });
+    backBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+
+    // ==================== STANDALONE THEME TOGGLE ====================
+    (function initOfflineTheme() {
+      const btn = document.getElementById("themeToggleBtn");
+      if (!btn) return;
+      const saved = safeLoadJSON("emc_theme_v1", null);
+      const preferDark = saved ? saved === "dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle("dark", dark);
+        btn.textContent = dark ? "☀️" : "🌙";
+        safeSaveJSON("emc_theme_v1", dark ? "dark" : "light");
+        window.dispatchEvent(new Event("themechange"));
+      }
+      applyTheme(preferDark);
+      btn.addEventListener("click", () => applyTheme(!document.documentElement.classList.contains("dark")));
+    })();
+
+    // ==================== INIT ====================
+    updateHeaderBadges();
+    renderRegionChips();
+    renderStandards();
+    renderLessons();
+    renderMatrix();
+    updateCalculators();
+    renderQuiz();
+  </script>
+</body>
+</html>
