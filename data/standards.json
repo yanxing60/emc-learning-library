@@ -1,7 +1,7 @@
 {
   "metadata": {
     "name": "EMC 全球测试标准与核心知识学习库",
-    "version": "2026.3",
+    "version": "2026.4",
     "last_updated": "2026-12-22",
     "total_standards": 113,
     "taxonomy": {
@@ -97,7 +97,7 @@
         {
           "title": "CISPR 32（IEC 官方商城与免费预览 PDF）",
           "code": "CISPR 32",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=CISPR%2032"
         }
@@ -143,7 +143,7 @@
         {
           "title": "CISPR 35（IEC 官方商城与免费预览 PDF）",
           "code": "CISPR 35",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=CISPR%2035"
         }
@@ -188,7 +188,7 @@
         {
           "title": "CISPR 11（IEC 官方商城与免费预览 PDF）",
           "code": "CISPR 11",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=CISPR%2011"
         }
@@ -231,14 +231,14 @@
         {
           "title": "CISPR 14-1（IEC 官方商城与免费预览 PDF）",
           "code": "CISPR 14-1",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=CISPR%2014-1"
         },
         {
           "title": "CISPR 14-2（IEC 官方商城与免费预览 PDF）",
           "code": "CISPR 14-2",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=CISPR%2014-2"
         }
@@ -280,14 +280,14 @@
         {
           "title": "CISPR 15（IEC 官方商城与免费预览 PDF）",
           "code": "CISPR 15",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=CISPR%2015"
         },
         {
           "title": "IEC 61547（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61547",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061547"
         }
@@ -329,21 +329,21 @@
         {
           "title": "CISPR 16-1-1 接收机（IEC 预览）",
           "code": "CISPR 16-1-1",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=CISPR%2016-1-1"
         },
         {
           "title": "CISPR 16-2-3 辐射法（IEC 预览）",
           "code": "CISPR 16-2-3",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=CISPR%2016-2-3"
         },
         {
           "title": "CISPR 16-4-2 不确定度（IEC 预览）",
           "code": "CISPR 16-4-2",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=CISPR%2016-4-2"
         }
@@ -385,7 +385,7 @@
         {
           "title": "CISPR 25（IEC 官方商城与免费预览 PDF）",
           "code": "CISPR 25",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=CISPR%2025"
         }
@@ -424,7 +424,7 @@
         {
           "title": "CISPR 36（IEC 官方商城与免费预览 PDF）",
           "code": "CISPR 36",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=CISPR%2036"
         }
@@ -466,7 +466,7 @@
         {
           "title": "IEC 61000-3-2（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-3-2",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-3-2"
         }
@@ -509,7 +509,7 @@
         {
           "title": "IEC 61000-3-3（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-3-3",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-3-3"
         }
@@ -552,7 +552,7 @@
         {
           "title": "IEC 61000-4-2（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-2",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-2"
         }
@@ -594,7 +594,7 @@
         {
           "title": "IEC 61000-4-3（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-3",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-3"
         }
@@ -634,7 +634,7 @@
         {
           "title": "IEC 61000-4-4（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-4",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-4"
         }
@@ -677,7 +677,7 @@
         {
           "title": "IEC 61000-4-5（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-5",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-5"
         }
@@ -718,7 +718,7 @@
         {
           "title": "IEC 61000-4-6（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-6",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-6"
         }
@@ -757,7 +757,7 @@
         {
           "title": "IEC 61000-4-8（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-8",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-8"
         }
@@ -798,7 +798,7 @@
         {
           "title": "IEC 61000-4-11（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-11",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-11"
         }
@@ -840,28 +840,28 @@
         {
           "title": "IEC 61000-6-1（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-6-1",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-6-1"
         },
         {
           "title": "IEC 61000-6-2（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-6-2",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-6-2"
         },
         {
           "title": "IEC 61000-6-3（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-6-3",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-6-3"
         },
         {
           "title": "IEC 61000-6-4（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-6-4",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-6-4"
         }
@@ -903,7 +903,7 @@
         {
           "title": "IEC 60601-1-2（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 60601-1-2",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2060601-1-2"
         }
@@ -943,7 +943,7 @@
         {
           "title": "IEC 61326-1（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61326-1",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061326-1"
         }
@@ -983,7 +983,7 @@
         {
           "title": "IEC 61800-3（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61800-3",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061800-3"
         }
@@ -1026,14 +1026,14 @@
         {
           "title": "IEC 61851-21-1（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61851-21-1",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061851-21-1"
         },
         {
           "title": "IEC 61851-21-2（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61851-21-2",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061851-21-2"
         }
@@ -1075,7 +1075,7 @@
         {
           "title": "ISO 11452（ISO 官方目录与 OBP 范围预览）",
           "code": "ISO 11452",
-          "access": "preview",
+          "access": "catalog",
           "source": "ISO OBP",
           "url": "https://www.iso.org/search.html?PROD_isoorg_en%5Bquery%5D=ISO%2011452"
         }
@@ -1117,14 +1117,14 @@
         {
           "title": "ISO 7637-2（ISO 官方目录与 OBP 范围预览）",
           "code": "ISO 7637-2",
-          "access": "preview",
+          "access": "catalog",
           "source": "ISO OBP",
           "url": "https://www.iso.org/search.html?PROD_isoorg_en%5Bquery%5D=ISO%207637-2"
         },
         {
           "title": "ISO 16750-2（ISO 官方目录与 OBP 范围预览）",
           "code": "ISO 16750-2",
-          "access": "preview",
+          "access": "catalog",
           "source": "ISO OBP",
           "url": "https://www.iso.org/search.html?PROD_isoorg_en%5Bquery%5D=ISO%2016750-2"
         }
@@ -1163,7 +1163,7 @@
         {
           "title": "ISO 10605（ISO 官方目录与 OBP 范围预览）",
           "code": "ISO 10605",
-          "access": "preview",
+          "access": "catalog",
           "source": "ISO OBP",
           "url": "https://www.iso.org/search.html?PROD_isoorg_en%5Bquery%5D=ISO%2010605"
         }
@@ -1201,16 +1201,16 @@
       ],
       "docs": [
         {
-          "title": "欧盟 EMCD 协调标准官方目录（含 EN 55032/55035 现行版）",
           "code": "OJEU EMC",
-          "access": "free",
+          "title": "欧盟 EMCD 协调标准官方清单（查询 EN 55032 / EN 55035 现行版）",
+          "access": "catalog",
           "source": "European Commission",
           "url": "https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards/electromagnetic-compatibility-emc_en"
         },
         {
-          "title": "CENELEC 欧洲电工标准检索入口",
           "code": "CENELEC",
-          "access": "preview",
+          "title": "CENELEC 欧洲电工标准官方检索（版权收费标准）",
+          "access": "catalog",
           "source": "CEN-CENELEC",
           "url": "https://standards.cencenelec.eu/"
         }
@@ -1249,25 +1249,39 @@
       ],
       "docs": [
         {
-          "title": "ETSI EN 301 489-1 总则（官方免费 PDF）",
-          "code": "EN 301 489-1",
-          "access": "free",
-          "source": "ETSI Portal",
-          "url": "https://www.etsi.org/standards#page=1&search=EN%20301%20489-1"
+          "code": "ETSI EN 301 489-1",
+          "title": "ETSI EN 301 489-1 V2.2.3 总则原版全文 PDF (207 KB)",
+          "access": "pdf",
+          "source": "ETSI Official PDF",
+          "url": "https://www.etsi.org/deliver/etsi_en/301400_301499/30148901/02.02.03_60/en_30148901v020203p.pdf"
         },
         {
-          "title": "ETSI EN 301 489-17 Wi-Fi/BT（官方免费 PDF）",
-          "code": "EN 301 489-17",
-          "access": "free",
-          "source": "ETSI Portal",
-          "url": "https://www.etsi.org/standards#page=1&search=EN%20301%20489-17"
+          "code": "ETSI EN 301 489-3",
+          "title": "ETSI EN 301 489-3 V2.3.2 短距离 SRD 原版 PDF (117 KB)",
+          "access": "pdf",
+          "source": "ETSI Official PDF",
+          "url": "https://www.etsi.org/deliver/etsi_en/301400_301499/30148903/02.03.02_60/en_30148903v020302p.pdf"
         },
         {
-          "title": "ETSI EN 301 489-52 蜂窝 4G/5G（官方免费 PDF）",
-          "code": "EN 301 489-52",
-          "access": "free",
-          "source": "ETSI Portal",
-          "url": "https://www.etsi.org/standards#page=1&search=EN%20301%20489-52"
+          "code": "ETSI EN 301 489-17",
+          "title": "ETSI EN 301 489-17 V3.3.1 Wi-Fi/BT 原版 PDF (117 KB)",
+          "access": "pdf",
+          "source": "ETSI Official PDF",
+          "url": "https://www.etsi.org/deliver/etsi_en/301400_301499/30148917/03.03.01_60/en_30148917v030301p.pdf"
+        },
+        {
+          "code": "ETSI EN 301 489-19",
+          "title": "ETSI EN 301 489-19 V2.2.1 GNSS 接收机原版 PDF (101 KB)",
+          "access": "pdf",
+          "source": "ETSI Official PDF",
+          "url": "https://www.etsi.org/deliver/etsi_en/301400_301499/30148919/02.02.01_60/en_30148919v020201p.pdf"
+        },
+        {
+          "code": "ETSI EN 301 489-52",
+          "title": "ETSI EN 301 489-52 V1.2.1 蜂窝 4G/5G 原版 PDF (183 KB)",
+          "access": "pdf",
+          "source": "ETSI Official PDF",
+          "url": "https://www.etsi.org/deliver/etsi_en/301400_301499/30148952/01.02.01_60/en_30148952v010201p.pdf"
         }
       ]
     },
@@ -1305,9 +1319,9 @@
       ],
       "docs": [
         {
-          "title": "UN ECE Regulation No. 10 官方免费全文 PDF（06/07 系列）",
           "code": "UN ECE R10",
-          "access": "free",
+          "title": "UNECE 1958 协定官方页（Regulation No. 10 免费 PDF 下载列表）",
+          "access": "reader",
           "source": "UNECE",
           "url": "https://unece.org/transport/vehicle-regulations-wp29/standards/addenda-1958-agreement-regulations-0-20"
         }
@@ -1347,14 +1361,14 @@
         {
           "title": "CENELEC 轨交 EN 50121 系列检索",
           "code": "EN 50121",
-          "access": "preview",
+          "access": "catalog",
           "source": "CEN-CENELEC",
           "url": "https://standards.cencenelec.eu/"
         },
         {
           "title": "IEC 62236 轨交国际对应版（IEC 预览）",
           "code": "IEC 62236",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2062236"
         }
@@ -1395,16 +1409,23 @@
       ],
       "docs": [
         {
-          "title": "英国 2016 EMC 法规官方全文（免费）",
           "code": "SI 2016 No. 1091",
-          "access": "free",
-          "source": "UK Legislation",
-          "url": "https://www.legislation.gov.uk/uksi/2016/1091/contents"
+          "title": "英国 EMC 法规 SI 2016 No. 1091 官方全文 PDF (236 KB)",
+          "access": "pdf",
+          "source": "UK Legislation PDF",
+          "url": "https://www.legislation.gov.uk/uksi/2016/1091/pdfs/uksi_20161091_en.pdf"
         },
         {
-          "title": "英国政府 EMC 指定标准官方清单",
+          "code": "SI 2017 No. 1206",
+          "title": "英国无线电法规 SI 2017 No. 1206 官方全文 PDF (286 KB)",
+          "access": "pdf",
+          "source": "UK Legislation PDF",
+          "url": "https://www.legislation.gov.uk/uksi/2017/1206/pdfs/uksi_20171206_en.pdf"
+        },
+        {
           "code": "UK Designated EMC",
-          "access": "free",
+          "title": "英国政府 EMC 指定标准官方目录（BS EN 清单）",
+          "access": "catalog",
           "source": "GOV.UK",
           "url": "https://www.gov.uk/government/publications/designated-standards-emc"
         }
@@ -1442,18 +1463,18 @@
       ],
       "docs": [
         {
-          "title": "GB/T 9254.1-2021（国家标准全文公开系统·官方检索/在线预览）",
           "code": "GB/T 9254.1-2021",
-          "access": "preview",
+          "title": "GB/T 9254.1-2021（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%209254.1-2021"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=31097AEFDC65417E6DA038A48FB63DEC"
         },
         {
-          "title": "GB/T 9254.2-2021（国家标准全文公开系统·官方检索/在线预览）",
           "code": "GB/T 9254.2-2021",
-          "access": "preview",
+          "title": "GB/T 9254.2-2021（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%209254.2-2021"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=F2A7BE5EA02711FB5666CCD22630CFF8"
         }
       ]
     },
@@ -1490,11 +1511,11 @@
       ],
       "docs": [
         {
-          "title": "GB 17625.1-2022（国家标准全文公开系统·强制国标免费全文）",
           "code": "GB 17625.1-2022",
-          "access": "free",
+          "title": "GB 17625.1-2022（国标官方单标页 · 支持直接下载/预览全文 PDF）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2017625.1-2022"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=56520E6F3446EE95475015DC395F9EFB"
         }
       ]
     },
@@ -1531,18 +1552,18 @@
       ],
       "docs": [
         {
-          "title": "GB 4343.1-2024（国家标准全文公开系统·强制国标免费全文）",
           "code": "GB 4343.1-2024",
-          "access": "free",
+          "title": "GB 4343.1-2024（国标官方单标页 · 支持直接下载/预览全文 PDF）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%204343.1-2024"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=62C1D13540CC29D48D920AC75285BFCA"
         },
         {
-          "title": "GB/T 4343.2-2020（国家标准全文公开系统·官方检索/在线预览）",
           "code": "GB/T 4343.2-2020",
-          "access": "preview",
+          "title": "GB/T 4343.2-2020（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%204343.2-2020"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=F41EFA75A5ED75C0CB5EB0B132436A31"
         }
       ]
     },
@@ -1583,11 +1604,11 @@
       ],
       "docs": [
         {
-          "title": "GB 4824-2025（国家标准全文公开系统·强制国标免费全文）",
           "code": "GB 4824-2025",
-          "access": "free",
+          "title": "GB 4824-2025（国标官方单标页 · 支持直接下载/预览全文 PDF）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%204824-2025"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=32E39C2B73BAB1AC6D104AA4B013FF74"
         }
       ]
     },
@@ -1623,18 +1644,18 @@
       ],
       "docs": [
         {
-          "title": "GB/T 17743-2021（国家标准全文公开系统·官方检索/在线预览）",
           "code": "GB/T 17743-2021",
-          "access": "preview",
+          "title": "GB/T 17743-2021（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2017743-2021"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5BC47C7510CFB2C7FBF22CE351B17826"
         },
         {
-          "title": "GB/T 18595-2014（国家标准全文公开系统·官方检索/在线预览）",
           "code": "GB/T 18595-2014",
-          "access": "preview",
+          "title": "GB/T 18595-2014（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2018595-2014"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=4A4471295B43859BDE3B847D1BFC5F23"
         }
       ]
     },
@@ -1673,9 +1694,16 @@
       ],
       "docs": [
         {
-          "title": "GB/T 17626 全系列（国家标准全文公开系统检索）",
+          "code": "GB/T 17626.2-2018",
+          "title": "GB/T 17626.2-2018（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
+          "source": "国家标准全文公开系统",
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=88FC56474149E07039BCD95FB13B8360"
+        },
+        {
           "code": "GB/T 17626",
-          "access": "preview",
+          "title": "GB/T 17626 全系列检索（.2 ~ .34）",
+          "access": "catalog",
           "source": "国家标准全文公开系统",
           "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2017626"
         }
@@ -1716,7 +1744,7 @@
         {
           "title": "YY 9706.102-2021（全国标准信息平台检索）",
           "code": "YY 9706.102-2021",
-          "access": "preview",
+          "access": "catalog",
           "source": "全国标准信息平台",
           "url": "https://std.samr.gov.cn/search/std?q=YY%209706.102-2021"
         }
@@ -1754,18 +1782,18 @@
       ],
       "docs": [
         {
-          "title": "GB 34660-2017（国家标准全文公开系统·强制国标免费全文）",
           "code": "GB 34660-2017",
-          "access": "free",
+          "title": "GB 34660-2017（国标官方单标页 · 支持直接下载/预览全文 PDF）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2034660-2017"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=799D6E1199095CB701960D4AAD77470F"
         },
         {
-          "title": "GB/T 18387-2017（国家标准全文公开系统·官方检索/在线预览）",
           "code": "GB/T 18387-2017",
-          "access": "preview",
+          "title": "GB/T 18387-2017（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2018387-2017"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=0F9DAA6F4AE1E2401F847B90DF68DA20"
         }
       ]
     },
@@ -1804,7 +1832,7 @@
         {
           "title": "GJB 151B-2013 题录与状态检索（全国标准信息平台）",
           "code": "GJB 151B-2013",
-          "access": "preview",
+          "access": "catalog",
           "source": "全国标准信息平台",
           "url": "https://std.samr.gov.cn/search/std?q=GJB%20151B-2013"
         }
@@ -1844,18 +1872,18 @@
       ],
       "docs": [
         {
-          "title": "47 CFR Part 15 Subpart B 联邦法规官方现行全文（eCFR 免费）",
-          "code": "47 CFR 15B",
-          "access": "free",
-          "source": "eCFR",
-          "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-B"
+          "code": "47 CFR Part 15",
+          "title": "47 CFR Part 15 (2025 现行版，含 Subpart B) 官方全文 PDF (809 KB)",
+          "access": "pdf",
+          "source": "US GovInfo PDF",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol1/pdf/CFR-2025-title47-vol1-part15.pdf"
         },
         {
-          "title": "FCC OET Knowledge Database 官方指导库",
-          "code": "FCC KDB",
-          "access": "free",
-          "source": "FCC OET",
-          "url": "https://apps.fcc.gov/oetcf/kdb/"
+          "code": "eCFR 15B",
+          "title": "47 CFR Part 15 Subpart B 联邦法规实时网页全文",
+          "access": "reader",
+          "source": "eCFR",
+          "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-B"
         }
       ]
     },
@@ -1893,18 +1921,18 @@
       ],
       "docs": [
         {
-          "title": "47 CFR Part 15 Subpart C 官方现行全文（eCFR 免费）",
-          "code": "47 CFR 15C",
-          "access": "free",
-          "source": "eCFR",
-          "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-C"
+          "code": "47 CFR Part 15",
+          "title": "47 CFR Part 15 (2025 现行版，含 Subpart C/E/F) 官方全文 PDF (809 KB)",
+          "access": "pdf",
+          "source": "US GovInfo PDF",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol1/pdf/CFR-2025-title47-vol1-part15.pdf"
         },
         {
-          "title": "47 CFR Part 15 完整篇目（含 Subpart E/F，免费）",
-          "code": "47 CFR 15",
-          "access": "free",
+          "code": "eCFR 15C",
+          "title": "47 CFR Part 15 Subpart C 实时网页全文",
+          "access": "reader",
           "source": "eCFR",
-          "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15"
+          "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-C"
         }
       ]
     },
@@ -1941,9 +1969,16 @@
       ],
       "docs": [
         {
-          "title": "47 CFR Part 18 ISM 设备官方现行全文（eCFR 免费）",
-          "code": "47 CFR 18",
-          "access": "free",
+          "code": "47 CFR Part 18",
+          "title": "47 CFR Part 18 ISM 设备 (2025 现行版) 官方全文 PDF (235 KB)",
+          "access": "pdf",
+          "source": "US GovInfo PDF",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol1/pdf/CFR-2025-title47-vol1-part18.pdf"
+        },
+        {
+          "code": "eCFR 18",
+          "title": "47 CFR Part 18 联邦法规实时网页全文",
+          "access": "reader",
           "source": "eCFR",
           "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-18"
         }
@@ -1984,18 +2019,18 @@
       ],
       "docs": [
         {
-          "title": "美国国防部 ASSIST QuickSearch 官方公有领域检索（免费 PDF）",
-          "code": "MIL-STD-461H",
-          "access": "free",
-          "source": "DoD ASSIST",
-          "url": "https://quicksearch.dla.mil/qsSearch.aspx"
+          "code": "MIL-STD-461G",
+          "title": "MIL-STD-461G 原版全文 PDF (3.45 MB，公有领域直开)",
+          "access": "pdf",
+          "source": "EverySpec PDF",
+          "url": "https://everyspec.com/MIL-STD/MIL-STD-0300-0499/download.php?spec=MIL-STD-461G.053915.pdf"
         },
         {
-          "title": "EverySpec MIL-STD-461G 原版 PDF 参考备份（免费）",
-          "code": "MIL-STD-461G",
-          "access": "free",
-          "source": "EverySpec",
-          "url": "https://everyspec.com/MIL-STD/MIL-STD-0300-0499/MIL-STD-461G_53571/"
+          "code": "MIL-STD-461H",
+          "title": "美国国防部 ASSIST 官方库检索 MIL-STD-461H（免费下载）",
+          "access": "catalog",
+          "source": "DoD ASSIST",
+          "url": "https://quicksearch.dla.mil/qsSearch.aspx"
         }
       ]
     },
@@ -2038,7 +2073,7 @@
         {
           "title": "RTCA 官方标准目录（DO-160G）",
           "code": "RTCA DO-160G",
-          "access": "preview",
+          "access": "catalog",
           "source": "RTCA",
           "url": "https://www.rtca.org/"
         }
@@ -2078,18 +2113,18 @@
       ],
       "docs": [
         {
-          "title": "加拿大 ISED ICES-001/002/003/005 官方免费全文目录",
-          "code": "ISED ICES",
-          "access": "free",
-          "source": "ISED Canada",
-          "url": "https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/devices-and-equipment/interference-causing-equipment-standards-ices"
-        },
-        {
-          "title": "加拿大 ISED RSS-Gen 无线通则官方免费全文",
-          "code": "RSS-Gen",
-          "access": "free",
+          "code": "ISED RSS-Gen",
+          "title": "加拿大 ISED RSS-Gen 官方免费全文页",
+          "access": "reader",
           "source": "ISED Canada",
           "url": "https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/devices-and-equipment/radio-equipment-standards/radio-standards-specifications-rss/rss-gen-general-requirements-compliance-radio-apparatus"
+        },
+        {
+          "code": "ISED ICES",
+          "title": "加拿大 ISED ICES-001/002/003/005 官方免费标准目录",
+          "access": "reader",
+          "source": "ISED Canada",
+          "url": "https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/devices-and-equipment/interference-causing-equipment-standards-ices"
         }
       ]
     },
@@ -2127,7 +2162,7 @@
         {
           "title": "日本 VCCI 协会官方技术规则与会员入口",
           "code": "VCCI",
-          "access": "free",
+          "access": "catalog",
           "source": "VCCI Japan",
           "url": "https://www.vcci.jp/english/"
         }
@@ -2169,7 +2204,7 @@
         {
           "title": "日本经济产业省 METI 电安法 PSE 官方指南",
           "code": "METI PSE",
-          "access": "free",
+          "access": "catalog",
           "source": "METI Japan",
           "url": "https://www.meti.go.jp/english/policy/economy/consumer/pse/index.html"
         }
@@ -2208,7 +2243,7 @@
         {
           "title": "韩国国立电波研究院 RRA 官方标准与认证门户",
           "code": "RRA KC",
-          "access": "free",
+          "access": "catalog",
           "source": "RRA Korea",
           "url": "https://www.rra.go.kr/en/index.do"
         }
@@ -2251,14 +2286,14 @@
         {
           "title": "台湾 CNS 国家标准在线检索系统（CNS 15936/13803/13783/14115）",
           "code": "CNS Online",
-          "access": "preview",
+          "access": "catalog",
           "source": "BSMI CNS",
           "url": "https://www.cnsonline.com.tw/"
         },
         {
           "title": "台湾经济部标准检验局 BSMI 官网",
           "code": "BSMI",
-          "access": "free",
+          "access": "catalog",
           "source": "BSMI",
           "url": "https://www.bsmi.gov.tw/wSite/mp?mp=2"
         }
@@ -2300,14 +2335,14 @@
         {
           "title": "澳大利亚 ACMA 电磁兼容与 RCM 官方入口",
           "code": "ACMA RCM",
-          "access": "free",
+          "access": "catalog",
           "source": "ACMA Australia",
           "url": "https://www.acma.gov.au/"
         },
         {
           "title": "新西兰 RSM 无线电与 EMC 合规官网",
           "code": "RSM NZ",
-          "access": "free",
+          "access": "catalog",
           "source": "RSM New Zealand",
           "url": "https://www.rsm.govt.nz/"
         }
@@ -2347,14 +2382,14 @@
         {
           "title": "印度电信工程中心 TEC MTCTE 官方平台（免费 ER 规范）",
           "code": "TEC MTCTE",
-          "access": "free",
+          "access": "catalog",
           "source": "TEC India",
           "url": "https://www.mtcte.tec.gov.in/"
         },
         {
           "title": "印度标准局 BIS CRS 官方注册门户",
           "code": "BIS CRS",
-          "access": "free",
+          "access": "catalog",
           "source": "BIS India",
           "url": "https://www.crsbis.in/BIS/"
         }
@@ -2397,7 +2432,7 @@
         {
           "title": "欧亚经济委员会 EEC 技术法规官方门户",
           "code": "TR CU 020/2011",
-          "access": "free",
+          "access": "catalog",
           "source": "EAEU / EEC",
           "url": "https://eec.eaeunion.org/"
         }
@@ -2438,7 +2473,7 @@
         {
           "title": "巴西国家电信局 ANATEL 官方技术法规入口",
           "code": "ANATEL Act 1120",
-          "access": "free",
+          "access": "catalog",
           "source": "ANATEL Brazil",
           "url": "https://www.gov.br/anatel/pt-br"
         }
@@ -2480,7 +2515,7 @@
         {
           "title": "墨西哥经济部 NOM 与电信合规官方门户",
           "code": "NOM / CRT",
-          "access": "free",
+          "access": "catalog",
           "source": "Gobierno de México",
           "url": "https://www.gob.mx/se"
         }
@@ -2520,7 +2555,7 @@
         {
           "title": "越南信息与通信部 MIC 国家技术法规官网",
           "code": "MIC QCVN",
-          "access": "free",
+          "access": "catalog",
           "source": "MIC Vietnam",
           "url": "https://mic.gov.vn/"
         }
@@ -2561,14 +2596,14 @@
         {
           "title": "沙特标准组织 SASO 官方平台",
           "code": "SASO",
-          "access": "free",
+          "access": "catalog",
           "source": "SASO Saudi Arabia",
           "url": "https://www.saso.gov.sa/"
         },
         {
           "title": "海湾标准化组织 GSO 技术法规与 G-Mark 官网",
           "code": "GSO G-Mark",
-          "access": "free",
+          "access": "catalog",
           "source": "GSO GCC",
           "url": "https://www.gso.org.sa/en/"
         }
@@ -2609,14 +2644,14 @@
         {
           "title": "南非独立通信管理局 ICASA 官方型式认证入口",
           "code": "ICASA ZA",
-          "access": "free",
+          "access": "catalog",
           "source": "ICASA South Africa",
           "url": "https://www.icasa.org.za/"
         },
         {
           "title": "南非标准局 SABS EMC CoC 官方入口",
           "code": "SABS ZA",
-          "access": "preview",
+          "access": "catalog",
           "source": "SABS South Africa",
           "url": "https://www.sabs.co.za/"
         }
@@ -2656,7 +2691,7 @@
         {
           "title": "CISPR 12（IEC 官方商城与免费预览 PDF）",
           "code": "CISPR 12",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=CISPR%2012"
         }
@@ -2697,7 +2732,7 @@
         {
           "title": "ISO 11451（ISO 官方目录与 OBP 范围预览）",
           "code": "ISO 11451",
-          "access": "preview",
+          "access": "catalog",
           "source": "ISO OBP",
           "url": "https://www.iso.org/search.html?PROD_isoorg_en%5Bquery%5D=ISO%2011451"
         }
@@ -2738,14 +2773,14 @@
         {
           "title": "IEC 61000-4-12（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-12",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-12"
         },
         {
           "title": "IEC 61000-4-16（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-16",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-16"
         }
@@ -2785,7 +2820,7 @@
         {
           "title": "IEC 61000-4-18（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-18",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-18"
         }
@@ -2825,14 +2860,14 @@
         {
           "title": "IEC 61000-4-29（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-29",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-29"
         },
         {
           "title": "IEC 61000-4-34（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-34",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-34"
         }
@@ -2872,7 +2907,7 @@
         {
           "title": "IEC 61000-4-39（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-39",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-39"
         }
@@ -2912,14 +2947,14 @@
         {
           "title": "IEC 61000-6-5（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-6-5",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-6-5"
         },
         {
           "title": "IEC 61000-6-8（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-6-8",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-6-8"
         }
@@ -2960,7 +2995,7 @@
         {
           "title": "IEC 62920（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 62920",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2062920"
         }
@@ -2999,7 +3034,7 @@
         {
           "title": "IEC 62040-2（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 62040-2",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2062040-2"
         }
@@ -3037,7 +3072,7 @@
         {
           "title": "IEC 61131-2（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61131-2",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061131-2"
         }
@@ -3079,7 +3114,7 @@
         {
           "title": "IEC 60945（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 60945",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2060945"
         }
@@ -3121,14 +3156,14 @@
         {
           "title": "IEC 61967（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61967",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061967"
         },
         {
           "title": "IEC 62132（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 62132",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2062132"
         }
@@ -3165,11 +3200,11 @@
       ],
       "docs": [
         {
-          "title": "ETSI EN 300 386 电信网络设备（官方免费 PDF）",
-          "code": "EN 300 386",
-          "access": "free",
-          "source": "ETSI Portal",
-          "url": "https://www.etsi.org/standards#page=1&search=EN%20300%20386"
+          "code": "ETSI EN 300 386",
+          "title": "ETSI EN 300 386 V3.2.1 电信网络设备原版全文 PDF (763 KB)",
+          "access": "pdf",
+          "source": "ETSI Official PDF",
+          "url": "https://www.etsi.org/deliver/etsi_en/300300_300399/300386/03.02.01_60/en_300386v030201p.pdf"
         }
       ]
     },
@@ -3207,7 +3242,7 @@
         {
           "title": "CENELEC 安防报警 EN 50130-4 检索",
           "code": "EN 50130-4",
-          "access": "preview",
+          "access": "catalog",
           "source": "CEN-CENELEC",
           "url": "https://standards.cencenelec.eu/"
         }
@@ -3244,9 +3279,16 @@
       ],
       "docs": [
         {
-          "title": "GB/T 24338 轨交系列国标检索",
+          "code": "GB/T 24338.4-2018",
+          "title": "GB/T 24338.4-2018（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
+          "source": "国家标准全文公开系统",
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=4C096E3A9B94A265965BBB9706D47165"
+        },
+        {
           "code": "GB/T 24338",
-          "access": "preview",
+          "title": "GB/T 24338 轨交全系列检索",
+          "access": "catalog",
           "source": "国家标准全文公开系统",
           "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2024338"
         }
@@ -3286,11 +3328,11 @@
       ],
       "docs": [
         {
-          "title": "GB/T 18487.2 充电桩 EMC 国标检索",
-          "code": "GB/T 18487.2",
-          "access": "preview",
+          "code": "GB/T 18487.2-2026",
+          "title": "GB/T 18487.2-2026（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2018487.2"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=E07C55B512C4EBFF385B40E61BD71A56"
         }
       ]
     },
@@ -3327,14 +3369,14 @@
         {
           "title": "YD/T 1312 系列（全国标准信息平台）",
           "code": "YD/T 1312",
-          "access": "preview",
+          "access": "catalog",
           "source": "全国标准信息平台",
           "url": "https://std.samr.gov.cn/search/std?q=YD%2FT%201312"
         },
         {
           "title": "YD/T 2583 系列（全国标准信息平台）",
           "code": "YD/T 2583",
-          "access": "preview",
+          "access": "catalog",
           "source": "全国标准信息平台",
           "url": "https://std.samr.gov.cn/search/std?q=YD%2FT%202583"
         }
@@ -3372,9 +3414,16 @@
       ],
       "docs": [
         {
-          "title": "美国国防部 ASSIST QuickSearch 检索 MIL-STD-464D（官方免费 PDF）",
+          "code": "MIL-STD-464C",
+          "title": "MIL-STD-464C 系统级 E3 原版全文 PDF（公有领域直开）",
+          "access": "pdf",
+          "source": "EverySpec PDF",
+          "url": "https://everyspec.com/MIL-STD/MIL-STD-0300-0499/download.php?spec=MIL-STD-464C.028312.pdf"
+        },
+        {
           "code": "MIL-STD-464D",
-          "access": "free",
+          "title": "美国国防部 ASSIST 官方库检索 MIL-STD-464D（免费下载）",
+          "access": "catalog",
           "source": "DoD ASSIST",
           "url": "https://quicksearch.dla.mil/qsSearch.aspx"
         }
@@ -3414,14 +3463,14 @@
         {
           "title": "SAE J1113 汽车零部件 EMC 系列官方检索",
           "code": "SAE J1113",
-          "access": "preview",
+          "access": "catalog",
           "source": "SAE International",
           "url": "https://www.sae.org/search/?qt=J1113"
         },
         {
           "title": "SAE J551 整车 EMC 系列官方检索",
           "code": "SAE J551",
-          "access": "preview",
+          "access": "catalog",
           "source": "SAE International",
           "url": "https://www.sae.org/search/?qt=J551"
         }
@@ -3461,7 +3510,7 @@
         {
           "title": "Telcordia / Ericsson GR-1089-CORE 官方目录查询",
           "code": "GR-1089-CORE",
-          "access": "preview",
+          "access": "catalog",
           "source": "Telcordia / Ericsson",
           "url": "https://telecom-info.njdepot.ericsson.net/site-cgi/ido/docs.cgi?ID=SEARCH&DOCUMENT=GR-1089"
         }
@@ -3497,16 +3546,16 @@
       ],
       "docs": [
         {
-          "title": "FDA 医疗器械 EMC 官方指南（免费 PDF）",
-          "code": "FDA EMC",
-          "access": "free",
-          "source": "US FDA",
-          "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/electromagnetic-compatibility-emc-medical-devices"
+          "code": "FDA EMC Guidance",
+          "title": "FDA 医疗器械 EMC 官方指南原文 PDF (545 KB)",
+          "access": "pdf",
+          "source": "US FDA PDF",
+          "url": "https://www.fda.gov/media/94758/download"
         },
         {
-          "title": "AIM Global 官方标准目录（AIM 7351731 RFID 抗扰度）",
           "code": "AIM 7351731",
-          "access": "preview",
+          "title": "AIM Global 官方标准目录（AIM 7351731 RFID 近场抗扰度）",
+          "access": "catalog",
           "source": "AIM Global",
           "url": "https://www.aimglobal.org/"
         }
@@ -3547,7 +3596,7 @@
         {
           "title": "印尼通信与数字部 DJID 认证与技术标准门户",
           "code": "DJID / SDPPI",
-          "access": "free",
+          "access": "catalog",
           "source": "DJID Indonesia",
           "url": "https://sertifikasi.postel.go.id/"
         }
@@ -3588,7 +3637,7 @@
         {
           "title": "泰国国家广播与电信委员会 NBTC 官方技术规范入口",
           "code": "NBTC",
-          "access": "free",
+          "access": "catalog",
           "source": "NBTC Thailand",
           "url": "https://www.nbtc.go.th/"
         }
@@ -3626,11 +3675,11 @@
       ],
       "docs": [
         {
-          "title": "香港通讯办 OFCA 官方技术标准与 HKCA 全文（免费 PDF）",
           "code": "HKCA 10xx",
-          "access": "free",
+          "title": "香港通讯办 OFCA HKCA 技术标准免费 PDF 列表",
+          "access": "reader",
           "source": "OFCA Hong Kong",
-          "url": "https://www.ofca.gov.hk/en/industry_focus/standards/index.html"
+          "url": "https://www.ofca.gov.hk/en/industry_focus/standards/tel_standards/hkca/index.html"
         }
       ]
     },
@@ -3666,7 +3715,7 @@
         {
           "title": "菲律宾国家电信委员会 NTC 认证法规官网",
           "code": "NTC PH",
-          "access": "free",
+          "access": "catalog",
           "source": "NTC Philippines",
           "url": "https://ntc.gov.ph/"
         }
@@ -3704,14 +3753,14 @@
         {
           "title": "阿根廷 ENACOM 电信核准官网",
           "code": "ENACOM",
-          "access": "free",
+          "access": "catalog",
           "source": "ENACOM Argentina",
           "url": "https://www.enacom.gob.ar/"
         },
         {
           "title": "智利 SUBTEL 短距离无线规范官网",
           "code": "SUBTEL",
-          "access": "free",
+          "access": "catalog",
           "source": "SUBTEL Chile",
           "url": "https://www.subtel.gob.cl/"
         }
@@ -3753,14 +3802,14 @@
         {
           "title": "新加坡 IMDA 设备注册与技术标准（免费全文）",
           "code": "IMDA SG",
-          "access": "free",
+          "access": "catalog",
           "source": "IMDA Singapore",
           "url": "https://www.imda.gov.sg/regulations-and-licensing-listing/equipment-registration-framework"
         },
         {
           "title": "马来西亚 SIRIM eComM 认证官方门户",
           "code": "SIRIM MY",
-          "access": "free",
+          "access": "catalog",
           "source": "SIRIM Malaysia",
           "url": "https://ecomm.sirim.my/"
         }
@@ -3802,9 +3851,9 @@
       ],
       "docs": [
         {
-          "title": "摩洛哥 CMIM 对标欧盟 EMCD 协调标准清单",
           "code": "EU/NM 对照",
-          "access": "free",
+          "title": "摩洛哥 CMIM 对标欧盟 EMCD 协调标准目录",
+          "access": "catalog",
           "source": "European Commission",
           "url": "https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards/electromagnetic-compatibility-emc_en"
         }
@@ -3847,7 +3896,7 @@
         {
           "title": "以色列标准学会 SII 官方标准检索入口",
           "code": "SII Israel",
-          "access": "preview",
+          "access": "catalog",
           "source": "SII Israel",
           "url": "https://www.sii.org.il/en/"
         }
@@ -3890,7 +3939,7 @@
         {
           "title": "阿联酋 TDRA 电信与无线型式认证官网",
           "code": "TDRA UAE",
-          "access": "free",
+          "access": "catalog",
           "source": "TDRA UAE",
           "url": "https://tdra.gov.ae/en"
         }
@@ -3932,16 +3981,16 @@
       ],
       "docs": [
         {
-          "title": "土耳其标准学会 TSE 官方入口",
           "code": "TSE",
-          "access": "preview",
+          "title": "土耳其标准学会 TSE 官方入口",
+          "access": "catalog",
           "source": "TSE Turkey",
           "url": "https://www.tse.org.tr/"
         },
         {
-          "title": "欧盟同步 EMCD 协调标准清单",
           "code": "EU EMCD",
-          "access": "free",
+          "title": "欧盟同步 EMCD 协调标准目录",
+          "access": "catalog",
           "source": "European Commission",
           "url": "https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards/electromagnetic-compatibility-emc_en"
         }
@@ -3983,7 +4032,7 @@
         {
           "title": "埃及国家电信监管局 NTRA 型式认证官方入口",
           "code": "NTRA Egypt",
-          "access": "free",
+          "access": "catalog",
           "source": "NTRA Egypt",
           "url": "https://www.tra.gov.eg/en/"
         }
@@ -4026,14 +4075,14 @@
         {
           "title": "IEC 61000-3-11（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-3-11",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-3-11"
         },
         {
           "title": "IEC 61000-3-12（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-3-12",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-3-12"
         }
@@ -4072,25 +4121,32 @@
       ],
       "docs": [
         {
-          "title": "ITU-T K.20 局端设备防雷与抗过压（官方免费 PDF）",
           "code": "ITU-T K.20",
-          "access": "free",
-          "source": "ITU-T",
-          "url": "https://www.itu.int/rec/T-REC-K.20/en"
+          "title": "ITU-T K.20 局端防雷与抗过压原版全文 PDF (659 KB)",
+          "access": "pdf",
+          "source": "ITU-T Official PDF",
+          "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-K.20-202211-I!!PDF-E&type=items"
         },
         {
-          "title": "ITU-T K.21 用户终端防雷与抗过压（官方免费 PDF）",
           "code": "ITU-T K.21",
-          "access": "free",
-          "source": "ITU-T",
-          "url": "https://www.itu.int/rec/T-REC-K.21/en"
+          "title": "ITU-T K.21 用户终端防雷与抗过压原版全文 PDF (516 KB)",
+          "access": "pdf",
+          "source": "ITU-T Official PDF",
+          "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-K.21-202607-I!!PDF-E&type=items"
         },
         {
-          "title": "ITU-T K 系列全部建议书目录",
-          "code": "ITU-T K 系列",
-          "access": "free",
-          "source": "ITU-T",
-          "url": "https://www.itu.int/rec/T-REC-K/en"
+          "code": "ITU-T K.44",
+          "title": "ITU-T K.44 基础测试方法母标原版全文 PDF (9.2 MB)",
+          "access": "pdf",
+          "source": "ITU-T Official PDF",
+          "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-K.44-201910-I!!PDF-E&type=items"
+        },
+        {
+          "code": "ITU-T K.45",
+          "title": "ITU-T K.45 室外接入设备防雷原版全文 PDF (502 KB)",
+          "access": "pdf",
+          "source": "ITU-T Official PDF",
+          "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-K.45-202211-I!!PDF-E&type=items"
         }
       ]
     },
@@ -4131,14 +4187,14 @@
         {
           "title": "ANSI C63.4 官方检索与目录",
           "code": "ANSI C63.4",
-          "access": "preview",
+          "access": "catalog",
           "source": "ANSI Webstore",
           "url": "https://webstore.ansi.org/search?q=ANSI%20C63.4"
         },
         {
           "title": "ANSI C63.10 无线测试方法检索",
           "code": "ANSI C63.10",
-          "access": "preview",
+          "access": "catalog",
           "source": "ANSI Webstore",
           "url": "https://webstore.ansi.org/search?q=ANSI%20C63.10"
         }
@@ -4181,23 +4237,23 @@
       ],
       "docs": [
         {
-          "title": "EMCD 2014/30/EU 欧盟官方公报全文（EUR-Lex 免费）",
           "code": "2014/30/EU",
-          "access": "free",
-          "source": "EUR-Lex",
-          "url": "https://eur-lex.europa.eu/eli/dir/2014/30/oj"
+          "title": "欧盟 EMC 指令 2014/30/EU 官方全文 PDF",
+          "access": "pdf",
+          "source": "EUR-Lex Official PDF",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32014L0030"
         },
         {
-          "title": "RED 2014/53/EU 欧盟无线电指令全文（EUR-Lex 免费）",
           "code": "2014/53/EU",
-          "access": "free",
-          "source": "EUR-Lex",
-          "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+          "title": "欧盟 RED 无线指令 2014/53/EU 官方全文 PDF",
+          "access": "pdf",
+          "source": "EUR-Lex Official PDF",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32014L0053"
         },
         {
-          "title": "欧盟 EMCD 现行协调标准官方清单",
           "code": "OJEU EMC",
-          "access": "free",
+          "title": "欧盟 EMCD 协调标准现行目录（含 EN 55032/55035 等生效清单）",
+          "access": "catalog",
           "source": "European Commission",
           "url": "https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards/electromagnetic-compatibility-emc_en"
         }
@@ -4238,16 +4294,16 @@
       ],
       "docs": [
         {
-          "title": "欧盟 EMCD 协调标准目录（EN 55011 / 55014 / 55015 / 61547）",
           "code": "OJEU EMC",
-          "access": "free",
+          "title": "欧盟 EMCD 协调标准目录（EN 55011 / 55014 / 55015 / 61547）",
+          "access": "catalog",
           "source": "European Commission",
           "url": "https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards/electromagnetic-compatibility-emc_en"
         },
         {
-          "title": "CENELEC 官方标准目录查询",
           "code": "CENELEC",
-          "access": "preview",
+          "title": "CENELEC 官方标准目录查询（版权收费标准）",
+          "access": "catalog",
           "source": "CEN-CENELEC",
           "url": "https://standards.cencenelec.eu/"
         }
@@ -4286,32 +4342,32 @@
       ],
       "docs": [
         {
-          "title": "ETSI EN 300 328 2.4G（官方免费 PDF）",
-          "code": "EN 300 328",
-          "access": "free",
-          "source": "ETSI Portal",
-          "url": "https://www.etsi.org/standards#page=1&search=EN%20300%20328"
+          "code": "ETSI EN 300 328",
+          "title": "ETSI EN 300 328 V2.2.2 (2.4 GHz 宽带) 原版全文 PDF (1.57 MB)",
+          "access": "pdf",
+          "source": "ETSI Official PDF",
+          "url": "https://www.etsi.org/deliver/etsi_en/300300_300399/300328/02.02.02_60/en_300328v020202p.pdf"
         },
         {
-          "title": "ETSI EN 301 893 5G RLAN（官方免费 PDF）",
-          "code": "EN 301 893",
-          "access": "free",
-          "source": "ETSI Portal",
-          "url": "https://www.etsi.org/standards#page=1&search=EN%20301%20893"
+          "code": "ETSI EN 301 893",
+          "title": "ETSI EN 301 893 V2.1.1 (5 GHz RLAN) 原版全文 PDF (2.13 MB)",
+          "access": "pdf",
+          "source": "ETSI Official PDF",
+          "url": "https://www.etsi.org/deliver/etsi_en/301800_301899/301893/02.01.01_60/en_301893v020101p.pdf"
         },
         {
-          "title": "ETSI EN 300 440 SRD（官方免费 PDF）",
-          "code": "EN 300 440",
-          "access": "free",
-          "source": "ETSI Portal",
-          "url": "https://www.etsi.org/standards#page=1&search=EN%20300%20440"
+          "code": "ETSI EN 300 440",
+          "title": "ETSI EN 300 440 V2.2.1 (SRD 短距离) 原版全文 PDF (764 KB)",
+          "access": "pdf",
+          "source": "ETSI Official PDF",
+          "url": "https://www.etsi.org/deliver/etsi_en/300400_300499/300440/02.02.01_60/en_300440v020201p.pdf"
         },
         {
-          "title": "ETSI EN 303 687 6G Wi-Fi（官方免费 PDF）",
-          "code": "EN 303 687",
-          "access": "free",
-          "source": "ETSI Portal",
-          "url": "https://www.etsi.org/standards#page=1&search=EN%20303%20687"
+          "code": "ETSI EN 303 687",
+          "title": "ETSI EN 303 687 V1.1.1 (6 GHz Wi-Fi) 原版全文 PDF (2.45 MB)",
+          "access": "pdf",
+          "source": "ETSI Official PDF",
+          "url": "https://www.etsi.org/deliver/etsi_en/303600_303699/303687/01.01.01_60/en_303687v010101p.pdf"
         }
       ]
     },
@@ -4349,9 +4405,23 @@
       ],
       "docs": [
         {
-          "title": "GB/T 17799.1~.4 通用国标检索",
+          "code": "GB/T 17799.1-2026",
+          "title": "GB/T 17799.1-2026（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
+          "source": "国家标准全文公开系统",
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=0E6C3339D53D61D4D7B0B276D8D56043"
+        },
+        {
+          "code": "GB/T 17799.2-2023",
+          "title": "GB/T 17799.2-2023（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
+          "source": "国家标准全文公开系统",
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=DF89B4CB5DD1A099B870A7C6EAB00BCA"
+        },
+        {
           "code": "GB/T 17799",
-          "access": "preview",
+          "title": "GB/T 17799 全系列检索（.1 ~ .4）",
+          "access": "catalog",
           "source": "国家标准全文公开系统",
           "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2017799"
         }
@@ -4392,25 +4462,25 @@
       ],
       "docs": [
         {
-          "title": "GB/T 17625.2（国家标准全文公开系统·官方检索/在线预览）",
-          "code": "GB/T 17625.2",
-          "access": "preview",
+          "code": "GB/T 17625.2-2007",
+          "title": "GB/T 17625.2-2007（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2017625.2"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=EAD5125867C89BB76FF6E69A106705A4"
         },
         {
-          "title": "GB/T 17625.7（国家标准全文公开系统·官方检索/在线预览）",
-          "code": "GB/T 17625.7",
-          "access": "preview",
+          "code": "GB/T 17625.7-2013",
+          "title": "GB/T 17625.7-2013（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2017625.7"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=A9FFD38E8A7674A8F2CC8DA565F0F852"
         },
         {
-          "title": "GB/T 17625.8（国家标准全文公开系统·官方检索/在线预览）",
-          "code": "GB/T 17625.8",
-          "access": "preview",
+          "code": "GB/T 17625.8-2015",
+          "title": "GB/T 17625.8-2015（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2017625.8"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=621A8DE93B12E1621FF96CDA5E43A39C"
         }
       ]
     },
@@ -4446,18 +4516,18 @@
       ],
       "docs": [
         {
-          "title": "GB/T 18655-2025（国家标准全文公开系统·官方检索/在线预览）",
           "code": "GB/T 18655-2025",
-          "access": "preview",
+          "title": "GB/T 18655-2025（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2018655-2025"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=E5539790FE6B361922FDB9B12C886B07"
         },
         {
-          "title": "GB 14023-2022（国家标准全文公开系统·强制国标免费全文）",
           "code": "GB 14023-2022",
-          "access": "free",
+          "title": "GB 14023-2022（国标官方单标页 · 支持直接下载/预览全文 PDF）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2014023-2022"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=E86BBCE32DA8E67F3DA04ED98F2465DB"
         }
       ]
     },
@@ -4494,23 +4564,23 @@
       ],
       "docs": [
         {
-          "title": "GB/T 19951（国家标准全文公开系统·官方检索/在线预览）",
-          "code": "GB/T 19951",
-          "access": "preview",
+          "code": "GB/T 19951-2019",
+          "title": "GB/T 19951-2019（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2019951"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=BAC6523DC715243646EF235444F291A9"
         },
         {
-          "title": "GB/T 21437（国家标准全文公开系统·官方检索/在线预览）",
-          "code": "GB/T 21437",
-          "access": "preview",
+          "code": "GB/T 21437.2-2021",
+          "title": "GB/T 21437.2-2021（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2021437"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=8C4FC09385DDC78CEBABD144E1339430"
         },
         {
-          "title": "GB/T 33014（国家标准全文公开系统·官方检索/在线预览）",
           "code": "GB/T 33014",
-          "access": "preview",
+          "title": "GB/T 33014 系列检索",
+          "access": "catalog",
           "source": "国家标准全文公开系统",
           "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2033014"
         }
@@ -4551,7 +4621,7 @@
         {
           "title": "工信部政务服务平台（无线电型号核准与规范）",
           "code": "MIIT SRRC",
-          "access": "free",
+          "access": "catalog",
           "source": "工信部 MIIT",
           "url": "https://zwfw.miit.gov.cn/"
         }
@@ -4592,25 +4662,25 @@
       ],
       "docs": [
         {
-          "title": "GB/T 12668.3（国家标准全文公开系统·官方检索/在线预览）",
-          "code": "GB/T 12668.3",
-          "access": "preview",
+          "code": "GB/T 12668.3-2012",
+          "title": "GB/T 12668.3-2012（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2012668.3"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=923C37DB1C3EDFBB56F6F94BC85ACD70"
         },
         {
-          "title": "GB/T 18268.1（国家标准全文公开系统·官方检索/在线预览）",
-          "code": "GB/T 18268.1",
-          "access": "preview",
+          "code": "GB/T 18268.1-2025",
+          "title": "GB/T 18268.1-2025（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2018268.1"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=DD5428929B4295DFE990623200EE711B"
         },
         {
-          "title": "GB/T 7260.2（国家标准全文公开系统·官方检索/在线预览）",
-          "code": "GB/T 7260.2",
-          "access": "preview",
+          "code": "GB/T 7260.2-2009",
+          "title": "GB/T 7260.2-2009（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%207260.2"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=E42C893D8C9796D3C71256A7438A9B34"
         }
       ]
     },
@@ -4649,7 +4719,7 @@
         {
           "title": "日本总务省 MIC 技术基准适合证明官方说明",
           "code": "MIC GITEKI",
-          "access": "free",
+          "access": "catalog",
           "source": "MIC Japan",
           "url": "https://www.tele.soumu.go.jp/e/sys/equ/tech/index.htm"
         }
@@ -4692,7 +4762,7 @@
         {
           "title": "韩国 RRA 无线与各品类 KC 标准查询入口",
           "code": "RRA KC",
-          "access": "free",
+          "access": "catalog",
           "source": "RRA Korea",
           "url": "https://www.rra.go.kr/en/index.do"
         }
@@ -4733,7 +4803,7 @@
         {
           "title": "GJB 1389A-2005 题录与状态检索（全国标准信息平台）",
           "code": "GJB 1389A-2005",
-          "access": "preview",
+          "access": "catalog",
           "source": "全国标准信息平台",
           "url": "https://std.samr.gov.cn/search/std?q=GJB%201389A-2005"
         }
@@ -4775,14 +4845,14 @@
         {
           "title": "IEC 61000-4-20（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-20",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-20"
         },
         {
           "title": "IEC 61000-4-21（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61000-4-21",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061000-4-21"
         }
@@ -4824,14 +4894,14 @@
         {
           "title": "IEC 61980-1（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 61980-1",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2061980-1"
         },
         {
           "title": "SAE J2954 电动汽车无线充电标准检索",
           "code": "SAE J2954",
-          "access": "preview",
+          "access": "catalog",
           "source": "SAE International",
           "url": "https://www.sae.org/search/?qt=J2954"
         }
@@ -4871,18 +4941,18 @@
       ],
       "docs": [
         {
-          "title": "IEC 62052-11（IEC 官方商城与免费预览 PDF）",
           "code": "IEC 62052-11",
-          "access": "preview",
+          "title": "IEC 62052-11 官方商城与免费预览",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2062052-11"
         },
         {
-          "title": "GB/T 17215.211（国家标准全文公开系统·官方检索/在线预览）",
-          "code": "GB/T 17215.211",
-          "access": "preview",
+          "code": "GB/T 17215.211-2021",
+          "title": "GB/T 17215.211-2021（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2017215.211"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=56A0B02024EB1F263EF956A673680296"
         }
       ]
     },
@@ -4921,18 +4991,18 @@
       ],
       "docs": [
         {
-          "title": "IEC 62311（IEC 官方商城与免费预览 PDF）",
-          "code": "IEC 62311",
-          "access": "preview",
-          "source": "IEC Webstore",
-          "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2062311"
+          "code": "ICNIRP 2020",
+          "title": "ICNIRP 2020 射频电磁场人体暴露指南原版全文 PDF (1.19 MB)",
+          "access": "pdf",
+          "source": "ICNIRP Official PDF",
+          "url": "https://www.icnirp.org/cms/upload/publications/ICNIRPrfgdl2020.pdf"
         },
         {
-          "title": "ICNIRP 电磁场人体暴露官方指南（免费 PDF）",
-          "code": "ICNIRP",
-          "access": "free",
-          "source": "ICNIRP",
-          "url": "https://www.icnirp.org/en/publications/index.html"
+          "code": "IEC 62311",
+          "title": "IEC 62311 官方商城与免费预览（版权标准）",
+          "access": "catalog",
+          "source": "IEC Webstore",
+          "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2062311"
         }
       ]
     },
@@ -4971,14 +5041,14 @@
         {
           "title": "ISO 14117（ISO 官方目录与 OBP 范围预览）",
           "code": "ISO 14117",
-          "access": "preview",
+          "access": "catalog",
           "source": "ISO OBP",
           "url": "https://www.iso.org/search.html?PROD_isoorg_en%5Bquery%5D=ISO%2014117"
         },
         {
           "title": "ISO 14708（ISO 官方目录与 OBP 范围预览）",
           "code": "ISO 14708",
-          "access": "preview",
+          "access": "catalog",
           "source": "ISO OBP",
           "url": "https://www.iso.org/search.html?PROD_isoorg_en%5Bquery%5D=ISO%2014708"
         }
@@ -5020,14 +5090,14 @@
         {
           "title": "IEC 62228-3 CAN 收发器（IEC 预览）",
           "code": "IEC 62228-3",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2062228-3"
         },
         {
           "title": "IEC 62228-5 车载以太网（IEC 预览）",
           "code": "IEC 62228-5",
-          "access": "preview",
+          "access": "catalog",
           "source": "IEC Webstore",
           "url": "https://webstore.iec.ch/en/iec-search/result?q=IEC%2062228-5"
         }
@@ -5067,9 +5137,9 @@
       ],
       "docs": [
         {
-          "title": "IACS UR E10 船用设备统一要求（官方免费 PDF）",
           "code": "IACS UR E10",
-          "access": "free",
+          "title": "IACS UR E 系列官方免费 PDF 发布页（含 E10）",
+          "access": "reader",
           "source": "IACS",
           "url": "https://iacs.org.uk/resolutions/unified-requirements/ur-e"
         }
@@ -5109,25 +5179,18 @@
       ],
       "docs": [
         {
-          "title": "CEN 电梯 EMC 协调标准检索",
           "code": "EN 12015/12016",
-          "access": "preview",
+          "title": "CEN 电梯 EMC 协调标准目录（版权标准）",
+          "access": "catalog",
           "source": "CEN-CENELEC",
           "url": "https://standards.cencenelec.eu/"
         },
         {
-          "title": "GB/T 24807 电梯发射国标查询",
-          "code": "GB/T 24807",
-          "access": "preview",
+          "code": "GB/T 24808-2022",
+          "title": "GB/T 24808-2022（国标官方单标页 · 支持在线预览/题录查询）",
+          "access": "reader",
           "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2024807"
-        },
-        {
-          "title": "GB/T 24808 电梯抗扰度国标查询",
-          "code": "GB/T 24808",
-          "access": "preview",
-          "source": "国家标准全文公开系统",
-          "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB%2FT%2024808"
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5A6B9B3395FD6119A23A4276EAA67E5C"
         }
       ]
     },
@@ -5164,9 +5227,9 @@
       ],
       "docs": [
         {
-          "title": "ESA ECSS 宇航标准官方免费下载目录",
           "code": "ECSS-E-ST-20-07C",
-          "access": "free",
+          "title": "欧空局 ESA ECSS 免费标准目录（检索 20-07C 下载 PDF）",
+          "access": "reader",
           "source": "ESA ECSS",
           "url": "https://ecss.nl/standards/"
         }
