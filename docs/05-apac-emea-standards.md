@@ -89,10 +89,17 @@
 | 国家/地区 | 标志/机构 | 核心 EMC 标准 | 关键特点 |
 | --- | --- | --- | --- |
 | **越南** | **CR (ICT Mark)** / MIC | **QCVN 118:2018/BTTTT**（等同 CISPR 32）、**QCVN 18:2022/BTTTT**（无线 EMC，对标 EN 301 489-1）、**QCVN 112/86** | ITE、手机、Wi-Fi/BT、基站强制；接受越南本土指定实验室或双边 MRA 实验室报告 |
+| **印度尼西亚** | **DJID**（原 SDPPI）/ Komdigi | 引用 **CISPR 32**（发射）及 **CISPR 35**（抗扰度，2025-09 起分批推进） | 路由器/交换机/手机/无线终端强制；**6 GHz RLAN 自 2026-01-15 起须印尼本土或 MRA 实验室报告** |
+| **泰国** | **NBTC / TISI** | **NBTC TS 3001-2561**（EMC，替代 2555 版）、TIS 1956/2185 | 电信无线强制 NBTC（可凭国际认可报告审核）；目录内家电/IT/照明/AV 归 TISI |
+| **菲律宾** | **NTC** | 认可 **FCC Part 15 / CE RED (ETSI EN 301 489)** 报告 | 无线与电信设备强制 Type Approval，普遍免本地重测 |
 | **新加坡** | **IMDA** / CPSA | 引用 **CISPR 32 / EN 55032 / FCC Part 15** | 无线通信设备强制 IMDA 注册，直接认可国际权威报告（免重测） |
 | **马来西亚** | **SIRIM** / MCMC | **MS CISPR 32**、**MS IEC 61000**、MCMC MTSFB 技术规范 | 无线/通信设备强制 SIRIM 认证，广泛认可 CE/FCC/ILAC 报告 |
-| **沙特阿拉伯** | **SASO / SABER** | **SASO-CISPR 32**、**SASO-IEC 61000-4-x**、**CST**（原 CITC，无线） | 通过 SABER 平台申请 PCoC + SCoC，低压电器与电子产品强制合规 |
+| **中国香港** | **OFCA**（通讯办） | **HKCA 10xx / HKTA**（如 HKCA 1039 Wi-Fi/BT） | 广泛认可 ETSI EN / FCC / CISPR 报告（220 V / 50 Hz）；大部分民用 Wi-Fi/BT 属类别豁免或可选验证 |
+| **沙特阿拉伯** | **SASO / SABER** | **SASO-CISPR 32**、**SASO-IEC 61000-4-x**、**CST**（原 CITC，无线） | 通过 SABER 平台申请 PCoC + SCoC，低压电器与电子产品强制合规（务必覆盖 **60 Hz**！） |
 | **海湾六国 (GCC)** | **G-Mark (GSO)** | **GSO CISPR 14-1/-2**、**GSO IEC 61000-3-2/-3-3** | 家用电器及插头插座强制 G-Mark（含安规 + EMC），由海湾公告机构发证 |
+| **阿联酋** | **ECAS / TDRA** | 引用 **IEC / CISPR / EN 55032 / 55035 / 301 489** | 低压电器强制 ECAS，无线设备强制 TDRA 注册（可直接利用 CE 报告） |
+| **土耳其** | **TSE / CE** | **TS EN 55032 / 55035 / 301 489** | 关税同盟框架下与欧盟 EMCD / RED 全面同步 |
+| **埃及** | **NTRA** | 认可 **CE / FCC** 完整报告 | 电信与无线设备强制型式认可（部分产品需补充本土抽测） |
 | **南非** | **ICASA / NRCS (LOA)** | **SANS 2332**（CISPR 32）、**SANS 2335**（CISPR 35）、**SANS 211 / 214 / 215** | 无线设备强制 ICASA 认证，非无线电子设备需 SABS EMC CoC（可基于 ILAC 报告转证） |
 | **摩洛哥** | **CMIM / ANRT** | **NM EN 55032**、**NM EN 55035**（完全对标欧盟 EMCD） | 家电/IT 强制 CMIM 标志，无线设备强制 ANRT 核准 |
 | **以色列** | **SII / MoC** | **SI 961 系列**（基于 CISPR/EN） | IT/家电强制 SII 认证，无线产品需通信部 MoC 许可 |

@@ -5,7 +5,7 @@
 ## 快速使用（支持手机与电脑纯离线查看）
 
 1. 在 GitHub 页面点击 **Code → Download ZIP** 下载并解压（或直接 `git clone`）。
-2. 双击打开根目录下的 **[`index.html`](index.html)** 即可在任意手机或电脑浏览器中离线使用（零外部网络依赖、支持深浅主题切换、含 58 项全球标准检索、10 节知识课进度打卡、各国标准对照、交互式 CE/RE 限值曲线、EMC 计算器与 12 题随堂自测）。
+2. 双击打开根目录下的 **[`index.html`](index.html)** 即可在任意手机或电脑浏览器中离线使用（零外部网络依赖、支持深浅主题切换与无闪烁加载、含 **85 项全球标准**检索、**12 节核心知识课**进度打卡、各国标准对照、交互式 CE/低频 RE/高频 1–6G RE 限值曲线、5 项 EMC 工程计算器与 **18 题**随堂自测）。
 
 ---
 
@@ -13,14 +13,15 @@
 
 | 文件 | 内容说明 |
 | --- | --- |
-| [index.html](index.html) | **100% 离线单文件交互式学习库**（手机/电脑自适应，自带深浅主题切换，无需联网） |
-| [docs/01-international-iec-cispr.md](docs/01-international-iec-cispr.md) | 国际标准体系：CISPR 发射/抗扰度系列、IEC 61000 全系列、ISO 车载系列、医疗/测量/轨道/航空国际标准 |
-| [docs/02-europe-and-uk.md](docs/02-europe-and-uk.md) | 欧盟与英国标准：EMCD 2014/30/EU、RED 2014/53/EU、EN 550xx、ETSI EN 301 489、UN ECE R10、UKCA |
-| [docs/03-china-standards.md](docs/03-china-standards.md) | 中国国家与行业标准：GB/T 9254、GB 17625、GB 4343、GB 4824、GB/T 17626、YY 9706.102、GB 34660、GJB 151B |
-| [docs/04-americas-standards.md](docs/04-americas-standards.md) | 美洲地区标准：美国 FCC Part 15/18、ANSI C63、MIL-STD-461G、RTCA DO-160G、加拿大 ISED、巴西 ANATEL、墨西哥 NOM |
-| [docs/05-apac-emea-standards.md](docs/05-apac-emea-standards.md) | 亚太与欧亚中东非洲标准：日本 VCCI/PSE、韩国 KC、台湾 BSMI、澳新 RCM、印度 TEC/BIS、俄/欧亚 EAC、越南 QCVN、沙特 SASO、南非 ICASA 等 |
-| [docs/06-quick-study-lessons.md](docs/06-quick-study-lessons.md) | **各标准核心知识课速查手册**：10 节高频精讲（EMI/EMS 限值、波形参数、检波器、判据 A/B/C/D、车载专项与整改清单） |
-| [data/standards.json](data/standards.json) | 全球 65+ 核心 EMC 标准结构化数据库（JSON 格式，可用于检索或二次开发） |
+| [index.html](index.html) | **100% 离线单文件交互式学习库**（手机/电脑自适应，支持深浅主题切换、键盘无障碍与纯本地持久化） |
+| [docs/01-international-iec-cispr.md](docs/01-international-iec-cispr.md) | 国际标准体系：CISPR 发射/抗扰度、IEC 61000 全系列、ISO 车载、光伏/UPS/PLC/海事/IC 芯片级标准 |
+| [docs/02-europe-and-uk.md](docs/02-europe-and-uk.md) | 欧盟与英国标准：EMCD 2014/30/EU、RED 2014/53/EU、ETSI EN 301 489 / 300 386、UN ECE R10 (06/07)、UKCA |
+| [docs/03-china-standards.md](docs/03-china-standards.md) | 中国国家与行业标准：GB/T 9254、GB 17625、GB 4343.1-2024、GB 4824-2025、GB/T 18655-2025、GB/T 18487.2-2026、GB/T 24338、GJB 151B |
+| [docs/04-americas-standards.md](docs/04-americas-standards.md) | 美洲地区标准：美国 FCC Part 15/18 (§15.109(g))、MIL-STD-461H/464D、DO-160G、SAE J1113、NEBS、加拿大 ISED、巴西 ANATEL、墨西哥 CRT/NOM |
+| [docs/05-apac-emea-standards.md](docs/05-apac-emea-standards.md) | 亚太与欧亚中东非洲标准：日本、韩国、中国台湾、中国香港、澳新、印度、俄/欧亚、印尼 DJID、泰国 NBTC、菲律宾 NTC、越南、沙特/海湾、阿联酋/土耳其/埃及、南非等 |
+| [docs/06-quick-study-lessons.md](docs/06-quick-study-lessons.md) | **各标准核心知识课速查手册**：12 节高频精讲（含 IC/PCB 叠层接地、X/Y 电容、场地校验、不确定度与避坑清单） |
+| [docs/07-glossary-and-formulas.md](docs/07-glossary-and-formulas.md) | **EMC 术语缩写词典与常用工程公式速查**（40+ 核心缩略语与 dB/距离/趋肤深度/Click/谐振公式） |
+| [data/standards.json](data/standards.json) | 全球 **85 项**核心 EMC 标准结构化数据库（JSON 格式，与 `index.html` 严格同步） |
 
 ---
 
@@ -28,11 +29,11 @@
 
 按照 IEC 导则 107（IEC Guide 107），全球 EMC 标准统一分为四个层级，**优先级从高到低**：
 
-1. **产品标准（Product Standards）** — 针对特定单一产品（如医疗器械 IEC 60601-1-2、电力驱动 IEC 61800-3、EV 充电 IEC 61851-21），优先级最高。
+1. **产品标准（Product Standards）** — 针对特定单一产品（如医疗器械 IEC 60601-1-2、电力驱动 IEC 61800-3、光伏 PCE IEC 62920、EV 充电 IEC 61851-21），优先级最高。
 2. **产品类标准（Product Family Standards）** — 针对某一类产品（如多媒体 CISPR 32/35、家电 CISPR 14-1/-2、照明 CISPR 15/IEC 61547、工科医 CISPR 11）。
 3. **通用标准（Generic Standards）** — 无专用产品/产品类标准时兜底使用，按电磁环境划分：
-   - 居住/商业/轻工业环境：IEC 61000-6-1（抗扰度）、IEC 61000-6-3（发射）
-   - 工业环境：IEC 61000-6-2（抗扰度）、IEC 61000-6-4（发射）
+   - 居住/商业/轻工业环境：IEC 61000-6-1（抗扰度）、IEC 61000-6-3:2026（发射）
+   - 工业环境：IEC 61000-6-2（抗扰度）、IEC 61000-6-4（发射）；专业商业安装可选 IEC 61000-6-8，发电站/变电站用 IEC 61000-6-5
 4. **基础标准（Basic Standards）** — 规定测试方法、设备、布置与波形，**不规定具体产品的合格限值**（如 CISPR 16 测量仪器与方法、IEC 61000-4 系列抗扰度试验方法）。
 
 ---
@@ -44,15 +45,20 @@
 | 欧盟 (EU) | EC / CENELEC / ETSI | **CE** (EMCD / RED) | 强制 | 强制 | 强制 | EN / ETSI（等同 IEC/CISPR） |
 | 英国 (UK) | OPSS / BSI | **UKCA** (并行认可 CE) | 强制 | 强制 | 强制 | BS EN（与 EN 高度同步） |
 | 中国 | SAMR / CNCA / MIIT | **CCC (3C)** / SRRC / NAL | 目录内强制 | 强制 | 视产品类/行业 | GB / GB/T / YD/T / YY / GJB |
+| 中国香港 | OFCA | **OFCA 标签** | 无线分类管控 | 强制（无线） | 非强制 | HKCA 10xx / 认可 EN & FCC |
 | 美国 | FCC / FDA / DoD | **FCC SDoC / FCC ID** | 强制 | 强制 | 民品非强制（医疗/军工强制） | 47 CFR Part 15/18 / ANSI C63 |
 | 加拿大 | ISED | **ISED (ICES / RSS)** | 强制 | 强制 | 民品非强制 | ICES-001~005 / RSS |
 | 日本 | VCCI / METI / MIC | **VCCI** / **PSE** / **TELEC** | VCCI 自愿；PSE/TELEC 强制 | 强制 | 非强制（JIS 推荐） | VCCI-CISPR 32 / J550xx |
 | 韩国 | RRA (MSIT) | **KC** | 强制 | 强制 | 强制 | KS C 98xx / KS C 9610 |
 | 中国台湾 | BSMI / NCC | **BSMI** / **NCC** | 强制 | 强制 | 仅特定设备 | CNS 15936 / 13803 / 14115 |
 | 澳大利亚/新西兰 | ACMA / RSM | **RCM** | 强制 | 强制 | 仅特定设备 | AS/NZS CISPR xx |
-| 俄罗斯/欧亚联盟 | EEC | **EAC** (TR CU 020/2011) | 强制 | 强制 | 强制 | GOST CISPR / GOST IEC |
 | 印度 | TEC / BIS / WPC | **MTCTE** / **BIS CRS** | 强制 | 强制 | 电信/工业强制 | TEC ER / IS 14700 / CISPR |
+| 俄罗斯/欧亚联盟 | EEC | **EAC** (TR CU 020/2011) | 强制 | 强制 | 强制 | GOST CISPR / GOST IEC |
 | 巴西 | ANATEL / INMETRO | **ANATEL** | 强制 | 强制 | 电信强制 | Act 1120 / ABNT NBR CISPR |
+| 墨西哥 | **CRT**（2025-10 替代 IFT） | **NOM / CRT** | 无线与安规强制 | 配套/无线强制 | 视规范 | NOM-208 / IFT-017 / NMX-I |
+| 印度尼西亚 | **DJID**（原 SDPPI）/ Komdigi | **DJID** | 强制 | 强制 | 2025-09 起分批推进 | CISPR 32 / CISPR 35 |
 | 越南 | MIC | **CR** (ICT Mark) | 强制 | 强制 | 视 QCVN | QCVN 118 / QCVN 18 |
-| 沙特/海湾六国 | SASO / GSO | **SABER / G-Mark** | 强制 | 强制 | 强制 | GSO / SASO IEC & CISPR |
+| 泰国 | NBTC / TISI | **NBTC / TISI** | 电信/目录内强制 | 强制 | 视标准 | NBTC TS 3001-2561 / TIS |
+| 沙特/海湾六国 | SASO / GSO | **SABER / G-Mark** | 强制 | 强制 | 强制 | GSO / SASO IEC & CISPR (60Hz) |
+| 阿联酋/土耳其/埃及 | TDRA/ECAS · TSE · NTRA | **ECAS / CE / NTRA** | 强制 | 强制 | 视类别 | 对齐 EN 55032/55035/301 489 |
 | 南非 | ICASA / NRCS | **ICASA / SABS** | 强制 | 强制 | 强制 | SANS 2332 / 2335 / 211 |
